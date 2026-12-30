@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yagaa   Crucero EK — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#barcos">Barcos</a> <span class="sep">/</span> <span class="current">Yagaa   Crucero EK</span></nav>
+    <div>
+      <h1>⚓ Yagaa   Crucero EK</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXecu-HxcQdwZdJS03R0Jfj55yQsCA0zVRDfPisUHPa6S-WHjf3AH14pyXBatU-RMcqaw13ABRAZ-x2PCWSE0KJ1lF2JnghBqpM-y-a2YWE8aTA08iqOLGWgso8cxNoRqLnBTrWVYyYxmLWzJHimtLnKhis?key=RsRErarsiYTaLAOngyGhlw" alt="IJN_Kongo.jpg" loading="lazy" /></p>
+<table><thead><tr><th>Basado en</th><th>Kongo</th></tr></thead><tbody>
+<tr><td>Referencia</td><td><strong><a href="http://www.modelshipgallery.com/gallery/bb/ijn/kongo-350-pvb/pvb-index.html">http://www.modelshipgallery.com/gallery/bb/ijn/kongo-350-pvb/pvb-index.html</a></strong></td></tr>
+</tbody></table>
+<hr />
+<hr />
+<h3><strong>Info</strong></h3>
+<table><thead><tr><th>Categoria</th><th>G</th></tr></thead><tbody>
+<tr><td>Tipo</td><td>Crucero de Batalla</td></tr>
+<tr><td>Eslora</td><td>220 mts</td></tr>
+<tr><td>Velocidad</td><td>56 km/h</td></tr>
+<tr><td>Resistencia</td><td>37000</td><td></td></tr>
+<tr><td>Armadura</td><td>203</td><td></td></tr>
+<tr><td>Peso</td><td>36600t</td><td></td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Casco: Clase Yagaa</strong></h3>
+<p>Chasis de crucero de batalla alargado y robusto, diseñado para combinar la velocidad de una escolta con el blindaje de un acorazado. Su eslora extendida proporciona la estabilidad necesaria para navegar y combatir en las condiciones más extremas.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Casco Yagaa</strong></td><td>Hull</td><td>32</td><td>8</td><td>20000</td><td>20000</td><td>203</td><td>WIP</td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Módulo de Mando:</strong> [[Puente de mando Ten-Chi]]</h3>
+<hr />
+<h3><strong>Sala de Motores:</strong> [[Reactor Raijin]]</h3>
+<hr />
+<h3><strong>Catapulta de Lanzamiento:</strong> [[Centro de exploración Sora-miru]]</h3>
+<hr />
+<h3><strong>Artillería: Batería Principal Yagaa</strong></h3>
+<p>Torreta de calibre pesado con cañones de largo alcance. Es la pieza ofensiva definitiva, capaz de infligir un daño crítico masivo. Su potencia de fuego es el pilar del <strong>Kaigun Eterno</strong> para quebrar las líneas defensivas más resistentes.</p>
+<table><thead><tr><th>Arma (Real)</th><th>Nombre Juego</th><th>Tipo (Asignación)</th><th>Daño</th><th>Pen.</th><th>Recarga (s)</th><th>Peso (t)</th><th>Crew (Min/Opt)</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>356mm Type 94</strong></td><td><strong>Iai Type 94</strong></td><td>AH (Artillería Pesada)</td><td>180</td><td>100</td><td>16.0</td><td>80</td><td>20 / 30</td><td>WIP</td></tr>
+<tr><td><strong>152mm/50 cal</strong></td><td>[[AS EK - Makko Type 89 (152mm  50 cal 41st year)]]</td><td>AS (Artillería Secundaria)</td><td>60</td><td>30</td><td>6.0</td><td>20</td><td>6 / 9</td><td>WIP</td></tr>
+<tr><td><strong>127mm Type 89</strong></td><td><strong>Do Type 91</strong></td><td>AntiaereoPesado</td><td>25</td><td>15</td><td>3.5</td><td>10</td><td>5 / 8</td><td>WIP</td></tr>
+<tr><td><strong>25mm Type 96</strong></td><td>[[Kesa 89 (Type 96 25mm AT AA) AAH_EK]]</td><td>AAH (Anti Aéreo Pesado)</td><td>8</td><td>5</td><td>0.5</td><td>2</td><td>2 / 3</td><td>WIP</td></tr>
+</tbody></table>
+<hr />
+<p>==<strong>Sugerencia de Diseño para el Yagaa:</strong>==</p>
+<p>==Dado que el <strong>Yagaa</strong> es un buque de &quot;alcance máximo&quot;, podrías hacer que su <strong>Puente Pagoda</strong> sea muy vulnerable a los impactos (por su altura), pero que mientras esté operativo, aumente el rango de disparo de tus cañones en 2 casillas adicionales respecto al Hyou o el Rinkusu. %%==</p>
+<hr />
+<h3><strong>Slots</strong></h3>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>M</td><td>M</td><td></td></tr>
+<tr><td>S</td><td>S</td><td></td></tr>
+<tr><td>AAL</td><td>AAL</td><td></td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td></td></tr>
+</tbody></table>
+<p>[[Eternal Kaigun]]</p>
+    </article>
+  </main>
+</body>
+</html>

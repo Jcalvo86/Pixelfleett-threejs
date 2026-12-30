@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Project Status</title>
+  <style>
+    :root {
+      --bg: #0d131a;
+      --surface: #141e29;
+      --surface-2: #1a2735;
+      --border: #26384b;
+      --text: #e6eef7;
+      --muted: #93a7bd;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --info: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header .meta { color: var(--muted); font-size: 0.9rem; }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.95rem;
+    }
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .stat .label { color: var(--muted); font-size: 0.85rem; }
+    .stat .value { font-size: 1.25rem; font-weight: 700; margin-top: 0.25rem; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.5rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+    .badge-ok { background: rgba(34,197,94,0.16); color: var(--ok); border: 1px solid rgba(34,197,94,0.35); }
+    .badge-warn { background: rgba(245,158,11,0.16); color: var(--warn); border: 1px solid rgba(245,158,11,0.35); }
+    .badge-info { background: rgba(129,140,248,0.16); color: var(--info); border: 1px solid rgba(129,140,248,0.35); }
+    code {
+      background: var(--surface-2);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #cfe8ff;
+    }
+    .note {
+      background: var(--surface-2);
+      border-left: 3px solid var(--warn);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" style="width:100%;font-size:0.85rem;color:var(--muted);margin-bottom:0.35rem;">
+      <a href="../index.html" style="margin-left:0;">Inicio</a> <span> / </span> <span style="color:var(--text);">Project Status</span>
+    </nav>
+    <div>
+      <h1>⚓ PixelFleet — Project Status</h1>
+      <div class="meta">Proyecto activo: <code>pixelfleet-web</code> (Three.js + TypeScript + PWA/Capacitor) · Última actualización: 2026-12-29</div>
+    </div>
+    <nav>
+      <a href="../index.html">← Portal</a>
+      <a href="#pendientes">Pendientes</a>
+      <a href="#completado">Completado</a>
+      <a href="#arquitectura">Arquitectura</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid">
+      <div class="stat">
+        <div class="label">Cliente Activo</div>
+        <div class="value">Web (Three.js + TS)</div>
+      </div>
+      <div class="stat">
+        <div class="label">Flujo Principal</div>
+        <div class="value">5 Pantallas + PWA</div>
+      </div>
+      <div class="stat">
+        <div class="label">Batalla</div>
+        <div class="value">Dual-Arena 1/3 · 150 PTS</div>
+      </div>
+      <div class="stat">
+        <div class="label">Unity / Godot</div>
+        <div class="value">Referencia / Legacy</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Nota:</strong> El desarrollo activo está centrado en <code>pixelfleet-web/</code> (Vite + TypeScript + Three.js + PWA/Capacitor). La documentación fuente vive únicamente en HTML bajo <code>docs/</code>.
+    </div>
+
+    <section id="semanal" style="margin-top: 1.5rem;">
+      <h2>Avances por Semana (Última Sesión)</h2>
+      <ul>
+        <li><span class="badge badge-info">ÚLTIMA</span> <a href="progress/2026-W52.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W52 (corte 2026-12-29)</strong></a> — Migración completa a <code>pixelfleet-web/</code> (Three.js + TS, Dual-Arena <code>BATTLE_SYSTEM_SPEC</code>, partículas estilo Commandos y PWA/Capacitor).</li>
+        <li><span class="badge badge-info">WEB</span> <a href="web-migration/index.html" style="color:var(--accent);text-decoration:none;"><strong>PixelFleet Web (Three.js + TypeScript)</strong></a> — Arquitectura, especificación de batalla, equivalencias y roadmap completado (Hitos 0–5).</li>
+        <li><span class="badge badge-info">HIST</span> <a href="progress/2026-W48.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W48 (corte 2026-11-29)</strong></a> — UI Pixel Art 9-slice, Shader de Mar 3D, VFX PixelFX y migración de docs a HTML.</li>
+      </ul>
+    </section>
+
+    <section id="pendientes">
+      <h2>Próximos Pasos (<code>pixelfleet-web/</code>)</h2>
+      <ul>
+        <li><span class="badge badge-warn">ANDROID</span> Ejecutar <code>npm run cap:init-android</code> y <code>npm run cap:sync</code> en <code>pixelfleet-web/</code> para generar y probar el APK/AAB en dispositivo físico.</li>
+        <li><span class="badge badge-warn">CONTENIDO</span> Migrar el resto de cascos, armas y superestructuras de <code>pixelfleet-mobile/Assets/_Pixelfleet/Models/</code> hacia <code>public/data/*.json</code>.</li>
+        <li><span class="badge badge-warn">AUDIO</span> Integrar SFX navales y música en <code>public/assets/audio/</code> (disparos, explosiones, alarmas AA).</li>
+      </ul>
+    </section>
+
+    <section id="completado">
+      <h2>Completado en <code>pixelfleet-web/</code> (Three.js + TypeScript)</h2>
+      <ul>
+        <li><span class="badge badge-ok">CORE</span> <strong>Motor Web Ligero:</strong> <code>GameApp</code>, <code>EventBus</code> tipado, <code>ScreenRouter</code> con <code>dispose()</code>, <code>ObjectPool</code> zero-GC y <code>AssetManager</code> con <code>NearestFilter</code>.</li>
+        <li><span class="badge badge-ok">GRILLA &amp; MODULAR</span> <strong>HexGrid + Astillero:</strong> <code>HexMath</code> + <code>HexGridMesh</code> (<code>InstancedMesh</code>), <code>ShipAssembler</code> jerárquico y <code>ShipAppearanceApplier</code> multi-atlas.</li>
+        <li><span class="badge badge-ok">BATALLA</span> <strong>Dual-Arena (<code>BATTLE_SYSTEM_SPEC</code>):</strong> arenas <code>(0,0,0)</code> y <code>(1200,0,0)</code>, cámaras ortográficas (<code>orthoSize = 8.5</code>), split diagonal <code>1/3</code> en Acción, fin de ronda a <code>150 PTS</code>, incursiones aéreas en Ronda 2, balística de 2 tramos, rumbo fijo y ráfagas AA de 5 tiros.</li>
+        <li><span class="badge badge-ok">UI 2-CLICS</span> <strong>HUD Táctico y Pantallas:</strong> Menú Principal (con enlace directo al portal de docs), Misiones, Flota, Astillero 3D, Diálogos con retratos pixel-art, Barra Jefe Enemiga con 3 mini-barras y marcadores <code>!</code> / retícula <code>⌖</code>.</li>
+        <li><span class="badge badge-ok">VFX</span> <strong>Partículas estilo Commandos + Shaders:</strong> <code>PixelParticleSystem</code> (640 partículas 3D en 1 <code>InstancedMesh</code>), VFX progresivo por sección, <code>BowWakeFx</code>, <code>ToonPixelMaterial</code> y <code>PixelSeaMaterial</code>.</li>
+        <li><span class="badge badge-ok">MÓVIL</span> <strong>PWA + Capacitor:</strong> manifiesto fullscreen landscape, Service Worker offline (<code>vite-plugin-pwa</code>) y <code>capacitor.config.ts</code>.</li>
+      </ul>
+    </section>
+
+    <section id="arquitectura">
+      <h2>Decisiones Técnicas Firmes</h2>
+      <ul>
+        <li><span class="badge badge-info">MODULARIDAD</span> Límite estricto de <strong>250–300 líneas</strong> por archivo <code>.ts</code>, patrón Mediator + EventBus y cero alocaciones dentro de <code>update(dt)</code>.</li>
+        <li><span class="badge badge-info">PIXEL ART</span> Toda textura usa <code>THREE.NearestFilter</code>, <code>generateMipmaps = false</code> y <code>SRGBColorSpace</code>; overlays UI en HTML/CSS con <code>image-rendering: pixelated</code>.</li>
+        <li><span class="badge badge-info">BLENDER</span> Modelos modulares siguen las skills en <code>.agents/skills/</code> (<code>ww2-ship-module-builder</code>, <code>pixelfleet-modular-spec</code>, <code>pixelfleet-atlas-uv</code>).</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

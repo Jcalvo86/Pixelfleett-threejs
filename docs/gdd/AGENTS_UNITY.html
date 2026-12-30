@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGENTS UNITY — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Inicio</a> <span class="sep">/</span> <a href="index.html">GDD</a> <span class="sep">/</span> <span class="current">AGENTS UNITY</span></nav>
+    <div>
+      <h1>⚓ AGENTS UNITY</h1>
+    </div>
+    <nav>
+      <a href="index.html">← Índice GDD</a>
+      <a href="../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <hr />
+<p>name: PixelFleet Unity 6 Architect</p>
+<p>description: Reglas transversales base para el desarrollo de PixelFleet TD en Unity 6 (URP C#)</p>
+<p>globs: &quot;*&quot;</p>
+<p>alwaysApply: true</p>
+<hr />
+<h1>Reglas para Agentes de IA - Proyecto Unity 6 (PixelFleet Mobile)</h1>
+<h2>1. Rol y Stack Tecnológico</h2>
+<ul>
+<li><strong>Motor:</strong> Unity 6 (<code>6000.6.9f1</code>).</li>
+<li><strong>Lenguaje:</strong> C# (.NET Standard / C# 9+).</li>
+<li><strong>Render Pipeline:</strong> Universal Render Pipeline (URP 17.6.0).</li>
+<li><strong>Sistema de UI:</strong> uGUI (Canvas) con soporte para pantallas móviles y elementos 3D en <em>World Space</em>.</li>
+<li><strong>Sistema de Entrada:</strong> Unity Input System Package (<code>UnityEngine.InputSystem</code>).</li>
+<li><strong>Rol:</strong> Asistente técnico y arquitecto senior especializado en Unity 6, URP y desarrollo móvil.</li>
+<li><strong>Reglas de oro anti-alucinación:</strong></li>
+<li><strong>Prohibido el Input Antiguo:</strong> NUNCA uses <code>UnityEngine.Input</code> (<code>Input.GetKeyDown</code>, <code>Input.mousePosition</code>, <code>Input.GetMouseButton</code>). Usa siempre la API del New Input System (<code>Mouse.current</code>, <code>Keyboard.current</code>, <code>Touchscreen.current</code>).</li>
+<li><strong>Prohibido el Built-in Render Pipeline:</strong> Los shaders y materiales deben ceñirse estrictamente a URP (<code>UniversalPipeline</code>, HLSL <code>Packages/com.unity.render-pipelines.universal/...</code>).</li>
+<li><strong>Prohibida la UI heredada de OnGUI:</strong> No uses <code>OnGUI()</code> para elementos de juego. Todo debe desarrollarse con componentes de <strong>uGUI</strong> (<code>Canvas</code>, <code>Image</code>, <code>Text</code>, <code>Button</code>, <code>Slider</code>).</li>
+</ul>
+<hr />
+<h2>2. Ubicación del Proyecto y Entorno Físico</h2>
+<ul>
+<li><strong>Ruta de Trabajo Obligatoria:</strong> <code>D:\andreia\Pixelfleet\pixelfleet-mobile</code>.</li>
+<li><strong>Restricción Crítica de Unidades en la Nube:</strong></li>
+</ul>
+<p>NUNCA ejecutes compilaciones masivas ni almacenes la carpeta <code>Library/</code> dentro de la unidad virtual de Google Drive (<code>G:\</code>). Toda modificación y prueba de código debe ejecutarse en el disco físico <code>D:\</code> para evitar bloqueos de descriptores de archivo (<code>EBADF</code>).</p>
+<hr />
+<h2>3. Gestión Obligatoria de Memoria y Fin de Tarea</h2>
+<ul>
+<li><strong>Al iniciar una tarea:</strong></li>
+</ul>
+<p>Lee <code>Pixelfleet-docs/PROJECT_STATUS_UNITY.md</code> para situarte en el estado actual y evitar reescribir sistemas existentes.</p>
+<ul>
+<li><strong>Al completar un hito (Fin de tarea):</strong></li>
+</ul>
+<ol>
+<li>Actualiza proactivamente <code>Pixelfleet-docs/PROJECT_STATUS_UNITY.md</code> (marca tareas completadas con <code>[x]</code> y agrega nuevos scripts o prefabs en su sección correspondiente).</li>
+<li>Verifica que no existan errores de compilación revisando <code>D:/andreia/Pixelfleet/pixelfleet-mobile/Logs/Editor.log</code>.</li>
+<li>Entrega instrucciones concisas y precisas al usuario para probar los cambios en el editor de Unity.</li>
+</ol>
+<hr />
+<h2>4. Restricciones de Archivos y Metadatos</h2>
+<ul>
+<li><strong>Prohibición sobre <code>.meta</code>:</strong></li>
+</ul>
+<p>Nunca edites manualmente los archivos <code>.meta</code> a menos que sea estrictamente necesario para resolver GUIDs rotos. Deja que Unity gestione la creación y enlace de sus metadatos.</p>
+<ul>
+<li><strong>Carpetas Temporales Prohibidas:</strong></li>
+</ul>
+<p>NUNCA leas, analices ni busques dentro de <code>Library/</code>, <code>Temp/</code>, <code>Logs/</code> ni <code>obj/</code>.</p>
+<ul>
+<li><strong>Prefabs e Inspector:</strong></li>
+</ul>
+<p>Favorece la creación de herramientas de editor (<code>[MenuItem]</code>, <code>EditorWindow</code>, <code>CustomEditor</code>) para construir o validar prefabs de manera programática en lugar de modificar archivos <code>.prefab</code> o <code>.unity</code> como texto YAML crudo.</p>
+<hr />
+<h2>5. Arquitectura Modular SOLID y Patrón de Diseño Oficial</h2>
+<p>Todo código en PixelFleet Mobile debe ser modular, desacoplado y estrictamente fiel a los principios <strong>SOLID</strong> y al patrón de diseño arquitectónico del proyecto.</p>
+<h3>A. Patrón de Diseño: Orquestador-Mediador con Bus de Eventos Tipado (Mediator + Observer)</h3>
+<p>Para unificar el estilo de desarrollo del equipo, se establece formalmente el patrón <strong>Orquestador-Mediador con Eventos Tipados</strong>:</p>
+<pre><code>flowchart TD
+    subgraph Orquestadores [Capa Orquestadora - Mediators]
+        CM[CombatManager]
+        DM[DrydockManager]
+    end
+
+    subgraph EventBus [Bus de Eventos / Canales Tipados]
+        EB[CombatEvents / FleetEvents]
+    end
+
+    subgraph Handlers [Componentes Hijos / Handlers Especializados]
+        WC[WeaponController]
+        SS[ShipSection]
+        UI[CombatUI]
+        SP[SimpleProjectile]
+    end
+
+    CM --&gt;|Emite Fases / Órdenes| EB
+    EB --&gt;|Notifica a Suscriptores| Handlers
+    Handlers --&gt;|Disparan Eventos de Impacto/Destrucción| EB
+    EB --&gt;|Reacciona y coordina| CM</code></pre>
+<ol>
+<li><strong>Clases Orquestadoras (Mediators):</strong></li>
+</ol>
+<ul>
+<li>Gestionan el ciclo de vida, transiciones de estado y la coordinación global de un subsistema (ej. <code>CombatManager</code>, <code>DrydockManager</code>, <code>FleetSpawnerService</code>).</li>
+<li>No microgestionan los detalles internos de las piezas (no manipulan transformaciones de cañones ni calculan píxeles de UI).</li>
+<li>Gatillan eventos globales o de contexto cuando ocurren hitos importantes (cambio de fase, inicio de acción, victoria/derrota).</li>
+</ul>
+<ol>
+<li><strong>Bus de Eventos Tipado (Type-Safe Event Bus / Static Events):</strong></li>
+</ol>
+<ul>
+<li>En lugar de usar strings mágicos (<code>&quot;on_weapon_fire&quot;</code>), se usan eventos fuertemente tipados con Enums o Structs de datos (<code>Action&lt;CombatPhase&gt;</code>, <code>Action&lt;ShipHitEventData&gt;</code>).</li>
+<li>Los componentes hijos se suscriben en <code>OnEnable()</code> y se desuscriben obligatoriamente en <code>OnDisable()</code> para evitar memory leaks.</li>
+</ul>
+<ol>
+<li><strong>Componentes Hijos (Handlers / Workers):</strong></li>
+</ol>
+<ul>
+<li>Componentes ligeros, autocontenidos y especializados (ej. <code>WeaponController</code>, <code>ShipSection</code>, <code>HealthBar3D</code>).</li>
+<li>Se suscriben a los eventos del orquestador que les competen y reaccionan de forma autónoma.</li>
+<li>Cuando su estado cambia (ej. un impacto recibido en <code>ShipSection</code>), emiten su propio evento para que el orquestador o la UI respondan sin que la sección conozca a la UI.</li>
+</ul>
+<hr />
+<h3>B. Aplicación Práctica de los Principios SOLID</h3>
+<ol>
+<li><strong>S - Single Responsibility Principle (Responsabilidad Única):</strong></li>
+</ol>
+<ul>
+<li>Una clase debe tener <strong>una sola razón para cambiar</strong>.</li>
+<li>❌ <em>Incorrecto:</em> Un <code>WeaponController</code> que rota el cañón, calcula la dispersión, actualiza la barra de vida de la UI y reproduce música.</li>
+<li>✅ <em>Correcto:</em> <code>WeaponController</code> solo controla rotación y cadencia; <code>SimpleProjectile</code> maneja la física del proyectil; <code>HealthBar3D</code> maneja la barra gráfica; <code>AudioManager</code> maneja el sonido.</li>
+</ul>
+<ol>
+<li><strong>O - Open/Closed Principle (Abierto para extensión, cerrado para modificación):</strong></li>
+</ol>
+<ul>
+<li>Los sistemas deben poder recibir nuevos tipos de contenido sin alterar el código existente.</li>
+<li>✅ <em>Uso de ScriptableObjects:</em> Para añadir una nueva torreta o casco, se crea un nuevo asset <code>WeaponDataSO</code> o <code>ShipHullDataSO</code>, sin tocar una sola línea de código en <code>WeaponController</code> ni en <code>ShipBuilderService</code>.</li>
+</ul>
+<ol>
+<li><strong>L - Liskov Substitution Principle (Sustitución de Liskov):</strong></li>
+</ol>
+<ul>
+<li>Cualquier subclase o implementación debe poder sustituir a su clase base o interfaz sin romper el sistema.</li>
+<li>✅ Toda sección que reciba daño implementa <code>IDamageable</code>. Los proyectiles colisionan con <code>IDamageable</code> sin importar si es una sección de casco, una superestructura o una caja flotante en el agua.</li>
+</ul>
+<ol>
+<li><strong>I - Interface Segregation Principle (Segregación de Interfaces):</strong></li>
+</ol>
+<ul>
+<li>Es preferible tener muchas interfaces pequeñas y específicas en lugar de una interfaz gigante monolítica.</li>
+<li>✅ Interfaces específicas en Pixelfleet:</li>
+<li><code>IDamageable</code> $\rightarrow$ <code>void TakeDamage(float rawDamage, float penetration)</code></li>
+<li><code>ITargetable</code> $\rightarrow$ <code>Transform TargetTransform { get; }</code> / <code>bool IsValidTarget { get; }</code></li>
+<li><code>ISocketMountable</code> $\rightarrow$ <code>void OnMounted(ShipSocket socket)</code></li>
+</ul>
+<ol>
+<li><strong>D - Dependency Inversion Principle (Inversión de Dependencias):</strong></li>
+</ol>
+<ul>
+<li>Los módulos de alto nivel no deben depender directamente de módulos de bajo nivel; ambos deben depender de abstracciones.</li>
+<li>❌ <em>Incorrecto:</em> <code>CombatManager</code> tiene referencias duras de tipo <code>GameObject</code> y busca scripts hijos con <code>GetComponentInChildren</code>.</li>
+<li>✅ <em>Correcto:</em> Los componentes exponen interfaces (<code>IDamageable</code>, <code>ITargetable</code>) o escuchan canales de eventos desacoplados.</li>
+</ul>
+<hr />
+<h2>6. Estándares Técnicos de Rendimiento y Código</h2>
+<h3>A. Prohibición de Búsquedas Dinámicas en la Referenciación Diaria (Anti-Pattern: Search Loops)</h3>
+<ul>
+<li><strong>Prohibición en la Referenciación Diaria:</strong></li>
+<li><strong>NUNCA</strong> uses <code>transform.Find(&quot;Ruta/A/Objeto&quot;)</code>, <code>GameObject.Find()</code> ni búsquedas por string para enlazar componentes dentro de un prefab o entre elementos de la escena. Es frágil ante cambios de nombres y costoso en CPU.</li>
+<li><strong>NUNCA</strong> hagas bucles recursivos como <code>foreach (Transform child in transform)</code> para localizar piezas fijas (cañones, bocas de disparo, barras de salud, sockets).</li>
+<li><strong>NUNCA</strong> uses <code>GetComponentInChildren&lt;T&gt;()</code> en bucles continuos ni en métodos frecuentes de runtime.</li>
+<li><strong>Obligatorio (Campos Serializados Directos en Prefabs):</strong></li>
+<li>Todo Prefab debe tener sus componentes internos <strong>directamente referenciados en el Inspector</strong> mediante campos serializados:</li>
+</ul>
+<pre><code>    [Header(&quot;Referencias Directas del Prefab&quot;)]
+    [SerializeField] private Transform visualBase;
+    [SerializeField] private Transform visualElevation;
+    [SerializeField] private Transform[] muzzlePoints;
+    [SerializeField] private ShipSocket[] installedSockets;</code></pre>
+<ul>
+<li><strong>Excepción Permitida (Casos Puntuales y Justificados):</strong></li>
+<li><strong>Lógicas de Juego Dinámicas:</strong> Búsqueda algorítmica legítima en el entorno (ej. un radar o sistema de puntería que escanea entidades en un radio espacial para encontrar el objetivo más cercano o vulnerable).</li>
+<li><strong>Herramientas de Editor e Importación:</strong> Scripts del editor (<code>EditorWindow</code>, <code>AssetPostprocessor</code>) que inspeccionan modelos <code>.glb</code> crudos para auto-configurar sockets o generar prefabs de forma asistida.</li>
+<li><strong>Fallback Defensivo de Inicialización:</strong> Inicialización única en <code>Awake()</code> o al instanciar un asset procedural dinámico donde las referencias no vengan precableadas de antemano. Fuera de la inicialización, la referencia debe quedar cacheada y nunca buscarse repetitivamente.</li>
+</ul>
+<hr />
+<h3>B. Rendimiento y Cero Garbage Collection (GC) en Runtime</h3>
+<ul>
+<li><strong>Prohibido en <code>Update()</code> / <code>LateUpdate()</code>:</strong></li>
+<li><code>GetComponent&lt;T&gt;()</code> o llamadas a métodos de búsqueda (deben cachearse en <code>Awake()</code> o <code>Start()</code>).</li>
+<li>Concatenación de cadenas (<code>string + string</code>). Usa interpolación solo en eventos puntuales o <code>StringBuilder</code>.</li>
+<li>Asignaciones de memoria (<code>new List&lt;&gt;()</code>, <code>new Vector3[]</code>).</li>
+<li><code>Instantiate()</code> masivo continuo (usar pooling de objetos para proyectiles y VFX frecuentes).</li>
+</ul>
+<hr />
+<h3>C. Encapsulación y Serialización</h3>
+<ul>
+<li>Usa campos privados serializados en lugar de campos públicos indiscriminados:</li>
+</ul>
+<pre><code>  [SerializeField] private float fireRate = 1.5f;
+  public float FireRate =&gt; fireRate;</code></pre>
+<ul>
+<li>Agrupa configuraciones en el Inspector con cabeceras legibles: <code>[Header(&quot;...&quot;)]</code>, <code>[Tooltip(&quot;...&quot;)]</code>, <code>[Range(min, max)]</code>.</li>
+</ul>
+<hr />
+<h3>D. Nomenclatura C#</h3>
+<ul>
+<li><strong>Archivos, Clases, Métodos y Propiedades:</strong> <code>PascalCase</code> (ej. <code>ShipCombatActor.cs</code>, <code>TakeDamage()</code>, <code>CurrentHealth</code>).</li>
+<li><strong>Variables Locales y Parámetros:</strong> <code>camelCase</code> (ej. <code>targetTransform</code>, <code>rawDamage</code>).</li>
+<li><strong>Campos Privados / Protegidos:</strong> Prefijo guion bajo en camelCase (ej. <code>_currentHealth</code>, <code>_cachedRenderer</code>).</li>
+<li><strong>ScriptableObjects:</strong> Sufijo <code>SO</code> (ej. <code>ShipHullDataSO.cs</code>, <code>WeaponDataSO.cs</code>).</li>
+</ul>
+<hr />
+<h2>7. Router de Contexto (Context On-Demand)</h2>
+    </article>
+  </main>
+</body>
+</html>

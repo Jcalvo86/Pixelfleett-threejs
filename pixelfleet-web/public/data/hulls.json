@@ -1,0 +1,33 @@
+[
+  {
+    "id": "ek_neko",
+    "name": "Casco Neko",
+    "modelUrl": "/assets/models/hulls/hull_x24_EK_Neko.glb",
+    "baseHealth": 600,
+    "baseArmor": 15,
+    "hexLength": 3,
+    "installedSlots": [
+      { "slotId": "Artilleria de proa", "localPosition": [0, 0.5, 4.3], "localRotation": [0, 0, 0], "slotType": "weapon" },
+      { "slotId": "Puente", "localPosition": [0, 0.5, 2.0], "localRotation": [0, 0, 0], "slotType": "superstructure" },
+      { "slotId": "Soporte", "localPosition": [0, 0.5, 0.1], "localRotation": [0, 0, 0], "slotType": "superstructure" },
+      { "slotId": "Sala de maquinas", "localPosition": [0, 0.5, -1.6], "localRotation": [0, 0, 0], "slotType": "superstructure" },
+      { "slotId": "Artilleria de popa", "localPosition": [0, 0.5, -4.3], "localRotation": [0, 180, 0], "slotType": "weapon" }
+    ]
+  },
+  {
+    "id": "lac_uss_ward",
+    "name": "USS Ward",
+    "modelUrl": "/assets/models/hulls/hull_USS_Ward.glb",
+    "baseHealth": 1800,
+    "baseArmor": 12,
+    "hexLength": 3,
+    "installedSlots": [
+      { "slotId": "Cañon de proa", "localPosition": [0, 0.5, 3.5], "localRotation": [0, 0, 0], "slotType": "weapon" },
+      { "slotId": "Puente de mando", "localPosition": [0, 0, 0], "localRotation": [0, 0, 0], "slotType": "superstructure" },
+      { "slotId": "Sala de máquinas", "localPosition": [0, 0, 0], "localRotation": [0, 0, 0], "slotType": "superstructure" },
+      { "slotId": "Espacio posterior", "localPosition": [0, 0.5, -1.5], "localRotation": [0, 0, 0], "slotType": "object" },
+      { "slotId": "Soporte", "localPosition": [0, 0, 0], "localRotation": [0, 0, 0], "slotType": "superstructure" },
+      { "slotId": "Cañon de popa", "localPosition": [0, 0.5, -4.0], "localRotation": [0, 180, 0], "slotType": "weapon" }
+    ]
+  }
+]

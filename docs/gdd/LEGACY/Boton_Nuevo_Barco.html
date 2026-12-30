@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boton Nuevo Barco — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">Boton Nuevo Barco</span></nav>
+    <div>
+      <h1>⚓ Boton Nuevo Barco</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Botón &quot;Nuevo Barco&quot; - Documentación</h1>
+<h2>Descripción General</h2>
+<p>El botón &quot;Nuevo Barco&quot; es una funcionalidad agregada al sistema de selección de barcos que permite a los usuarios crear barcos vacíos desde cero, siguiendo el flujo existente de selección y edición.</p>
+<h2>Arquitectura</h2>
+<h3>Componentes Involucrados</h3>
+<h4>1. ShipSelection_UI</h4>
+<ul>
+<li><strong>Método</strong>: <code>CreateNewShipButton()</code></li>
+<li><strong>Método</strong>: <code>OnNewShipButtonClicked()</code></li>
+<li><strong>Responsabilidad</strong>: Crear y manejar el botón &quot;Nuevo Barco&quot; en la UI</li>
+</ul>
+<h4>2. ShipSelection_Manager</h4>
+<ul>
+<li><strong>Método</strong>: <code>CreateNewShip()</code></li>
+<li><strong>Método</strong>: <code>CreateEmptyShipData(HullData hullData)</code></li>
+<li><strong>Responsabilidad</strong>: Lógica de creación del barco vacío</li>
+</ul>
+<h3>Flujo de Funcionamiento</h3>
+<pre><code>1. Usuario hace click en &quot;Nuevo Barco&quot;
+   ↓
+2. ShipSelection_UI.OnNewShipButtonClicked()
+   ↓
+3. ShipSelection_Manager.CreateNewShip()
+   ↓
+4. Obtener primer casco disponible del inventario
+   ↓
+5. Crear ShipData vacío con el casco
+   ↓
+6. Seleccionar el nuevo barco (crea preview)
+   ↓
+7. Iniciar edición inmediatamente
+   ↓
+8. ShipBuilding_Manager.LoadPresetShip()</code></pre>
+<h2>Implementación</h2>
+<h3>1. UI - ShipSelection_UI</h3>
+<h4>Creación del Botón</h4>
+<pre><code>private void CreateNewShipButton()
+{
+    // Usar el mismo prefab que los barcos normales
+    var button = Instantiate(presetShipButtonPrefab);
+    var textComponent = button.GetComponentInChildren&lt;TextMeshProUGUI&gt;();
+    textComponent.text = &quot;Nuevo Barco&quot;;
+    
+    // Configurar click handler
+    var buttonComponent = button.GetComponent&lt;Button&gt;();
+    buttonComponent.onClick.AddListener(OnNewShipButtonClicked);
+    
+    // Agregar al panel
+    button.transform.SetParent(presetShipsPanel, false);
+}</code></pre>
+<h4>Manejo del Click</h4>
+<pre><code>private void OnNewShipButtonClicked()
+{
+    if (selectionManager != null)
+    {
+        selectionManager.CreateNewShip();
+    }
+}</code></pre>
+<h3>2. Manager - ShipSelection_Manager</h3>
+<h4>Creación del Barco</h4>
+<pre><code>public void CreateNewShip()
+{
+    // Validaciones
+    if (isLoadingShip || buildingManager == null || inventory == null)
+        return;
+    
+    // Obtener primer casco disponible
+    var availableHulls = inventory.GetAvailableHulls();
+    var firstHull = availableHulls.FirstOrDefault();
+    
+    if (firstHull == null)
+    {
+        Debug.LogError(&quot;No hay cascos disponibles&quot;);
+        return;
+    }
+    
+    // Crear ShipData vacío
+    var newShipData = CreateEmptyShipData(firstHull);
+    
+    // Seleccionar y editar
+    SelectShip(newShipData);
+    isLoadingShip = true;
+    OnEditRequested?.Invoke();
+    buildingManager.LoadPresetShip(newShipData);
+}</code></pre>
+<h4>Creación de ShipData Vacío</h4>
+<pre><code>private ShipData CreateEmptyShipData(HullData hullData)
+{
+    var newShipData = ScriptableObject.CreateInstance&lt;ShipData&gt;();
+    
+    // Configurar datos básicos
+    newShipData.shipName = $&quot;Nuevo Barco - {hullData.hullName}&quot;;
+    newShipData.shipDescription = &quot;Barco recién creado, sin módulos instalados&quot;;
+    newShipData.hullData = hullData;
+    
+    // Inicializar listas vacías
+    newShipData.installedModules = new List&lt;InstanceModuleData&gt;();
+    newShipData.superstructureSlots = new List&lt;SuperstructureSlotData&gt;();
+    newShipData.weaponSlots = new List&lt;WeaponSlotData&gt;();
+    
+    return newShipData;
+}</code></pre>
+<h2>Integración con Flujo Existente</h2>
+<h3>Reutilización de Métodos</h3>
+<ul>
+<li>✅ <code>SelectShip()</code> - Para crear preview y actualizar UI</li>
+<li>✅ <code>RequestEdit()</code> - Para iniciar la edición</li>
+<li>✅ <code>LoadPresetShip()</code> - Para cargar en el editor</li>
+<li>✅ <code>CreateShipPreview()</code> - Para mostrar el barco vacío</li>
+</ul>
+<h3>Eventos Reutilizados</h3>
+<ul>
+<li>✅ <code>OnShipSelected</code> - Notifica selección del nuevo barco</li>
+<li>✅ <code>OnEditRequested</code> - Notifica inicio de edición</li>
+<li>✅ <code>OnShipLoadCompleted</code> - Notifica carga completada</li>
+</ul>
+<h2>Ventajas de la Implementación</h2>
+<h3>1. Consistencia</h3>
+<ul>
+<li><strong>Mismo flujo</strong>: Usa exactamente el mismo flujo que barcos prearmados</li>
+<li><strong>Misma UI</strong>: Mismo prefab de botón y comportamiento</li>
+<li><strong>Mismos eventos</strong>: Reutiliza todos los eventos existentes</li>
+</ul>
+<h3>2. Simplicidad</h3>
+<ul>
+<li><strong>Sin cambios estructurales</strong>: No requiere modificar arquitectura existente</li>
+<li><strong>Mínimo código</strong>: Solo agrega funcionalidad, no modifica existente</li>
+<li><strong>Fácil mantenimiento</strong>: Sigue patrones establecidos</li>
+</ul>
+<h3>3. Escalabilidad</h3>
+<ul>
+<li><strong>Fácil extensión</strong>: Para agregar selección de casco específico</li>
+<li><strong>Preparado para futuro</strong>: Base sólida para más funcionalidades</li>
+<li><strong>Integración natural</strong>: Con sistemas existentes</li>
+</ul>
+<h2>Configuración en Unity</h2>
+<h3>1. Verificar Inventario</h3>
+<ul>
+<li>Asegurar que <code>Ship_Inventory</code> tenga cascos disponibles</li>
+<li>Verificar que <code>GetAvailableHulls()</code> devuelva al menos un casco</li>
+</ul>
+<h3>2. Verificar Referencias</h3>
+<ul>
+<li><code>ShipSelection_Manager.inventory</code> debe estar asignado</li>
+<li><code>ShipSelection_Manager.buildingManager</code> debe estar asignado</li>
+<li><code>ShipSelection_UI.presetShipButtonPrefab</code> debe estar asignado</li>
+</ul>
+<h3>3. Testing</h3>
+<ol>
+<li><strong>Ejecutar escena</strong> de selección de barcos</li>
+<li><strong>Verificar</strong> que aparece el botón &quot;Nuevo Barco&quot; al final</li>
+<li><strong>Hacer click</strong> en el botón</li>
+<li><strong>Verificar</strong> que se crea preview del barco vacío</li>
+<li><strong>Verificar</strong> que se inicia la edición automáticamente</li>
+</ol>
+<h2>Logs de Debug</h2>
+<h3>Logs Esperados</h3>
+<pre><code>[ShipSelection_UI] CreateNewShipButton() - Botón &#x27;Nuevo Barco&#x27; creado exitosamente
+[ShipSelection_UI] OnNewShipButtonClicked() - Botón &#x27;Nuevo Barco&#x27; clickeado
+[ShipSelection_Manager] CreateNewShip() - Iniciando creación de nuevo barco
+[ShipSelection_Manager] CreateNewShip() - Usando casco: [Nombre del Casco]
+[ShipSelection_Manager] CreateEmptyShipData() - ShipData creado: Nuevo Barco - [Nombre del Casco]
+[ShipSelection_Manager] SelectShip() - Seleccionando barco: Nuevo Barco - [Nombre del Casco]
+[ShipSelection_Manager] CreateNewShip() - Cargando nuevo barco: Nuevo Barco - [Nombre del Casco]</code></pre>
+<h2>Consideraciones Futuras</h2>
+<h3>Mejoras Posibles</h3>
+<ol>
+<li><strong>Selección de casco</strong>: Permitir elegir casco específico</li>
+<li><strong>Plantillas</strong>: Crear desde plantillas predefinidas</li>
+<li><strong>Nombres personalizados</strong>: Permitir nombrar el barco</li>
+<li><strong>Guardado automático</strong>: Guardar barcos creados</li>
+</ol>
+<h3>Integración con Otros Sistemas</h3>
+<ol>
+<li><strong>Sistema de guardado</strong>: Integrar con persistencia</li>
+<li><strong>Inventario del jugador</strong>: Verificar disponibilidad de cascos</li>
+<li><strong>Sistema de progresión</strong>: Desbloquear cascos por nivel</li>
+</ol>
+<h2>Conclusión</h2>
+<p>El botón &quot;Nuevo Barco&quot; proporciona una funcionalidad esencial para la creación de barcos desde cero, manteniendo la consistencia con el flujo existente y reutilizando al máximo los sistemas ya implementados. Su implementación es simple, escalable y fácil de mantener.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armas — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#game-concepts">Game Concepts</a> <span class="sep">/</span> <span class="current">Armas</span></nav>
+    <div>
+      <h1>⚓ Armas</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Armas e Instalaciones Ofensivas</h1>
+<p>Este documento define la estructura técnica de las armas en <em>PixelFleet TD</em> y los parámetros que determinan su funcionamiento en el combate táctico naval.</p>
+<h2>1. Categorías y Slots</h2>
+<p>Las armas están diseñadas para equiparse en slots o &quot;monturas&quot; específicas de los barcos. Cada arma pertenece a una de las siguientes clasificaciones principales, lo que define el tipo de montura que exige y su rol general:</p>
+<ul>
+<li><strong>AC (&quot;Anti-Capital&quot;):</strong> Artillería superpesada (ej. 16&quot;, 18&quot;). Diseñada para destruir acorazados a distancias máximas.</li>
+<li><strong>AH (&quot;Artillery Heavy&quot;):</strong> Artillería pesada (ej. 14&quot;). Torretas de gran calibre para acorazados.</li>
+<li><strong>AS (&quot;Artillery Standard&quot;):</strong> Artillería de estándar o de crucero pesado (ej. 8&quot;, 6&quot;). Equilibrada y con buen volumen de fuego.</li>
+<li><strong>AL (&quot;Artillery Light&quot;):</strong> Artillería ligera o destructores (ej. 5&quot;, 120mm). Fuego rápido, ideal para corto rango o fuego antiaéreo secundario.</li>
+<li><strong>AAH (&quot;Anti-Air Heavy&quot;):</strong> Antiaéreas pesadas (ej. Bofors 40mm).</li>
+<li><strong>AAL (&quot;Anti-Air Light&quot;):</strong> Antiaéreas ligeras o ametralladoras (ej. Oerlikon 20mm).</li>
+<li><strong>TRP (&quot;Torpedo&quot;):</strong> Tubos lanzatorpedos, letales en combate a quemarropa.</li>
+<li><strong>DC (&quot;Depth Charge&quot;):</strong> Cargas de profundidad o lanzadores antisubmarinos.</li>
+</ul>
+<h2>2. Atributos Base</h2>
+<p>Cada arma cuenta con una tabla de <strong>Datos Técnicos</strong> que define su desempeño por defecto:</p>
+<ul>
+<li><strong>Daño Base:</strong> El impacto cinético o explosivo crudo infligido por impacto.</li>
+<li><strong>Penetración:</strong> Capacidad de atravesar o destrozar el blindaje/fuselaje del enemigo.</li>
+<li><strong>Recarga:</strong> El tiempo de ciclo de fuego (en segundos). Define la cadencia de fuego (Rate of Fire).</li>
+<li><strong>Peso:</strong> La carga en toneladas que suma al barco. Los cascos tienen límites de peso.</li>
+<li><strong>Tripulación:</strong> El personal requerido para operar el montaje (Mínima 75% de la óptima / Óptima).</li>
+</ul>
+<h2>3. Atributos Avanzados y Supervivencia</h2>
+<p>Recientemente se han incorporado parámetros detallados para simular el daño a los componentes (las armas pueden ser destruidas o averiadas) y mecánicas de puntería más precisas:</p>
+<ul>
+<li><strong>Salud y Degradación:</strong> Puntos de vida estructurales de la propia torreta. A medida que disminuye, el arma pierde rendimiento:</li>
+<li><strong>Entre 50% y 25% de Salud:</strong> La torreta funciona a un tercio (1/3) de su velocidad normal y sufre una <strong>penalización del -25%</strong> en su probabilidad de acierto.</li>
+<li><strong>Menos del 25% de Salud:</strong> Sufre una <strong>penalización del -50%</strong> en la probabilidad de acierto.</li>
+<li><strong>0% de Salud:</strong> El arma queda destruida e inutilizada.</li>
+<li><strong>Blindaje de Escudo:</strong> Capa de protección inicial (puntos de aguante). Todo daño recibido por la torreta disminuye primero este blindaje. Una vez que el escudo se agota (0 puntos), el daño restante y futuro comienza a reducir directamente la <strong>Salud</strong> del arma.</li>
+<li><strong>Probabilidad de Detonación:</strong> Cierto riesgo porcentual de que la munición del pañol estalle. Este riesgo puede gatillarse a partir de que la <strong>Salud del arma cae al 50% o menos</strong> (no requiere que llegue a 0). Una detonación significa un daño catastrófico a la estructura general del barco.</li>
+<li><strong>Límite de Rotación:</strong> El arco de fuego de la torreta (ej. <code>180</code> grados cubre un costado, <code>360</code> grados en una plataforma libre).</li>
+<li><strong>Factor de Precisión Dinámico:</strong> La posibilidad matemática de acertar un golpe. Cada arma tiene una eficacia y nivel de acierto distinto para cada uno de los 4 Rangos de Combate. El acierto sube con el uso de sistemas como radares y monitores de fuego, y baja por daños (ver Salud) o por elementos del entorno (humo, mala visibilidad).</li>
+</ul>
+<h2>4. Rendimiento por Rango</h2>
+<p>Las armas interaccionan directamente con el sistema de <em>Distancia Relativa Abstracta</em> del juego. No todas las armas sirven a todas las distancias. Cada arma posee una <strong>Eficacia y Rol</strong> según el rango:</p>
+<ul>
+<li><strong>Rango 1 (Quemrarropa / 0-10 km):</strong> Dominio de torpedos y artillería ligera (AL). Aquí las torretas antiaéreas y cañones pequeños tienen +100% de eficacia, mientras que las de gran calibre (AC/AH) sufren enormes penalizaciones de giro y puntería.</li>
+<li><strong>Rango 2 (Media Distancia / 10-20 km):</strong> &quot;Boxeo Naval&quot;. Dominio de la artillería estándar e intermedia (AS/AL).</li>
+<li><strong>Rango 3 (Larga Distancia / 20-35 km):</strong> Duelo clásico de acorazados. Dominio del gran calibre (AH). Las armas de menor calibre a menudo tienen un 0% de alcance.</li>
+<li><strong>Rango 4 (Horizonte / +35 km):</strong> Rango de portaviones y artillería superpesada (AC). Extrema dispersión, solo cañones gigantescos como el 460mm pueden disparar aquí.</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

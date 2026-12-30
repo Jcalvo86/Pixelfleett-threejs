@@ -1,0 +1,109 @@
+import type { EventBus } from '@core/EventBus';
+import { clamp } from '@core/MathUtils';
+import type { CombatEventMap, WeaponMode, WeaponSelectionPayload } from '@combat/CombatEvents';
+import { TACTICAL_RANGE_METERS } from '@combat/CombatRoundRules';
+
+export interface WeaponActionCallbacks {
+  onSelectMode: (mode: WeaponMode) => void;
+  onToggleGroupArtillery: () => boolean;
+  isGroupArtilleryEnabled: () => boolean;
+}
+
+export class WeaponActionBar {
+  private readonly el: HTMLDivElement;
+  private readonly titleEl: HTMLDivElement;
+  private readonly prepStatsEl: HTMLDivElement;
+  private readonly actionsContainer: HTMLDivElement;
+  private readonly unsubscribe: () => void;
+  private readonly callbacks: WeaponActionCallbacks;
+
+  constructor(root: HTMLElement, bus: EventBus<CombatEventMap>, callbacks: WeaponActionCallbacks) {
+    this.callbacks = callbacks;
+    this.el = document.createElement('div');
+    this.el.className = 'weapon-action-bar hidden';
+
+    this.titleEl = document.createElement('div');
+    this.titleEl.className = 'weapon-action-title';
+    this.prepStatsEl = document.createElement('div');
+    this.prepStatsEl.className = 'weapon-prep-stats';
+    this.actionsContainer = document.createElement('div');
+    this.actionsContainer.style.display = 'flex';
+    this.actionsContainer.style.flexDirection = 'column';
+    this.actionsContainer.style.gap = '6px';
+
+    this.el.append(this.titleEl, this.prepStatsEl, this.actionsContainer);
+    root.appendChild(this.el);
+
+    this.unsubscribe = bus.on('weaponSelected', (payload) => this.render(payload));
+  }
+
+  private render(payload: WeaponSelectionPayload | null): void {
+    if (!payload) {
+      this.el.classList.add('hidden');
+      return;
+    }
+
+    this.titleEl.textContent = `${payload.name} (${payload.health}/${payload.maxHealth} HP)`;
+    this.actionsContainer.innerHTML = '';
+
+    if (payload.phase === 'Preparation') {
+      let maxMeters = 0;
+      for (let i = 0; i < 4; i++) {
+        if (payload.rangeEfficacy[i] > 0) maxMeters = TACTICAL_RANGE_METERS[i];
+      }
+      const inRange = payload.rangeEfficacy[payload.currentRange - 1] > 0;
+      const status = inRange ? 'EN ALCANCE' : 'FUERA DE ALCANCE';
+      this.prepStatsEl.innerHTML = `
+        <div><strong>${status}</strong> (${payload.currentDistanceMeters}m / máx ${maxMeters}m)</div>
+        <div>Daño: ${payload.baseDamage} · Pen: ${payload.penetration} · Recarga: ${payload.cooldown}s</div>
+        <div>R1–R4: ${payload.rangeEfficacy.join('% / ')}%</div>
+      `;
+      this.prepStatsEl.style.display = 'block';
+    } else {
+      this.prepStatsEl.style.display = 'none';
+      const isAAHeavy = payload.groupType === 'AntiAirHeavy';
+      const isAALight = payload.groupType === 'AntiAirLight';
+
+      if (isAAHeavy || isAALight) {
+        this.addBtn('✈ ANTIAÉREO (AA)', payload.mode === 'AntiAir', () => this.callbacks.onSelectMode('AntiAir'));
+        if (isAAHeavy) {
+          this.addBtn('🎯 ATACAR BARCO', payload.mode === 'Artillery', () => this.callbacks.onSelectMode('Artillery'));
+        }
+      } else {
+        const groupBtn = this.addBtn(
+          `⚓ TODA ARTILLERÍA: ${this.callbacks.isGroupArtilleryEnabled() ? 'ON' : 'OFF'}`,
+          this.callbacks.isGroupArtilleryEnabled(),
+          () => {
+            const next = this.callbacks.onToggleGroupArtillery();
+            groupBtn.textContent = `⚓ TODA ARTILLERÍA: ${next ? 'ON' : 'OFF'}`;
+            groupBtn.classList.toggle('active', next);
+          },
+        );
+      }
+
+      this.addBtn('✚ REPARAR', payload.mode === 'Repair', () => this.callbacks.onSelectMode('Repair'));
+      this.addBtn('⏸ ESPERA', payload.mode === 'HoldFire', () => this.callbacks.onSelectMode('HoldFire'));
+    }
+
+    this.el.classList.remove('hidden');
+    const x = clamp(payload.screenX + 14, 10, Math.max(10, window.innerWidth - 236));
+    const y = clamp(payload.screenY - 120, 64, Math.max(64, window.innerHeight - 280));
+    this.el.style.left = `${x}px`;
+    this.el.style.top = `${y}px`;
+  }
+
+  private addBtn(label: string, active: boolean, onClick: () => void): HTMLButtonElement {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = active ? 'weapon-mode-btn active' : 'weapon-mode-btn';
+    btn.textContent = label;
+    btn.addEventListener('click', onClick);
+    this.actionsContainer.appendChild(btn);
+    return btn;
+  }
+
+  dispose(): void {
+    this.unsubscribe();
+    this.el.remove();
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Combate   Rangos y Distancia — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#game-concepts">Game Concepts</a> <span class="sep">/</span> <span class="current">Combate   Rangos y Distancia</span></nav>
+    <div>
+      <h1>⚓ Combate   Rangos y Distancia</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Distancia Relativa Abstracta y Rangos de Combate</h1>
+<p>Hemos estructurado los rangos en PixelFleet TD alejándonos de un tablero de posiciones fijas y moviéndonos hacia un sistema de <strong>Distancia Relativa Abstracta</strong>.</p>
+<h2>1. El Concepto de &quot;Distancia de Tablero&quot;</h2>
+<p>No existe un mapa con coordenadas (X, Y). El combate ocurre entre dos tableros enfrentados (el tuyo y el del enemigo). La <strong>Distancia</strong> es un valor único y compartido por toda tu flota.</p>
+<ul>
+<li><strong>Todos en el mismo barco (literalmente):</strong> Si tu tablero está a &quot;Distancia 2&quot;, todos tus barcos están en ese rango. No hay barcos &quot;adelantados&quot; o &quot;atrás&quot;.</li>
+<li><strong>Eje Lineal:</strong> La estrategia no es rodear al enemigo, sino decidir a qué distancia quieres que ocurra el intercambio de disparos.</li>
+</ul>
+<h2>2. Los 4 Rangos de Combate</h2>
+<p>Hemos ampliado la escala a 4 zonas para diferenciar mejor la artillería &quot;Capital&quot; de la de &quot;Crucero&quot;.</p>
+<h3><strong>Rango 4 (Horizonte / +35 km)</strong></h3>
+<ul>
+<li><strong>Territorio:</strong> <em>Super-Heavy Battleships</em> (Yamato, Iowa) y <em>Portaaviones</em>.</li>
+<li><strong>Dinámica:</strong> Solo los calibres masivos (460mm, 406mm) llegan aquí.</li>
+<li><strong>Dispersión:</strong> Muy alta. Es fuego de supresión o suerte.</li>
+<li><strong>Cruceros/Destructores:</strong> No pueden devolver el fuego. Solo intentan esquivar y cerrar distancia.</li>
+</ul>
+<h3><strong>Rango 3 (Larga Distancia / 20 - 35 km)</strong></h3>
+<ul>
+<li><strong>Territorio:</strong> Acorazados Estándar y Cruceros de Batalla.</li>
+<li><strong>Dinámica:</strong> Zona de duelo de artillería pesada.</li>
+<li><strong>Eficacia:</strong> Los acorazados tienen precisión óptima. Los cruceros pesados (8&quot;) empiezan a tener alcance efectivo pero con daño reducido por la distancia (pérdida de energía cinética).</li>
+</ul>
+<h3><strong>Rango 2 (Media Distancia / 10 - 20 km)</strong></h3>
+<ul>
+<li><strong>Territorio:</strong> Cruceros (Ligeros y Pesados).</li>
+<li><strong>Dinámica:</strong> El &quot;boxeo&quot; naval.</li>
+<li><strong>Eficacia:</strong> Volumen de fuego supera a la precisión. Los cañones de 6&quot; y 5&quot; (DDs modernos) entran en juego.</li>
+<li><strong>Riesgo:</strong> Los acorazados aquí son letales pero vulnerables a ser saturados por incendios (HE).</li>
+</ul>
+<h3><strong>Rango 1 (Quemrarropa / 0 - 10 km)</strong></h3>
+<ul>
+<li><strong>Territorio:</strong> Destructores y Torpederos.</li>
+<li><strong>Dinámica:</strong> Zona de muerte rápida.</li>
+<li><strong>Torpedos:</strong> Probabilidad de impacto crítica.</li>
+<li><strong>Cañones Grandes:</strong> Sufren penalización masiva de puntería (las torretas no giran tan rápido).</li>
+<li><strong>Secundarias:</strong> Las baterías AA y secundarias se usan contra barcos.</li>
+</ul>
+<h2>3. Matriz de Eficacia de Armas</h2>
+<p>Para representar esto, cada arma tendrá una <strong>Tabla de Rendimiento por Rango</strong>:</p>
+<table><thead><tr><th>Arma</th><th>R1 (0-10)</th><th>R2 (10-20)</th><th>R3 (20-35)</th><th>R4 (+35)</th></tr></thead><tbody>
+<tr><td><strong>120mm (Destructor)</strong></td><td><strong>100%</strong></td><td>60%</td><td>0% (Fuera de Rango)</td><td>0%</td></tr>
+<tr><td><strong>203mm (Crucero)</strong></td><td>80%</td><td><strong>100%</strong></td><td>40% (Alta dispersión)</td><td>0%</td></tr>
+<tr><td><strong>460mm (Yamato)</strong></td><td>20% (Lento giro)</td><td>80%</td><td><strong>100%</strong></td><td>50%</td></tr>
+<tr><td><strong>Torpedo</strong></td><td><strong>Letal</strong></td><td>0%</td><td>0%</td><td>0%</td></tr>
+</tbody></table>
+<blockquote><em>Notas:</em></blockquote>
+<blockquote><em>- Para ver cómo la Eficacia afecta el cálculo de daño y penetración, consultar: [[Combate - Mecanicas de Daño]]</em></blockquote>
+<blockquote><em>- Este porcentaje base (Eficacia) representa el <strong>Factor de Precisión Dinámico</strong>. Interactúa directamente con la penalización por daño en la <strong>Salud</strong> de la torreta y modificadores de sensores/humo. Ver: [[Armas]]</em></blockquote>
+<h2>4. Aplicación Táctica (Resumen de Diseño)</h2>
+<p>El juego se convierte en una gestión de la &quot;Ventana de Oportunidad&quot;:</p>
+<ol>
+<li><strong>Fase de Aproximación (R4 -&gt; R3):</strong> Soportar el bombardeo pesado. Las naves ligeras usan humo o velocidad para maximizar su evasión (Evasion Tanking).</li>
+<li><strong>Fase de Duelo (R3 -&gt; R2):</strong> Decisión crítica. ¿Me quedo en R2 donde mis cruceros hacen daño, o arriesgo ir a R1?</li>
+<li><strong>Fase de Asalto (R2 -&gt; R1):</strong> &quot;All-in&quot;. Si un destructor entra en R1, debe matar o morir. Si un Acorazado es atrapado en R1 por destructores, depende de sus escoltas para sobrevivir.</li>
+</ol>
+<p>Este sistema permite roles muy claros:</p>
+<ul>
+<li><strong>Acorazados:</strong> Reyes de R3 y R4. Artillería de asedio.</li>
+<li><strong>Cruceros:</strong> Dominadores de R2. Escoltas anti-aéreos y cazadores de destructores.</li>
+<li><strong>Destructores:</strong> Asesinos de R1. Inútiles en R4/R3 ofensivamente, pero vitales para pantallar.</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

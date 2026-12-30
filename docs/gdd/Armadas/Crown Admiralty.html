@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crown Admiralty — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#armadas">Armadas</a> <span class="sep">/</span> <span class="current">Crown Admiralty</span></nav>
+    <div>
+      <h1>⚓ Crown Admiralty</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p>Almirantazgo de la Corona</p>
+<p><strong>“El imperio jamás se hunde.”</strong></p>
+<p>Los restos del viejo continente británico se transformaron en una cadena de islas-catedral construidas sobre los cimientos de castillos sumergidos. La Crown Admiralty preserva la pompa y la tradición como estandartes de civilización frente al caos salino. Sus naves combinan elegancia art déco con ingeniería conservadora, y sus capitanes se visten como caballeros de un nuevo Camelot oceánico. Gobernados por una aristocracia anfibia, cada batalla es una ópera.</p>
+<blockquote>Su estilo puede parecer anticuado, pero su disciplina y puntería siguen marcando la diferencia entre honor y hundimiento.</blockquote>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td>Filosofía</td><td>Resistencia imperturbable, estrategia marítima centenaria, tradición imperial.</td></tr>
+<tr><td>Estrategia</td><td>Defensa estratégica, control de rutas marítimas, golpes quirúrgicos.</td></tr>
+<tr><td>Actitud</td><td>Elegancia bajo presión, cortesía férrea, humor seco en medio del caos.</td></tr>
+<tr><td>Estética</td><td>Noblesca, con nombres derivados de títulos, castillos, caballeros, y símbolos heráldicos.</td></tr>
+</tbody></table>
+<p>_Ejemplo de nombres de barcos_: _Lancaster_, _Galahad_, _Windsor_, _Durandal_</p>
+<p>_Cañones_: _Tower_, _Lance_, _Yeoman_</p>
+<p>_Aviones_: _Griffin_, _Spire_, _Warden_</p>
+<h2>_La Llama Inextinguible_</h2>
+<p>Cuando el Támesis se alzó y Londres se volvió lago, muchos pensaron que aquello era el final. Que el imperio al fin había cedido ante la historia, y que solo quedaban niebla y ruinas. Pero en Escocia, entre las cumbres frías y los restos de acantilados fortificados, <strong>una mujer anciana con la voz de Churchill y el porte de una reina</strong> habló por radio a su pueblo. No con lágrimas, sino con planes.</p>
+<p>Ordenó que se tomaran los <strong>viejos pozos petroleros del Mar del Norte</strong> y se convirtieran en torres. Que las islas dispersas se unieran por puentes flotantes, y que toda chispa de la vieja Gran Bretaña —mecánicos, poetas, soldados, granjeros— se reagrupara en una idea nueva: <strong>Nueva Londres</strong>.</p>
+<p>Allí, entre vapor y acero, resurgió la maquinaria. No como en el pasado, sino mejor: con zepelines que rugen como locomotoras, con aeródromos como catedrales y cañones sobre columnas jónicas. Un imperio hecho de hierro, humo y voluntad.</p>
+<blockquote>No pelean por lo que fueron. Pelean por lo que no están dispuestos a dejar que el mar se lleve: la dignidad.</blockquote>
+<h3><strong>Barcos – Títulos nobiliarios</strong></h3>
+<p>Nombres de clase y mando. Representan la jerarquía imperial y el dominio naval del Reino Unido, con un tono de distinción y tradición.</p>
+<p>→ _Baron, Viscount, Duke, Earl, Sovereign, Knight, Baron, Viscount, Earl, Countess, Marquess, Lord, Highlord, Duke, Sovereign</p>
+<table><thead><tr><th>Barco real (nombre de clase)</th><th>Tipo / Rol</th><th>Nombre Crown Admiralty (título nobiliario)</th></tr></thead><tbody>
+<tr><td><strong>Flower-class</strong></td><td>Corbeta antisubmarina</td><td><strong>Baron-class</strong></td></tr>
+<tr><td><strong>River-class</strong></td><td>Fragata de escolta</td><td><strong>Viscount-class</strong></td></tr>
+<tr><td><strong>Town-class</strong></td><td>Crucero ligero</td><td><strong>Earl-class</strong></td></tr>
+<tr><td><strong>Crown Colony-class</strong></td><td>Crucero medio/liviano</td><td><strong>Marquess-class</strong></td></tr>
+<tr><td><strong>Fiji-class</strong></td><td>Crucero ligero</td><td><strong>Knight-class</strong></td></tr>
+<tr><td><strong>County-class</strong></td><td>Crucero pesado</td><td><strong>Duke-class</strong></td></tr>
+<tr><td><strong>King George V-class</strong></td><td>Acorazado</td><td><strong>Sovereign-class</strong></td></tr>
+<tr><td><strong>Queen Elizabeth-class</strong></td><td>Acorazado</td><td><strong>Highlord-class</strong></td></tr>
+<tr><td><strong>Illustrious-class</strong></td><td>Portaaviones</td><td><strong>Countess-class</strong></td></tr>
+<tr><td><strong>Implacable-class</strong></td><td>Portaaviones pesado</td><td><strong>Lord-class</strong></td></tr>
+</tbody></table>
+<h3><strong>Armas – Apellidos con tono técnico o histórico</strong></h3>
+<p>Honran a ingenieros, generales o nombres de diseño, combinados con números que indican su generación o tipo.</p>
+<p>→ _Hawthorne MkII, Lancaster 7, Cromwell B, Merlin Type-7, Cador Gun, Tristan-5, Beowulf Mk1, Pendragon-Turret, Lancelot 88, Excalibur MkII, Arthur Prime, Galahad Line, Avalon Core</p>
+<table><thead><tr><th>Arma real</th><th>Tipo / Función</th><th>Nombre Crown Admiralty (estilizado)</th></tr></thead><tbody>
+<tr><td>QF 2-pounder &quot;Pom-Pom&quot;</td><td>AA ligera multicañón</td><td><strong>Hawthorne MkI</strong></td></tr>
+<tr><td>QF 3-pounder &quot;Hotchkiss&quot;</td><td>AA ligera multicañón</td><td><strong>Hawthorne MkII</strong></td></tr>
+<tr><td>QF 4-inch naval gun</td><td>Cañón naval dual propósito</td><td><strong>Cromwell B</strong></td></tr>
+<tr><td>QF 5.25-inch gun</td><td>Cañón dual propósito pesado</td><td><strong>Merlin Type-5</strong></td></tr>
+<tr><td>BL 6-inch Mk XXIII gun</td><td>Cañón principal de cruceros</td><td><strong>Pendragon 13</strong></td></tr>
+<tr><td>BL 14-inch Mk VII gun</td><td>Cañón de acorazado</td><td><strong>Pendragon 7</strong></td></tr>
+<tr><td>BL 15-inch Mk I gun</td><td>Cañón pesado de batalla</td><td><strong>Pendragon 1</strong></td></tr>
+<tr><td>20 mm Oerlikon</td><td>AA ligera rápida</td><td><strong>Galahad Line</strong></td></tr>
+<tr><td>40 mm Bofors</td><td>AA media estándar</td><td><strong>Hawthorne MkIII</strong></td></tr>
+<tr><td>UP rocket launcher</td><td>Lanzador antiaéreo experimental</td><td><strong>Avalon Core</strong></td></tr>
+<tr><td>Hedgehog anti-submarine projector</td><td>Mortero antisubmarino</td><td><strong>Lancelot 88</strong></td></tr>
+</tbody></table>
+<h3><strong>Aviones – Aves  (en inglés)</strong></h3>
+<p>Elegantes y letales. Cada nombre evoca velocidad, gracia y visión estratégica, atributos clave de la aviación británica.</p>
+<p>→ _Falcon, Kestrel, Harrier, Osprey, Eagle, Swan, Adder, Badger, Kestrel, Buzzard, Stoat, Griffin, Hawk, Lionheart</p>
+<table><thead><tr><th>Avión real RAF</th><th>Rol principal</th><th>Nombre estilizado Crown Admiralty (ave)</th></tr></thead><tbody>
+<tr><td><strong>Supermarine Spitfire</strong></td><td>Caza de superioridad aérea</td><td><strong>Falcon Mk.I</strong></td></tr>
+<tr><td><strong>Hawker Hurricane</strong></td><td>Caza versátil</td><td><strong>Kestrel Mk.I</strong></td></tr>
+<tr><td><strong>De Havilland Mosquito</strong></td><td>Caza-bombardero rápido</td><td><strong>Harrier Type-7</strong></td></tr>
+<tr><td><strong>Avro Lancaster</strong></td><td>Bombardero pesado</td><td><strong>Buzzard Mk.IV</strong></td></tr>
+<tr><td><strong>Handley Page Halifax</strong></td><td>Bombardero medio/pesado</td><td><strong>Osprey B-2</strong></td></tr>
+<tr><td><strong>Bristol Beaufighter</strong></td><td>Caza nocturno / torpedero</td><td><strong>Hawk Lancer</strong></td></tr>
+<tr><td><strong>Fairey Swordfish</strong></td><td>Biplano torpedero naval</td><td><strong>Swan Mk.II</strong></td></tr>
+<tr><td><strong>Gloster Gladiator</strong></td><td>Biplano de combate</td><td><strong>Adder Type-R</strong></td></tr>
+<tr><td><strong>Westland Lysander</strong></td><td>Reconocimiento / infiltración</td><td><strong>Griffin Scout</strong></td></tr>
+<tr><td><strong>Short Sunderland</strong></td><td>Hidroavión patrulla marítima</td><td><strong>Stoat Patrol Mk.I</strong></td></tr>
+</tbody></table>
+<h3><strong>Esquema de colores</strong></h3>
+<h4>Home Fleet</h4>
+<table><thead><tr><th><strong>Sección del Buque</strong></th><th><strong>Color / Nombre</strong></th><th><strong>Descripción</strong></th><th><strong>Código HEX</strong></th></tr></thead><tbody>
+<tr><td><strong>Casco</strong></td><td>Gris Oscuro (507A)</td><td>Gris plomo profundo para aguas oscuras.</td><td><code>#52595D</code></td></tr>
+<tr><td><strong>Línea de Flotación</strong></td><td>Negro</td><td>Franja de separación (_Boottopping_).</td><td><code>#1A1A1A</code></td></tr>
+<tr><td><strong>Obra Viva</strong></td><td>Rojo Óxido</td><td>Pintura protectora anti-incrustante.</td><td><code>#8B3E2F</code></td></tr>
+<tr><td><strong>Cubierta Principal</strong></td><td>Teca / Semtex</td><td>Madera natural o gris oscuro antideslizante.</td><td><code>#C2B280</code> / <code>#4B5320</code></td></tr>
+<tr><td><strong>Superestructura</strong></td><td>Gris Oscuro (507A)</td><td>Continuidad total con el casco.</td><td><code>#52595D</code></td></tr>
+<tr><td><strong>Armas (Torres)</strong></td><td>Gris Oscuro (507A)</td><td>Mismo tono que la superestructura.</td><td><code>#52595D</code></td></tr>
+</tbody></table>
+<h4>Mediterranean</h4>
+<table><thead><tr><th><strong>Sección del Buque</strong></th><th><strong>Color / Nombre</strong></th><th><strong>Descripción</strong></th><th><strong>Código HEX</strong></th></tr></thead><tbody>
+<tr><td><strong>Casco</strong></td><td>Gris Muy Claro (507C)</td><td>Un gris pálido que parece blanco bajo el sol.</td><td><code>#9AA0A1</code></td></tr>
+<tr><td><strong>Línea de Flotación</strong></td><td>Negro</td><td>Franja de separación estándar.</td><td><code>#1A1A1A</code></td></tr>
+<tr><td><strong>Obra Viva</strong></td><td>Rojo Óxido</td><td>Protección estándar para el casco.</td><td><code>#8B3E2F</code></td></tr>
+<tr><td><strong>Cubierta Principal</strong></td><td>Teca Natural</td><td>Madera clara para reflejar el calor.</td><td><code>#C2B280</code></td></tr>
+<tr><td><strong>Superestructura</strong></td><td>Gris Muy Claro (507C)</td><td>Máxima reflectancia de luz.</td><td><code>#9AA0A1</code></td></tr>
+<tr><td><strong>Armas (Torres)</strong></td><td>Gris Muy Claro (507C)</td><td>A veces con techos pintados de azul cobalto.</td><td><code>#9AA0A1</code></td></tr>
+</tbody></table>
+<h4>Standard Emergency</h4>
+<table><thead><tr><th><strong>Sección del Buque</strong></th><th><strong>Color / Nombre</strong></th><th><strong>Descripción</strong></th><th><strong>Código HEX</strong></th></tr></thead><tbody>
+<tr><td><strong>Casco</strong></td><td>Gris Medio (G45)</td><td>Un gris ceniza equilibrado.</td><td><code>#9BA0A2</code></td></tr>
+<tr><td><strong>Línea de Flotación</strong></td><td>Negro</td><td>Franja de separación.</td><td><code>#1A1A1A</code></td></tr>
+<tr><td><strong>Obra Viva</strong></td><td>Rojo Óxido</td><td>Protección del casco.</td><td><code>#8B3E2F</code></td></tr>
+<tr><td><strong>Cubierta Principal</strong></td><td>Gris Oscuro (B15)</td><td>Pintura sintética que sustituía a la madera.</td><td><code>#4E5357</code></td></tr>
+<tr><td><strong>Superestructura</strong></td><td>Blanco o Gris Claro</td><td>Contraste para romper la silueta.</td><td><code>#C6C8C5</code></td></tr>
+<tr><td><strong>Armas (Torres)</strong></td><td>Gris Medio (G45)</td><td>Seguían el color del casco.</td><td><code>#9BA0A2</code></td></tr>
+</tbody></table>
+    </article>
+  </main>
+</body>
+</html>

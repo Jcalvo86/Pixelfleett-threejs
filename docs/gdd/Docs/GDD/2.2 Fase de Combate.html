@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.2 Fase de Combate — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../../index.html">GDD</a> <span class="sep">/</span> <a href="../../index.html#docs">Docs</a> <span class="sep">/</span> <span>GDD</span> <span class="sep">/</span> <span class="current">2.2 Fase de Combate</span></nav>
+    <div>
+      <h1>⚓ 2.2 Fase de Combate</h1>
+    </div>
+    <nav>
+      <a href="../../index.html">← Índice GDD</a>
+      <a href="../../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>2.2 Fase de Combate (Action Phase)</h1>
+<p>Esta fase representa el núcleo del bucle de combate autónomo, donde las naves ejecutan sus acciones tácticas basadas en la preparación previa y las leyes físicas del juego.</p>
+<h2>1. Rango de Flota y Áreas de Combate</h2>
+<p>El combate en PixelFleet TD se basa en una <strong>Distancia Relativa Abstracta</strong> compartida por todos los elementos de una flota.</p>
+<ul>
+<li><strong>Rango de Flota</strong>: No es un valor individual por barco, sino una distancia &quot;virtual&quot; entre flotas completas. Si el tablero del jugador está en Rango 2, todos sus barcos operan bajo la matriz de eficacia de ese rango.</li>
+<li><strong>Múltiples Flotas Enemigas</strong>: Pueden existir varias áreas de juego enemigas (flotas distintas), cada una situada a una distancia virtual independiente del jugador.</li>
+<li><strong>Estratificación</strong>: La estrategia principal es gestionar a qué distancia quieres que tu flota interactúe con cada flota enemiga.</li>
+</ul>
+<h2>2. Priorización de Objetivos (IA de Escaneo)</h2>
+<p>El <code>ShipCombatActor</code> gestiona cómo cada barco elige a sus blancos dentro de su rango de eficacia.</p>
+<ul>
+<li><strong>Prioridades por Barco/Arma</strong>: El jugador puede asignar comportamientos específicos. Por ejemplo:</li>
+<li>Enfocar armas AA en bombarderos o aviones pesados.</li>
+<li>Uso versátil de <strong>AA Pesada</strong> como artillería de superficie si no hay amenazas aéreas.</li>
+<li><strong>Identificación de Vulnerabilidades</strong>: La IA prioriza objetivos con módulos críticos dañados o cuya armadura sea inferior a su capacidad de penetración.</li>
+</ul>
+<h2>3. Sistema de Puntería y Designación (Aiming System)</h2>
+<p>Permite una gestión de fuego más precisa y eficiente.</p>
+<ul>
+<li><strong>Designación de Objetivos</strong>: Posibilidad de indicar a ciertas armas que ataquen un <strong>hexágono específico</strong> del área enemiga.</li>
+<li><strong>Agrupación de Armas</strong>: Concepto de agrupar múltiples baterías de un barco para realizar fuego coordinado bajo un mismo sistema de puntería, facilitando la microgestión.</li>
+</ul>
+<h2>4. WeaponController (Lógica de Disparo y Rotación)</h2>
+<p>Orquesta el comportamiento físico de las baterías de armas instaladas.</p>
+<ul>
+<li><strong>Rotación y Tamaño</strong>: La velocidad de giro se ve penalizada en distancias cortas (Rango 1) para armas pesadas.</li>
+<li><strong>Estado del Módulo</strong>: La precisión y operatividad dependen de la <strong>Salud del Módulo</strong> (Torreta).</li>
+</ul>
+<h3>Reglas de Resolución</h3>
+<ol>
+<li><strong>Cálculo de Acierto</strong>: Se utiliza el <code>Accuracy Factor</code> del rango actual. Si es 50, hay 50% de probabilidad de impacto.</li>
+<li><strong>Modificador de Eficacia</strong>: La <code>Eficacia</code> del rango actúa como un multiplicador de <strong>Daño</strong> y <strong>Penetración</strong>. Un arma a quemarropa puede tener 300% de eficacia (daño x3).</li>
+<li><strong>Penetración vs Blindaje</strong>: <code>Penetración Efectiva (Base * Eficacia)</code> vs <code>Blindaje del Objetivo</code>.</li>
+</ol>
+<ul>
+<li><strong>Impacto Penetrante</strong>: Si Pen &gt; Arm -&gt; 100% Daño Efectivo.</li>
+<li><strong>Impacto Shatter</strong>: Si Pen &lt;= Arm -&gt; 20% Daño Efectivo + Probabilidad de Incendio.</li>
+</ul>
+<h2>5. Gestión de Daño y Estados (Damage Buffer)</h2>
+<p>El daño en la Fase de Acción no se canjea instantáneamente para evitar inconsistencias durante el combate autónomo.</p>
+<ul>
+<li><strong>Sistema de Buffer</strong>: Todo el daño infligido a barcos aliados y enemigos se almacena en un búfer temporal.</li>
+<li><strong>Fase de Resolución (Entre Combates)</strong>: Es en este punto donde el daño acumulado se resta de los HP (Casco y Módulos) y se aplican los estados persistentes.</li>
+<li><strong>Penetración vs Blindaje</strong>: Se mantiene la lógica de <code>Penetración &gt; Blindaje</code> para que el daño entre al buffer. Impactos no penetrantes (Shatter) solo añaden riesgo de incendio.</li>
+</ul>
+<hr />
+<h2>6. Estado de Implementación (v1.0 Core)</h2>
+<p>Los siguientes componentes han sido implementados y validados en la Fase 2:</p>
+<ul>
+<li><strong><code>Systems/Game/Combat/ShipCombatActor.gd</code></strong>: Cerebro de nave con priorización AA y de vulnerabilidad.</li>
+<li><strong><code>Systems/Game/Combat/WeaponController.gd</code></strong>: Control de rotación síncrona y lógica de disparo por eficacia de rango.</li>
+<li><strong><code>Systems/Game/Combat/DamageBufferSystem.gd</code></strong>: Autoload para gestión de impactos y resolución diferida.</li>
+<li><strong><code>Systems/Game/Combat/AimingSystem.gd</code></strong>: Servicio de utilidad para designación por hexágono y Alpha Strike.</li>
+</ul>
+<hr />
+<h3>Referencias Cruzadas:</h3>
+<ul>
+<li>[[Combate - Mecanicas de Daño]]</li>
+<li>[[Combate - Rangos y Distancia]]</li>
+<li>[[Barcos - Slots y Armas]]</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Documentation Portal</title>
+  <style>
+    :root {
+      --bg: #0d131a;
+      --surface: #141e29;
+      --border: #26384b;
+      --text: #e6eef7;
+      --muted: #93a7bd;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+    }
+    h1 { margin: 0 0 0.25rem; font-size: 2rem; }
+    .subtitle { color: var(--muted); margin-bottom: 2rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    a.card, div.card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .muted-card { opacity: 0.65; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="breadcrumbs" style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+      <span style="color:var(--text);">Inicio</span>
+    </nav>
+    <h1>⚓ PixelFleet</h1>
+    <div class="subtitle">Portal central de documentación — Proyecto activo: <code>pixelfleet-web/</code> (Three.js + TypeScript)</div>
+
+    <div class="cards">
+      <a class="card" href="docs/web-migration/index.html">
+        <h2>PixelFleet Web (Three.js + TS)</h2>
+        <p>Arquitectura, especificación de batalla, partículas pixel-art, roadmap y guía PWA/Android de <code>pixelfleet-web/</code>.</p>
+      </a>
+
+      <a class="card" href="docs/project-status.html">
+        <h2>Project Status</h2>
+        <p>Estado actual, hitos completados, avances semanales y decisiones técnicas firmes.</p>
+      </a>
+
+      <a class="card" href="docs/gdd/index.html">
+        <h2>GDD / Base de Conocimiento</h2>
+        <p>Barcos, Armas, Armadas, Objetos, Superestructuras y mecánicas en HTML navegable (<code>docs/gdd/</code>).</p>
+      </a>
+
+      <div class="card">
+        <h2>Reglas de Agentes</h2>
+        <p>Configuradas en <code>AGENTS.md</code> (raíz), <code>pixelfleet-web/AGENTS.md</code> y skills de Blender en <code>.agents/skills/</code>.</p>
+      </div>
+    </div>
+
+    <footer>
+      Raíz del proyecto: <code>c:\andreia\Pixelfleet\</code> · Documentación activa únicamente en HTML bajo <code>docs/</code>.
+    </footer>
+  </div>
+</body>
+</html>

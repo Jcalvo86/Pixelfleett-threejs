@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Índice GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Inicio</a> <span class="sep">/</span> <span class="current">GDD</span>
+    </nav>
+    <div>
+      <h1>📚 PixelFleet — GDD / Base de Conocimiento</h1>
+      <div class="crumb">146 documentos convertidos a HTML desde <code>Pixelfleet-docs/</code></div>
+    </div>
+    <nav>
+      <a href="../../index.html">← Portal</a>
+      <a href="../project-status.html">Project Status</a>
+    </nav>
+  </header>
+  <main>
+    <section id="armadas"><h2 class="cat-title">Armadas (6)</h2><div class="grid"><a class="card" href="Armadas/Crown Admiralty.html">Crown Admiralty</a>
+<a class="card" href="Armadas/Eternal Kaigun.html">Eternal Kaigun</a>
+<a class="card" href="Armadas/Historia Fantasia.html">Historia Fantasia</a>
+<a class="card" href="Armadas/Kaisermarine.html">Kaisermarine</a>
+<a class="card" href="Armadas/Liberty Army Corps.html">Liberty Army Corps</a>
+<a class="card" href="Armadas/Soyuz Flot.html">Soyuz Flot</a></div></section><section id="armas"><h2 class="cat-title">Armas (31)</h2><div class="grid"><a class="card" href="Armas/14&#x27; Blowhammer (14&#x27; 50cal) AH LAC.html">14&#x27; Blowhammer (14&#x27; 50cal) AH LAC</a>
+<a class="card" href="Armas/16&#x27; Blowhammer (16&#x27; 45cal) AH LAC.html">16&#x27; Blowhammer (16&#x27; 45cal) AH LAC</a>
+<a class="card" href="Armas/16&#x27; Hellbore (16&#x27; 50cal) AC LAC.html">16&#x27; Hellbore (16&#x27; 50cal) AC LAC</a>
+<a class="card" href="Armas/20mm Ashcannon (Oerlikon) AAL LAC.html">20mm Ashcannon (Oerlikon) AAL LAC</a>
+<a class="card" href="Armas/4&#x27; Snapfire (4&#x27; 50cal) AL LAC.html">4&#x27; Snapfire (4&#x27; 50cal) AL LAC</a>
+<a class="card" href="Armas/40mm Ironrain (Bofor) AAH LAC.html">40mm Ironrain (Bofor) AAH LAC</a>
+<a class="card" href="Armas/5&#x27; Ripshot (5&#x27; 38cal) AL LAC.html">5&#x27; Ripshot (5&#x27; 38cal) AL LAC</a>
+<a class="card" href="Armas/5&#x27; WaveBreaker (5&#x27; 25cal) AAH LAC.html">5&#x27; WaveBreaker (5&#x27; 25cal) AAH LAC</a>
+<a class="card" href="Armas/5&#x27; WaveBreaker mk2 (5&#x27; 54cal) AL LAC.html">5&#x27; WaveBreaker mk2 (5&#x27; 54cal) AL LAC</a>
+<a class="card" href="Armas/6&#x27; Blowhammer (6&#x27; 47cal) AS LAC.html">6&#x27; Blowhammer (6&#x27; 47cal) AS LAC</a>
+<a class="card" href="Armas/75mm Stormfire (1.1&#x27; 75cal) AAH LAC.html">75mm Stormfire (1.1&#x27; 75cal) AAH LAC</a>
+<a class="card" href="Armas/8&#x27; Blowhammer (8&#x27; 55cal) AS LAC.html">8&#x27; Blowhammer (8&#x27; 55cal) AS LAC</a>
+<a class="card" href="Armas/Boomer M1 (K-gun) DC LAC.html">Boomer M1 (K gun) DC LAC</a>
+<a class="card" href="Armas/Coreblast Mk15 TRP LAC.html">Coreblast Mk15 TRP LAC</a>
+<a class="card" href="Armas/Do Type 91 (127mm Type 89) AL EK.html">Do Type 91 (127mm Type 89) AL EK</a>
+<a class="card" href="Armas/Do Type 94 (100mm Type 98) AL EK.html">Do Type 94 (100mm Type 98) AL EK</a>
+<a class="card" href="Armas/Do Type 98 (120mm 4.7&#x27; 50cal mark I) AL EK.html">Do Type 98 (120mm 4.7&#x27; 50cal mark I) AL EK</a>
+<a class="card" href="Armas/EEF - S -.html">EEF   S  </a>
+<a class="card" href="Armas/Hardblast X (Mk 6 Depth Charge) DC LAC.html">Hardblast X (Mk 6 Depth Charge) DC LAC</a>
+<a class="card" href="Armas/Hardblast Z (Hedgehog) DC LAC.html">Hardblast Z (Hedgehog) DC LAC</a>
+<a class="card" href="Armas/Hawthorne MkII (QF3 pounder Hotchkiss) AL CA.html">Hawthorne MkII (QF3 pounder Hotchkiss) AL CA</a>
+<a class="card" href="Armas/Iai Type 94 (356mm) AH EK.html">Iai Type 94 (356mm) AH EK</a>
+<a class="card" href="Armas/Iai Type 94 (460mm) AL EK.html">Iai Type 94 (460mm) AL EK</a>
+<a class="card" href="Armas/Iai Type 98 (460mm Yamato) AC EK.html">Iai Type 98 (460mm Yamato) AC EK</a>
+<a class="card" href="Armas/Kesa 89 (Type 96 25mm AT AA) AAH EK.html">Kesa 89 (Type 96 25mm AT AA) AAH EK</a>
+<a class="card" href="Armas/Kesa 93 (13mm Type 93) AAL EK.html">Kesa 93 (13mm Type 93) AAL EK</a>
+<a class="card" href="Armas/Makko Type 89 (152mm  50 cal 41st year) AS EK.html">Makko Type 89 (152mm  50 cal 41st year) AS EK</a>
+<a class="card" href="Armas/Makko Type 91 (203mm  50 cal 3rd year) AS EK.html">Makko Type 91 (203mm  50 cal 3rd year) AS EK</a>
+<a class="card" href="Armas/Seppa 8 (80mm - 40 10th Year) AAH EK.html">Seppa 8 (80mm   40 10th Year) AAH EK</a>
+<a class="card" href="Armas/Tsuki 93 (Type 93 Long Lance) TRP EK.html">Tsuki 93 (Type 93 Long Lance) TRP EK</a>
+<a class="card" href="Armas/Tsuki 95 (Type 95) TRP EK.html">Tsuki 95 (Type 95) TRP EK</a></div></section><section id="barcos"><h2 class="cat-title">Barcos (21)</h2><div class="grid"><a class="card" href="Barcos/Albuquerque - Fragata USS.html">Albuquerque   Fragata USS</a>
+<a class="card" href="Barcos/Claymore - Acorazado LAC.html">Claymore   Acorazado LAC</a>
+<a class="card" href="Barcos/Cutlass - Crucero Pesado LAC.html">Cutlass   Crucero Pesado LAC</a>
+<a class="card" href="Barcos/Hatchet - Crucero Liviano LAC.html">Hatchet   Crucero Liviano LAC</a>
+<a class="card" href="Barcos/Hyou - Crucero EK.html">Hyou   Crucero EK</a>
+<a class="card" href="Barcos/Knife - Destructor LAC.html">Knife   Destructor LAC</a>
+<a class="card" href="Barcos/Kurohyou - Acorazado EK.html">Kurohyou   Acorazado EK</a>
+<a class="card" href="Barcos/Mace - Acorazado Corto LAC.html">Mace   Acorazado Corto LAC</a>
+<a class="card" href="Barcos/Neko - Escolta EK.html">Neko   Escolta EK</a>
+<a class="card" href="Barcos/Raion - Acorazado EK.html">Raion   Acorazado EK</a>
+<a class="card" href="Barcos/Rapier - Crucero Liviano LAC.html">Rapier   Crucero Liviano LAC</a>
+<a class="card" href="Barcos/Razor - Destructor LAC.html">Razor   Destructor LAC</a>
+<a class="card" href="Barcos/Rinkusu - Crucero Liviano EK.html">Rinkusu   Crucero Liviano EK</a>
+<a class="card" href="Barcos/Sabre - Crucero Pesado LAC.html">Sabre   Crucero Pesado LAC</a>
+<a class="card" href="Barcos/Seax - Destructor LAC.html">Seax   Destructor LAC</a>
+<a class="card" href="Barcos/Tomahawk - Acorazado LAC.html">Tomahawk   Acorazado LAC</a>
+<a class="card" href="Barcos/Tora - Acorazado EK.html">Tora   Acorazado EK</a>
+<a class="card" href="Barcos/USS Ward - Destructor LAC.html">USS Ward   Destructor LAC</a>
+<a class="card" href="Barcos/Yagaa - Crucero EK.html">Yagaa   Crucero EK</a>
+<a class="card" href="Barcos/Yamaneko - Destructor EK.html">Yamaneko   Destructor EK</a>
+<a class="card" href="Barcos/_Guia - Dimensiones.html"> Guia   Dimensiones</a></div></section><section id="docs"><h2 class="cat-title">Docs (3)</h2><div class="grid"><a class="card" href="Docs/Roles.html">Roles</a>
+<a class="card" href="Docs/GDD/2.2 Fase de Combate.html">2.2 Fase de Combate</a>
+<a class="card" href="Docs/GDD/_GDD.html"> GDD</a></div></section><section id="game-concepts"><h2 class="cat-title">Game Concepts (18)</h2><div class="grid"><a class="card" href="Game Concepts/Armas.html">Armas</a>
+<a class="card" href="Game Concepts/Barcos - Slots y Armas.html">Barcos   Slots y Armas</a>
+<a class="card" href="Game Concepts/Combate - Mecanicas de Daño.html">Combate   Mecanicas de Daño</a>
+<a class="card" href="Game Concepts/Combate - Rangos y Distancia.html">Combate   Rangos y Distancia</a>
+<a class="card" href="Game Concepts/Configuración tamaño Barcos Blender Unity.html">Configuración tamaño Barcos Blender Unity</a>
+<a class="card" href="Game Concepts/Misiones.html">Misiones</a>
+<a class="card" href="Game Concepts/Tripulacion 2D.html">Tripulacion 2D</a>
+<a class="card" href="Game Concepts/Armas/Anti-Air Heavy.html">Anti Air Heavy</a>
+<a class="card" href="Game Concepts/Armas/Anti-Air Light.html">Anti Air Light</a>
+<a class="card" href="Game Concepts/Armas/Artillería Capital.html">Artillería Capital</a>
+<a class="card" href="Game Concepts/Armas/Artillería Ligera.html">Artillería Ligera</a>
+<a class="card" href="Game Concepts/Armas/Artillería Pesada.html">Artillería Pesada</a>
+<a class="card" href="Game Concepts/Armas/Artillería Secundaria.html">Artillería Secundaria</a>
+<a class="card" href="Game Concepts/Armas/Cargas de Profundidad.html">Cargas de Profundidad</a>
+<a class="card" href="Game Concepts/Armas/Torpedos.html">Torpedos</a>
+<a class="card" href="Game Concepts/Superestructuras/Módulo de Mando.html">Módulo de Mando</a>
+<a class="card" href="Game Concepts/Superestructuras/Sala de Máquinas.html">Sala de Máquinas</a>
+<a class="card" href="Game Concepts/Superestructuras/Área de Soporte.html">Área de Soporte</a></div></section><section id="general"><h2 class="cat-title">General (4)</h2><div class="grid"><a class="card" href="AGENTS_UNITY.html">AGENTS UNITY</a>
+<a class="card" href="ASSET_TRACKER.html">ASSET TRACKER</a>
+<a class="card" href="MIGRATION_GUIDE_GODOT_TO_UNITY.html">MIGRATION GUIDE GODOT TO UNITY</a>
+<a class="card" href="PROJECT_STATUS_UNITY.html">PROJECT STATUS UNITY</a></div></section><section id="legacy"><h2 class="cat-title">LEGACY (20)</h2><div class="grid"><a class="card" href="LEGACY/ARCHITECTURE_MASTER.html">ARCHITECTURE MASTER</a>
+<a class="card" href="LEGACY/Boton_Nuevo_Barco.html">Boton Nuevo Barco</a>
+<a class="card" href="LEGACY/DATA_ARCHITECTURE.html">DATA ARCHITECTURE</a>
+<a class="card" href="LEGACY/DOCUMENTATION_STANDARDS.html">DOCUMENTATION STANDARDS</a>
+<a class="card" href="LEGACY/EnemyBattleInstance_Architecture.html">EnemyBattleInstance Architecture</a>
+<a class="card" href="LEGACY/EnemyFleet_Architecture.html">EnemyFleet Architecture</a>
+<a class="card" href="LEGACY/FlujoDeJuego.html">FlujoDeJuego</a>
+<a class="card" href="LEGACY/GENERIC_ARCHITECTURE_GUIDE.html">GENERIC ARCHITECTURE GUIDE</a>
+<a class="card" href="LEGACY/INVENTORY_SYSTEM.html">INVENTORY SYSTEM</a>
+<a class="card" href="LEGACY/LEGACY ROADMAP.html">LEGACY ROADMAP</a>
+<a class="card" href="LEGACY/PlanDesarrollo.html">PlanDesarrollo</a>
+<a class="card" href="LEGACY/README.html">README</a>
+<a class="card" href="LEGACY/SHIP_CREATION_FLOW.html">SHIP CREATION FLOW</a>
+<a class="card" href="LEGACY/SYSTEMS_AND_FLOWS.html">SYSTEMS AND FLOWS</a>
+<a class="card" href="LEGACY/Sistema_Interaccion_Centralizado.html">Sistema Interaccion Centralizado</a>
+<a class="card" href="LEGACY/TASKS.html">TASKS</a>
+<a class="card" href="LEGACY/TROUBLESHOOTING.html">TROUBLESHOOTING</a>
+<a class="card" href="LEGACY/VIBECODING_GUIDE.html">VIBECODING GUIDE</a>
+<a class="card" href="LEGACY/battlesystem_initialization_flow.html">battlesystem initialization flow</a>
+<a class="card" href="LEGACY/battlesystem_unity_structure_updated.html">battlesystem unity structure updated</a></div></section><section id="objetos"><h2 class="cat-title">Objetos (2)</h2><div class="grid"><a class="card" href="Objetos/Reverb C3.html">Reverb C3</a>
+<a class="card" href="Objetos/Sparky Coil.html">Sparky Coil</a></div></section><section id="protocolos"><h2 class="cat-title">Protocolos (1)</h2><div class="grid"><a class="card" href="Protocolos/_Protocolo - Documentación de Barcos.html"> Protocolo   Documentación de Barcos</a></div></section><section id="superestructuras"><h2 class="cat-title">Superestructuras (40)</h2><div class="grid"><a class="card" href="Superestructuras/Centro de Logística Kōtetsu.html">Centro de Logística Kōtetsu</a>
+<a class="card" href="Superestructuras/Centro de Recarga Suirai-Do.html">Centro de Recarga Suirai Do</a>
+<a class="card" href="Superestructuras/Centro de Soporte Suirai-Do.html">Centro de Soporte Suirai Do</a>
+<a class="card" href="Superestructuras/Centro de exploración Sora-miru.html">Centro de exploración Sora miru</a>
+<a class="card" href="Superestructuras/Matriz de Intercepción Hojo.html">Matriz de Intercepción Hojo</a>
+<a class="card" href="Superestructuras/Matriz de Sensores Aegis.html">Matriz de Sensores Aegis</a>
+<a class="card" href="Superestructuras/Plataforma central Bastion.html">Plataforma central Bastion</a>
+<a class="card" href="Superestructuras/Plataforma de despliegue Shadow-Mask.html">Plataforma de despliegue Shadow Mask</a>
+<a class="card" href="Superestructuras/Plataforma de logística Ironheart.html">Plataforma de logística Ironheart</a>
+<a class="card" href="Superestructuras/Plataforma de mando Signal-Hub.html">Plataforma de mando Signal Hub</a>
+<a class="card" href="Superestructuras/Plataforma de munición Rapid-Feed.html">Plataforma de munición Rapid Feed</a>
+<a class="card" href="Superestructuras/Plataforma de respuesta Steel-Core.html">Plataforma de respuesta Steel Core</a>
+<a class="card" href="Superestructuras/Puente Táctico Horizon.html">Puente Táctico Horizon</a>
+<a class="card" href="Superestructuras/Puente Táctico Kokū-Zō.html">Puente Táctico Kokū Zō</a>
+<a class="card" href="Superestructuras/Puente Táctico Overwatch.html">Puente Táctico Overwatch</a>
+<a class="card" href="Superestructuras/Puente Táctico Shield-Breaker.html">Puente Táctico Shield Breaker</a>
+<a class="card" href="Superestructuras/Puente Táctico Sky-Clearer.html">Puente Táctico Sky Clearer</a>
+<a class="card" href="Superestructuras/Puente de Mando Rin-Gan.html">Puente de Mando Rin Gan</a>
+<a class="card" href="Superestructuras/Puente de Mando Ward.html">Puente de Mando Ward</a>
+<a class="card" href="Superestructuras/Puente de Observación Senri.html">Puente de Observación Senri</a>
+<a class="card" href="Superestructuras/Puente de mando Longeye.html">Puente de mando Longeye</a>
+<a class="card" href="Superestructuras/Puente de mando Shiro-Kan.html">Puente de mando Shiro Kan</a>
+<a class="card" href="Superestructuras/Puente de mando Ten-Chi.html">Puente de mando Ten Chi</a>
+<a class="card" href="Superestructuras/Puente de reconocimiento Swift-eye.html">Puente de reconocimiento Swift eye</a>
+<a class="card" href="Superestructuras/Puente táctico All-sight.html">Puente táctico All sight</a>
+<a class="card" href="Superestructuras/Reactor Amaterasu.html">Reactor Amaterasu</a>
+<a class="card" href="Superestructuras/Reactor Fudō-Myōō.html">Reactor Fudō Myōō</a>
+<a class="card" href="Superestructuras/Reactor Kamikaze.html">Reactor Kamikaze</a>
+<a class="card" href="Superestructuras/Reactor Raijin.html">Reactor Raijin</a>
+<a class="card" href="Superestructuras/Reactor Tatsumaki.html">Reactor Tatsumaki</a>
+<a class="card" href="Superestructuras/Reactor Tsukuyomi.html">Reactor Tsukuyomi</a>
+<a class="card" href="Superestructuras/Turbina Cutlass-Forward.html">Turbina Cutlass Forward</a>
+<a class="card" href="Superestructuras/Turbina Cutlass-Rear.html">Turbina Cutlass Rear</a>
+<a class="card" href="Superestructuras/Turbina Dual Seax-Drive.html">Turbina Dual Seax Drive</a>
+<a class="card" href="Superestructuras/Turbina Hatchet-Torque.html">Turbina Hatchet Torque</a>
+<a class="card" href="Superestructuras/Turbina Knife-Drive.html">Turbina Knife Drive</a>
+<a class="card" href="Superestructuras/Turbina Mace-Heavy.html">Turbina Mace Heavy</a>
+<a class="card" href="Superestructuras/Turbina Rapier-Peak.html">Turbina Rapier Peak</a>
+<a class="card" href="Superestructuras/Turbina Razor-Drive.html">Turbina Razor Drive</a>
+<a class="card" href="Superestructuras/Turbina Ward-Drive.html">Turbina Ward Drive</a></div></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Especificación del Sistema de Batalla</title>
+  <style>
+    :root {
+      --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+      --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header .meta { color: var(--muted); font-size: 0.9rem; }
+    nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.95rem; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;
+    }
+    h2 { margin: 0 0 0.8rem; font-size: 1.12rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
+    code, pre {
+      background: var(--surface-2); border-radius: 6px; color: #cfe8ff;
+    }
+    code { padding: 0.1rem 0.35rem; font-size: 0.88em; }
+    pre { padding: 0.85rem 1rem; border: 1px solid var(--border); overflow-x: auto; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav style="width:100%;font-size:0.85rem;color:var(--muted);margin-bottom:0.35rem;">
+      <a href="../../index.html" style="margin-left:0;">Inicio</a> /
+      <a href="index.html" style="margin-left:0;">Web (Three.js + TS)</a> /
+      <span style="color:var(--text);">Especificación de Batalla</span>
+    </nav>
+    <div>
+      <h1>⚔️ Especificación del Sistema de Batalla — PixelFleet TD</h1>
+      <div class="meta">Fuente única en HTML · Implementado en <code>pixelfleet-web/src/combat/</code></div>
+    </div>
+    <nav>
+      <a href="index.html">← Resumen</a>
+      <a href="architecture.html">Arquitectura</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>0. Resumen</h2>
+      <p>Dos arenas 3D separadas unidas por un split-screen diagonal que solo aparece en <strong>Acción</strong>; barcos modulares divididos en <strong>3 secciones destructibles</strong>; micro-gestión de torretas en <strong>2 clics</strong> (arma → sección enemiga o rol AA) con <strong>balística de 2 tramos</strong>, precisión por distancia (<code>R1</code>–<code>R4</code>), ráfagas AA de <strong>5 disparos</strong> y rondas terminadas por <strong>puntaje de daño (<code>150 PTS</code>)</strong> en lugar de temporizador.</p>
+    </section>
+
+    <section>
+      <h2>1. Arquitectura Dual-Arena + Split-Screen Diagonal</h2>
+      <ul>
+        <li><strong>PlayerArea:</strong> ubicada en <code>(0, 0, 0)</code> con océano animado (<code>flowSign = +1</code>) y niebla lineal (<code>85–300</code>).</li>
+        <li><strong>EnemyArea:</strong> desplazada en <code>(1200, 0, 0)</code> con océano propio (<code>flowSign = -1</code>).</li>
+        <li><strong>Cámaras Ortográficas Isométricas:</strong> <code>orthoSize = 8.5</code>, <code>elevation = 24°</code>, <code>azimuth = 110°</code> (aliada) y <code>-70°</code> (enemiga).</li>
+        <li><strong>Split Diagonal:</strong> <code>0</code> en <code>Preparation</code> / <code>Resolution</code> (100% Aliada) → <code>1/3</code> (<code>0.333</code>) en <code>Action</code> (1/3 Enemigo izquierda / 2/3 Aliado derecha).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Máquina de Estados y Bucle de Rondas</h2>
+      <pre>Preparation ──► Action ──► Resolution ──┐
+     ▲                                  │
+     └── (siguiente ronda si vivos) ────┘
+                    │
+                    ▼ (sin enemigos o sin aliados)
+               MissionEnd</pre>
+      <ul>
+        <li><strong>Fin de ronda (<code>ScoreTarget</code>):</strong> al alcanzar <code>150 PTS</code> (<code>1</code> daño real = <code>+1 PT</code>, <code>1</code> avión derribado = <code>+25 PTS</code>) o hundir al enemigo.</li>
+        <li><strong>Ritmo de incursiones aéreas:</strong> Ronda 1 solo superficie; <strong>Ronda 2</strong> superficie + aviones enemigos; Ronda 3+ solo superficie.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Secciones, Fórmula de Daño y VFX Progresivo</h2>
+      <ul>
+        <li><strong>3 Secciones por barco:</strong> <code>Proa</code>, <code>Centro</code>, <code>Popa</code>. Al llegar a <code>0 HP</code>, deshabilita sus armas asociadas y dispara explosión.</li>
+        <li><strong>Fórmula de daño:</strong>
+          <pre>effectiveArmor = max(0, armor - effectivePen)
+finalDamage    = max(1, round(effectiveDamage - effectiveArmor * 0.5))</pre>
+        </li>
+      </ul>
+      <table>
+        <thead><tr><th>HP de la sección</th><th>VFX Progresivo</th></tr></thead>
+        <tbody>
+          <tr><td><code>&gt; 70%</code></td><td>Limpio</td></tr>
+          <tr><td><code>40% – 70%</code></td><td>Humo suave gris claro</td></tr>
+          <tr><td><code>1% – 40%</code></td><td>Fuego pixel-art en bucle + humo oscuro</td></tr>
+          <tr><td><code>0%</code> (destruida)</td><td>Humo denso negro</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Armas, Ráfagas AA y Balística de 2 Tramos</h2>
+      <ul>
+        <li><strong>Rumbo 3D fijo:</strong> torretas aliadas apuntan a <code>(0.342, 0, 0.940)</code> y disparan al alinearse (<code>&lt; 12°</code>); sin blanco vuelven a neutro.</li>
+        <li><strong>Balística de 2 tramos:</strong> Tramo 1 sale rasante hacia el horizonte; Tramo 2 cae sobre la sección exacta en <code>EnemyArea</code> (acierto) o al mar con splash/geiser (fallo).</li>
+        <li><strong>Ráfagas AA de 5 disparos:</strong> intervalo <code>0.22s</code>, barra vaciándose paso a paso (5/5 → 0/5) y recarga posterior.</li>
+        <li><strong>Partículas estilo Commandos:</strong> <code>PixelParticleSystem</code> en 1 solo <code>InstancedMesh</code> (640 partículas 3D con gravedad, fricción y paleta escalonada sin difuminado).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Flujo de Interacción en 2 Clics</h2>
+      <ul>
+        <li><strong>Preparación:</strong> clic en torreta/badge abre stats completos (<code>EN ALCANCE / FUERA DE ALCANCE</code>, metros <code>500/1200/2500/4000</code>, eficacia <code>R1–R4</code>, daño, penetración, HP).</li>
+        <li><strong>Acción:</strong> torretas sin blanco muestran <code>!</code> pulsante. Clic en torreta/badge → clic en sección enemiga (con toggle <code>⚓ TODA ARTILLERÍA</code> y roles AA <code>✈ ANTIAÉREO (AA)</code> / <code>🎯 ATACAR BARCO</code>) + retícula roja <code>⌖ PROA / CENTRO / POPA</code> y Barra Jefe Enemiga con 3 mini-barras.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

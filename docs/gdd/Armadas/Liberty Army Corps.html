@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liberty Army Corps — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#armadas">Armadas</a> <span class="sep">/</span> <span class="current">Liberty Army Corps</span></nav>
+    <div>
+      <h1>⚓ Liberty Army Corps</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p>Cuerpo de Ejército de la Libertad</p>
+<p><strong>“Construimos la libertad, un tornillo a la vez.”</strong></p>
+<p>Nacida de las ruinas de las antiguas repúblicas industriales, la Liberty Army Corps domina las rutas comerciales, las plataformas de extracción y las zonas de reconstrucción del nuevo continente flotante. Su cultura gira en torno a la eficiencia, la producción y la expansión del &quot;sueño náutico&quot;, donde toda persona puede construir su propio hogar flotante. Sus flotas son bastiones móviles de democracia armada, impulsadas por la creencia en la justicia a través del poder.</p>
+<blockquote>Cuando llegan, lo hacen con cañones brillantes y discursos inspiradores. Libertad... o sumersión.</blockquote>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td>Filosofía</td><td>Expansión a través de la libertad, fuerza industrial y determinación pragmática.</td></tr>
+<tr><td>Estrategia</td><td>Producción masiva, superioridad numérica, avance constante y adaptación táctica.</td></tr>
+<tr><td>Actitud</td><td>Audaz, directa, confiada, con una visión de “salvadores del mundo libre”.</td></tr>
+<tr><td>Estética</td><td>Máquinas funcionales pero estilizadas, nombres de armas clásicas, insignias claras.</td></tr>
+</tbody></table>
+<h2>El Rugido en Movimiento</h2>
+<p>Cuando el mar tragó Nueva York y se tragó Miami y se tragó Nueva Orleans, América no se detuvo. Simplemente <strong>avanzó hacia donde aún podía poner un pie firme</strong>. Las Rocosas se volvieron columna vertebral, las antiguas carreteras se transformaron en canales, y los convoyes de emergencia se replegaron al oeste con más furia que orden.</p>
+<p>Allí, en hangares improvisados, nacieron los primeros buques del nuevo ejército. No eran bonitos. No eran ceremoniales. Pero funcionaban. Porque en Estados Unidos, cuando todo se cae, <strong>alguien agarra un martillo, alguien arranca un motor, y alguien dice: “vamos igual.”</strong></p>
+<p>Los viejos generales, los ingenieros del ferrocarril, los pilotos que no aceptaban que la pista estaba bajo el agua… todos se unieron. Y formaron <strong>una flota. No una nación. No una ciudad. Una fuerza.</strong></p>
+<p>Cada isla que los recibió fue reforzada. Cada puerto que les negó ayuda, quedó atrás. No ocupaban: <strong>aliaban</strong>. No pedían tierra: pedían colaboración.</p>
+<blockquote>Son una tormenta organizada. Un rugido mecánico.</blockquote>
+<blockquote>Y allá donde la libertad esté atrapada entre agua y ruinas… alguien en la cubierta gritará:</blockquote>
+<blockquote>“¡Traigan los remaches! ¡Vamos a pelear esto como se debe!”</blockquote>
+<h3><strong>Barcos - Armas Blancas:</strong></h3>
+<p>Inspirados en armas de filo históricas. Reflejan la tradición de combate directo, la eficacia y el espíritu de lucha. Cada nombre transmite un sentido de acción y determinación americana.</p>
+<p>→ _Bayonet, Saber, Claymore, Warhammer, Greatsword, Dirk, Knife, Seax, Dagger, Mace, Saber, Cutlass, Falchion, Claymore, Scimitar</p>
+<h3><strong>Armas - Designaciones técnicas y numéricas:</strong></h3>
+<p>Nombres funcionales que reflejan la filosofía industrial-militar estadounidense. Priorizan claridad, efectividad y producción en masa.</p>
+<p>→ _M55 Autocannon, XM-19 Launcher, ARC-89, C-1 Slug, Linegun 07, Boomer M2, Jill 42, Torque Unit, Cannon M-38, Sparky Coil, Rustcore 9, Railburst Mk4, Splitter X</p>
+<table><thead><tr><th>Arma real utilizada en barcos</th><th>Tipo / función</th><th>Nombre LAC reinterpretado</th><th>class</th></tr></thead><tbody>
+<tr><td><strong>20 mm Oerlikon</strong></td><td>Ametralladora AA ligera</td><td><strong>[[20mm Ashcannon (Oerlikon) AAL LAC]]</strong></td><td>AAL</td></tr>
+<tr><td><strong>40 mm Bofors</strong> (doble/cuádruple)</td><td>Cañón AA medio</td><td><strong>[[40mm Ironrain (Bofor) AAH LAC]]</strong></td><td>AAH</td></tr>
+<tr><td><strong>1.1&quot;/75 caliber gun</strong> (Chicago Piano)</td><td>Cañón AA cuádruple</td><td><strong>[[75mm Stormfire (1.1&#x27; 75cal) AAH LAC]]</strong></td><td></td></tr>
+<tr><td><strong>5&quot;/38 caliber dual-purpose gun</strong></td><td>Antiaéreo / superficie principal</td><td><strong>[[AL LAC - 5&#x27; Ripshot (5&#x27; 38cal)]]</strong></td><td>AL</td></tr>
+<tr><td><strong>5&quot;/25 caliber gun</strong></td><td>Dual-purpose (submarinos, escoltas)</td><td><strong>[[5&#x27; WaveBreaker (5&#x27; 25cal) AAH LAC]]</strong></td><td>AL</td></tr>
+<tr><td><strong>5&#x27;/54 caliber mark 16 gun</strong></td><td>Dual-purpose (submarinos, escoltas)</td><td><strong>[[AL LAC - 5&#x27; WaveBreaker mk2 (5&#x27; 54cal)]]</strong></td><td>AL</td></tr>
+<tr><td><strong>6&quot;/47 caliber gun (Cleveland-class)</strong></td><td>Artillería principal en cruceros</td><td>[[AS LAC - 6&#x27; Blowhammer (6&#x27; 47cal)]] _(familia Blowhammer)_</td><td>AS</td></tr>
+<tr><td><strong>8&quot;/55 caliber gun (heavy cruiser)</strong></td><td>Artillería pesada</td><td>[[AS LAC - 8&#x27; Blowhammer (8&#x27; 55cal)]]_(familia Blowhammer)_</td><td>AS</td></tr>
+<tr><td><strong>14&quot;/50 caliber gun (New Mexico-class)</strong></td><td>Artillería de acorazado</td><td>[[AH LAC - 14&#x27; Blowhammer (14&#x27; 50cal)]] _(familia Blowhammer)_</td><td>AH</td></tr>
+<tr><td><strong>16&quot;/45 cal (North Carolina-class)</strong></td><td>Artillería superacorazada</td><td>[[AH LAC - 16&#x27; Blowhammer (16&#x27; 45cal)]] _(familia Blowhammer)_</td><td>AH</td></tr>
+<tr><td><strong>16&quot;/50 cal (Iowa-class)</strong></td><td>Artillería final de acorazado</td><td><strong>[[16&#x27; Hellbore (16&#x27; 50cal) AC LAC]]</strong></td><td>AC</td></tr>
+<tr><td><strong>Mark 15 torpedo (lanzador lateral)</strong></td><td>Torpedo largo naval</td><td><strong>[[TRP LAC - Coreblast Mk15]]</strong></td><td></td></tr>
+<tr><td><strong>Mark 6 depth charge</strong></td><td>Carga de profundidad antisubmarino</td><td>[[DC LAC - Hardblast X (Mk 6 Depth Charge)]] _(familia Hardblast)_</td><td></td></tr>
+<tr><td><strong>Hedgehog launcher</strong> (montado en escoltas)</td><td>Proyectil antisubmarino adelantado</td><td>[[DC LAC - Hardblast Z (Hedgehog)]] _(familia Hardblast)_</td><td></td></tr>
+<tr><td><strong>K-gun (lanzador lateral de cargas)</strong></td><td>Defensa antisubmarina</td><td>[[DC LAC - Boomer M1 (K-gun)]] _(familia Boomer)_</td><td></td></tr>
+<tr><td><strong>Mark 34 GFCS (sistema de control de fuego)</strong></td><td>Electrónica y guiado</td><td>[<strong>Sparky Coil</strong> ]()_(narrativo, señalización)_</td><td></td></tr>
+<tr><td><strong>Mk 37 radar gun director</strong></td><td>Control AA y de artillería</td><td><strong>[[Reverb C3]]()</strong> _(libertad dieselpunk)_</td><td></td></tr>
+</tbody></table>
+<h3><strong>Aviones - Nombres épicos y mecánicos:</strong></h3>
+<p>Mezclan emoción y poder. Reflejan el marketing y simbolismo de la aviación, con nombres que inspiran grandeza y agresividad.</p>
+<p>→ _Liberator, Avenger, Invader, Thunderbolt, Banshee, Sentinel, Striker, Avenger, Crusher, Vindicator, Punisher, Enforcer, Juggernaut, Liberator, Devastator</p>
+<table><thead><tr><th>Avión real</th><th>Rol original</th><th>Nombre LAC (orden de intensidad)</th></tr></thead><tbody>
+<tr><td><strong>OS2U Kingfisher</strong></td><td>Observación / rescate</td><td><strong>Scout</strong></td></tr>
+<tr><td><strong>SBD Dauntless</strong></td><td>Bombardero en picado</td><td><strong>Skirmisher</strong></td></tr>
+<tr><td><strong>TBF Avenger</strong></td><td>Torpedero</td><td><strong>Prowler</strong></td></tr>
+<tr><td><strong>F4F Wildcat</strong></td><td>Caza embarcado inicial</td><td><strong>Striker</strong></td></tr>
+<tr><td><strong>SB2C Helldiver</strong></td><td>Bombardero en picado más potente</td><td><strong>Breaker</strong></td></tr>
+<tr><td><strong>F6F Hellcat</strong></td><td>Caza superioridad aérea</td><td><strong>Raider</strong></td></tr>
+<tr><td><strong>F4U Corsair</strong></td><td>Caza polivalente</td><td><strong>Invader</strong></td></tr>
+<tr><td><strong>PB4Y Privateer</strong></td><td>Patrulla / bombardeo marítimo</td><td><strong>Liberator</strong></td></tr>
+<tr><td><strong>B-25 Mitchell (USMC var.)</strong></td><td>Ataques navales (Doolittle Raid)</td><td><strong>Vindicator</strong></td></tr>
+<tr><td><strong>PBY Catalina</strong></td><td>Reconocimiento / rescate marítimo</td><td><strong>Overwatch</strong></td></tr>
+</tbody></table>
+<h3><strong>Esquema de Colores</strong></h3>
+<h4>Measure 1</h4>
+<table><thead><tr><th><strong>Sección del Buque</strong></th><th><strong>Color / Nombre</strong></th><th><strong>Descripción</strong></th><th><strong>Código HEX</strong></th></tr></thead><tbody>
+<tr><td><strong>Casco</strong></td><td>Dark Gray (5-D)</td><td>Gris muy oscuro hasta el nivel de la borda.</td><td><code>#3C4146</code></td></tr>
+<tr><td><strong>Línea de Flotación</strong></td><td>Black (Boottopping)</td><td>Franja negra gruesa.</td><td><code>#1A1A1A</code></td></tr>
+<tr><td><strong>Obra Viva</strong></td><td>Antifouling Red</td><td>Rojo ladrillo protector.</td><td><code>#8B3E2F</code></td></tr>
+<tr><td><strong>Cubierta Principal</strong></td><td>Deck Blue (20-G)</td><td>Azul grisáceo oscuro para evitar brillo.</td><td><code>#30373E</code></td></tr>
+<tr><td><strong>Superestructura</strong></td><td>Light Gray (5-L)</td><td>Gris claro para mástiles y puentes altos.</td><td><code>#B7BABC</code></td></tr>
+<tr><td><strong>Armas (Torres)</strong></td><td>Dark Gray (5-D)</td><td>Las torres principales seguían el gris del casco.</td><td><code>#3C4146</code></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody></table>
+<p>Measure 21</p>
+<table><thead><tr><th><strong>Sección del Buque</strong></th><th><strong>Color / Nombre</strong></th><th><strong>Descripción</strong></th><th><strong>Código HEX</strong></th></tr></thead><tbody>
+<tr><td><strong>Casco</strong></td><td>Navy Blue (5-N)</td><td>Azul marino profundo y mate.</td><td><code>#373E4D</code></td></tr>
+<tr><td><strong>Línea de Flotación</strong></td><td>Black (Boottopping)</td><td>A veces omitida por el tono oscuro del casco.</td><td><code>#1A1A1A</code></td></tr>
+<tr><td><strong>Obra Viva</strong></td><td>Antifouling Red</td><td>Rojo oscuro estándar.</td><td><code>#8B3E2F</code></td></tr>
+<tr><td><strong>Cubierta Principal</strong></td><td>Deck Blue (20-G)</td><td>Las cubiertas de madera se teñían de este color.</td><td><code>#30373E</code></td></tr>
+<tr><td><strong>Superestructura</strong></td><td>Navy Blue (5-N)</td><td>Todo el barco, incluyendo mástiles, era azul.</td><td><code>#373E4D</code></td></tr>
+<tr><td><strong>Armas (Torres)</strong></td><td>Navy Blue (5-N)</td><td>Cañones y torres totalmente camuflados.</td><td><code>#373E4D</code></td></tr>
+</tbody></table>
+<p>Measure 22</p>
+<table><thead><tr><th><strong>Sección del Buque</strong></th><th><strong>Color / Nombre</strong></th><th><strong>Descripción</strong></th><th><strong>Código HEX</strong></th></tr></thead><tbody>
+<tr><td><strong>Casco (Baja)</strong></td><td>Navy Blue (5-N)</td><td>Una franja horizontal azul en la base del casco.</td><td><code>#373E4D</code></td></tr>
+<tr><td><strong>Casco (Alta)</strong></td><td>Haze Gray (5-H)</td><td>El resto del casco hacia arriba cambia a gris.</td><td><code>#959DA5</code></td></tr>
+<tr><td><strong>Línea de Flotación</strong></td><td>Black (Boottopping)</td><td>Franja negra de separación.</td><td><code>#1A1A1A</code></td></tr>
+<tr><td><strong>Obra Viva</strong></td><td>Antifouling Red</td><td>Rojo oscuro estándar.</td><td><code>#8B3E2F</code></td></tr>
+<tr><td><strong>Cubierta Principal</strong></td><td>Deck Blue (20-G)</td><td>Azul oscuro para todas las superficies planas.</td><td><code>#30373E</code></td></tr>
+<tr><td><strong>Superestructura</strong></td><td>Haze Gray (5-H)</td><td>Gris neblina para minimizar la silueta vertical.</td><td><code>#959DA5</code></td></tr>
+<tr><td><strong>Armas (Torres)</strong></td><td>Haze Gray (5-H)</td><td>Las torres solían pintarse del gris claro.</td><td><code>#959DA5</code></td></tr>
+</tbody></table>
+    </article>
+  </main>
+</body>
+</html>

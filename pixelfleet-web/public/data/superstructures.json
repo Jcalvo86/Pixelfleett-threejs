@@ -1,0 +1,58 @@
+[
+  {
+    "id": "neko_bridge_senri",
+    "name": "Puente de Observación Senri",
+    "modelUrl": "/assets/models/superstructures/EEF_Neko_Bridge_x3.glb",
+    "health": 150,
+    "armor": 5,
+    "subSlots": [
+      { "slotId": "Antiaereo frontal", "localPosition": [0, 0.55, 1.05], "localRotation": [0, 0, 0], "slotType": "weapon" },
+      { "slotId": "Radar de techo", "localPosition": [0, 1.25, -0.55], "localRotation": [0, 0, 0], "slotType": "object" }
+    ]
+  },
+  {
+    "id": "neko_engine_tatsumaki",
+    "name": "Reactor Tatsumaki",
+    "modelUrl": "/assets/models/superstructures/EEF_Neko_Engine_x2.glb",
+    "health": 250,
+    "armor": 10,
+    "subSlots": [
+      { "slotId": "Antiaereo babor", "localPosition": [-0.45, 0.9, -0.15], "localRotation": [0, -90, 0], "slotType": "weapon" },
+      { "slotId": "Antiaereo estribor", "localPosition": [0.45, 0.9, -0.15], "localRotation": [0, 90, 0], "slotType": "weapon" }
+    ]
+  },
+  {
+    "id": "neko_support_hojo",
+    "name": "Matriz de Intercepción Hojo",
+    "modelUrl": "/assets/models/superstructures/EEF_Neko_Support_x4.glb",
+    "health": 200,
+    "armor": 0,
+    "subSlots": [
+      { "slotId": "Foco de busqueda", "localPosition": [0, 0.5, 0], "localRotation": [0, 0, 0], "slotType": "object" }
+    ]
+  },
+  {
+    "id": "ward_bridge",
+    "name": "Puente Ward",
+    "modelUrl": "/assets/models/superstructures/USS_Ward_Bridge.glb",
+    "health": 180,
+    "armor": 6,
+    "subSlots": []
+  },
+  {
+    "id": "ward_engine",
+    "name": "Sala de Máquinas Ward",
+    "modelUrl": "/assets/models/superstructures/USS_Ward_Engine_x3.glb",
+    "health": 260,
+    "armor": 8,
+    "subSlots": []
+  },
+  {
+    "id": "ward_support",
+    "name": "Plataforma Soporte Ward",
+    "modelUrl": "/assets/models/superstructures/USS_Ward_Support_x1.glb",
+    "health": 160,
+    "armor": 4,
+    "subSlots": []
+  }
+]

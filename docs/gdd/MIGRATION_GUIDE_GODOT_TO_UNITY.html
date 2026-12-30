@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIGRATION GUIDE GODOT TO UNITY — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Inicio</a> <span class="sep">/</span> <a href="index.html">GDD</a> <span class="sep">/</span> <span class="current">MIGRATION GUIDE GODOT TO UNITY</span></nav>
+    <div>
+      <h1>⚓ MIGRATION GUIDE GODOT TO UNITY</h1>
+    </div>
+    <nav>
+      <a href="index.html">← Índice GDD</a>
+      <a href="../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Guía Maestra de Migración: Godot 4.x $\rightarrow$ Unity 6 (URP)</h1>
+<p>Este documento detalla el inventario exhaustivo de todos los sistemas, scripts, recursos, modelos y escenas de <strong>PixelFleet TD</strong> (<code>pixelfleet-towerDefense</code>) y su estrategia de replicación, adaptación y equivalencia en <strong>PixelFleet Mobile</strong> (<code>pixelfleet-mobile</code> en Unity 6).</p>
+<hr />
+<h2>1. Tabla de Mapeo Transversal de Scripts y Componentes</h2>
+<table><thead><tr><th>Subsistema</th><th>Archivo Godot 4.x (<code>.gd</code>)</th><th>Clase Objetivo Unity 6 (<code>.cs</code>)</th><th>Responsabilidad / Descripción</th><th>Estado en Unity</th></tr></thead><tbody>
+<tr><td><strong>Data</strong></td><td><code>HullDataResource.gd</code></td><td><code>ShipHullDataSO.cs</code></td><td>Datos de casco: HP, blindaje, longitud en hexágonos, lista de sockets.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Data</strong></td><td><code>SuperstructureDataResource.gd</code></td><td><code>SuperstructureDataSO.cs</code></td><td>Módulos de puente, máquinas, soporte y sus sub-sockets hijos.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Data</strong></td><td><code>WeaponDataResource.gd</code></td><td><code>WeaponDataSO.cs</code></td><td>Balística, arcos de fuego, cinemática, rangos R1-R4 y cadencia.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Data</strong></td><td><code>ObjectDataResource.gd</code></td><td><code>ShipObjectDataSO.cs</code></td><td>Accesorios, directores de tiro, radares y bonos pasivos.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Data</strong></td><td><code>ConfiguredShipResource.gd</code></td><td><code>ConfiguredShipSO.cs</code></td><td>Ensamblaje modular completo de la nave (casco + asignación de slots).</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Data</strong></td><td><code>InstalledSlotResource.gd</code></td><td><code>ShipSlotData.cs</code></td><td>Estructuras de slots de anclaje (ID, posición local, tipo y restricciones).</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Data</strong></td><td><code>FleetDataResource.gd</code></td><td><code>FleetDataSO.cs</code></td><td>Composición de flotas aliadas y enemigas y formación inicial.</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>Data</strong></td><td><code>MissionData.gd</code></td><td><code>MissionDataSO.cs</code></td><td>Misiones, oleadas enemigas, eventos de diálogo y tutoriales.</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>Data</strong></td><td><code>CardResource.gd</code></td><td><code>TacticalCardSO.cs</code></td><td>Cartas de acción táctica (humo, sobrecarga de calderas, radar).</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>Data</strong></td><td><code>CaptainData.gd</code></td><td><code>CaptainDataSO.cs</code></td><td>Datos de liderazgo del capitán, habilidades pasivas y órdenes tácticas.</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>Assembly</strong></td><td><code>ShipBuilder_Service.gd</code></td><td><code>ShipBuilderService.cs</code></td><td>Instanciador recursivo que ensambla la nave modular en runtime.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Assembly</strong></td><td><code>SlotMarker.gd</code> / Markers</td><td><code>ShipSocket.cs</code></td><td>Componente de socket con Gizmos de orientación y restricciones.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>CombatManager.gd</code></td><td><code>CombatManager.cs</code></td><td>Máquina de estados FSM (<code>Preparation</code>, <code>Action</code>, <code>Resolution</code>), rango táctico.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>ShipCombatActor.gd</code></td><td><code>ShipCombatActor.cs</code></td><td>Orquestador de la nave en combate: asignación de blancos y salud total.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>WeaponController.gd</code></td><td><code>WeaponController.cs</code></td><td>Cinemática 2 ejes (azimut y elevación), alineación, arcos y disparo.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>ShipSection.gd</code></td><td><code>ShipSection.cs</code></td><td>Secciones físicas de impacto (Bow, Midship, Stern) con blindaje.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>SimpleProjectile.gd</code></td><td><code>SimpleProjectile.cs</code></td><td>Balística de proyectiles guiados/físicos con detección de impacto y VFX.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>AimingSystem.gd</code></td><td><code>AimingSystem.cs</code></td><td>Cálculos de línea de visión, validación de arcos y predicción de tiro.</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>DamageBufferSystem.gd</code></td><td><code>DamageBufferSystem.cs</code></td><td>Resolución de daño localizado y aplicación de efectos críticos.</td><td>⏳ Integrar a Actor</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>PlaneUnit.gd</code></td><td><code>PlaneUnit.cs</code></td><td>Unidades de aviación naval (escuadrones de cazas y torpederos).</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>FloatingObject.gd</code></td><td><code>FloatingObject.cs</code></td><td>Cajas de suministros, boyas y objetivos flotantes en el agua.</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>Combat</strong></td><td><code>CrewManagementComponent.gd</code></td><td><code>CrewManager.cs</code></td><td>Dotación de tripulantes a secciones y módulos para bonificaciones.</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>HexGrid</strong></td><td><code>HexGridService.gd</code></td><td><code>HexGridService.cs</code></td><td>Matemáticas axiales (q, r), distancias, vecinos y conversión mundo.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>HexGrid</strong></td><td><code>HexModel.tscn</code></td><td><code>HexGridVisualizer.cs</code></td><td>Renderizado y visualización de la grilla táctica 3D sobre el mar.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Camera</strong></td><td><code>Camera_Controller.gd</code></td><td><code>TacticalCameraController.cs</code></td><td>Cámara orbital, zoom y paneo táctil móvil y ratón (New Input System).</td><td>✅ Implementado</td></tr>
+<tr><td><strong>UI</strong></td><td><code>CombatUI.gd</code></td><td><code>CombatUI.cs</code></td><td>HUD principal: fases de combate, botón de acción y selector de rango.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>UI</strong></td><td><code>HealthBar3D.gd</code></td><td><code>HealthBar3D.cs</code></td><td>Barras de salud flotantes estilo <em>billboard</em> en Canvas World Space.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>UI</strong></td><td><code>AttackGroupPanel.gd</code></td><td><code>AttackGroupPanel.cs</code></td><td>Panel uGUI selector de baterías de armas (Principal, AA, Torpedos).</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>UI</strong></td><td><code>CardUI.gd</code></td><td><code>CardUI.cs</code></td><td>Despliegue y arrastre de cartas tácticas durante la fase de preparación.</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>UI</strong></td><td><code>AssistantMessageSystem.gd</code></td><td><code>AssistantDialogueUI.cs</code></td><td>Cuadro de diálogo del asistente/capitán con retratos y mensajes.</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>UI</strong></td><td><code>ShipEditor.tscn</code> (Godot)</td><td><code>RuntimeDrydockUI.cs</code></td><td>Astillero interactivo en runtime para que el jugador personalice naves.</td><td>⏳ Pendiente</td></tr>
+<tr><td><strong>Graphics</strong></td><td><code>toon_shader.gdshader</code></td><td><code>PixelFleetToon.shader</code></td><td>Cel-shading escalonado URP con muestreo Point para texturas pixel art.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Graphics</strong></td><td><code>outline_shader.gdshader</code></td><td><code>PixelFleetOutline.shader</code></td><td>Sombreado de contorno invertido para definición de siluetas.</td><td>✅ Implementado</td></tr>
+<tr><td><strong>Graphics</strong></td><td><code>sea.tres</code> / <code>mar_nmap.jpg</code></td><td><code>OceanWater.shader</code></td><td>Shader de agua marina con scroll de normales y espuma de estela.</td><td>⏳ Pendiente</td></tr>
+</tbody></table>
+<hr />
+<h2>2. Inventario de Modelos 3D y Sockets</h2>
+<p>Todos los modelos low-poly <code>.glb</code> fueron trasladados a <code>Assets/_Pixelfleet/Models/</code>.</p>
+<p>La migración de modelos consiste en encapsular cada <code>.glb</code> dentro de un <strong>Prefab de Unity</strong> incorporando los componentes <code>ShipSocket</code>:</p>
+<h3>A. Cascos Navales (<code>Assets/_Pixelfleet/Models/Hulls/</code>)</h3>
+<ol>
+<li><strong><code>hull_x24_EK_Neko.glb</code></strong>:</li>
+</ol>
+<ul>
+<li>Prefab: <code>PF_Hull_Neko.prefab</code></li>
+<li>Sockets requeridos: <code>Puente</code> (Superstructure), <code>Motor Principal</code> (Superstructure), <code>Arma frontal</code> (Weapon), <code>Arma posterior</code> (Weapon), <code>Soporte medio</code> (Superstructure).</li>
+</ul>
+<ol>
+<li><strong><code>hull_x24_LAC_Knife.glb</code></strong>:</li>
+</ol>
+<ul>
+<li>Prefab: <code>PF_Hull_Knife.prefab</code></li>
+<li>Sockets requeridos: <code>Puente</code>, <code>Motor Principal</code>, <code>Arma frontal</code>, <code>Arma posterior</code>, <code>Plataforma de armas</code>.</li>
+</ul>
+<ol>
+<li><strong><code>hull_x24_LAC_Seax.glb</code></strong>:</li>
+</ol>
+<ul>
+<li>Prefab: <code>PF_Hull_Seax.prefab</code></li>
+</ul>
+<ol>
+<li><strong><code>hull_x24_LAC_Razor.glb</code></strong>:</li>
+</ol>
+<ul>
+<li>Prefab: <code>PF_Hull_Razor.prefab</code></li>
+</ul>
+<ol>
+<li><strong><code>hull_USS_Ward.glb</code></strong>:</li>
+</ol>
+<ul>
+<li>Prefab: <code>PF_Hull_USS_Ward.prefab</code></li>
+</ul>
+<ol>
+<li><strong><code>hull_x72_LAC_Claymore.glb</code></strong>, <strong><code>hull_x32_LAC_Hatchet.glb</code></strong>, <strong><code>hull_x40_EK_Hyou.glb</code></strong>, <strong><code>hull_x32_EK_Rinkusu.glb</code></strong>: Cascos pesados de segunda fase.</li>
+</ol>
+<h3>B. Superestructuras (<code>Assets/_Pixelfleet/Models/Superstructures/</code>)</h3>
+<ol>
+<li><strong>Puentes de Mando:</strong> <code>EEF_Neko_Bridge_x3.glb</code>, <code>SS_Bridge_x4_LAC_Knife.glb</code>, <code>LAC_Seax_Bridge_x2.glb</code>, <code>USS_Ward_Bridge.glb</code>.</li>
+</ol>
+<ul>
+<li>Incorporan sub-sockets para directores de tiro y radares (<code>Radar de techo</code>, <code>Mástil</code>).</li>
+</ul>
+<ol>
+<li><strong>Salas de Máquinas y Chimeneas:</strong> <code>EEF_Neko_Engine_x2.glb</code>, <code>SS_EngineSupport_x3a_LAC_Knife.glb</code>, <code>LAC_Seax_Engine_x2.glb</code>, <code>USS_Ward_Engine_x3.glb</code>.</li>
+<li><strong>Plataformas de Soporte:</strong> <code>EEF_Neko_Support_x4.glb</code>, <code>LAC_Seax_Support_x3.glb</code>, <code>USS_Ward_Support_x1.glb</code>.</li>
+</ol>
+<h3>C. Armas y Torretas (<code>Assets/_Pixelfleet/Models/Weapons/</code>)</h3>
+<p>Cada prefab de arma debe tener estructurada su cinemática:</p>
+<ul>
+<li><code>Base</code> (Objeto que rota en el eje Y - Azimut).</li>
+<li><code>Barrels</code> (Objeto que rota en el eje X - Elevación).</li>
+<li><code>MuzzlePoints</code> (Transforms vacíos donde spawnean proyectiles y flash).</li>
+<li>Modelos clave: <code>canonAL_EK_Do98.glb</code>, <code>weapon_model_AAH_Kessa98.glb</code>, <code>weapon_model_AL_Ripshot.glb</code>, <code>canonAAH_LAC_Ironrain.glb</code>.</li>
+</ul>
+<h3>D. Accesorios y Objetos (<code>Assets/_Pixelfleet/Models/Objects/</code>)</h3>
+<ul>
+<li>Radares: <code>Ob_radar_type13.glb</code>, <code>Ob_radar_Type21Air.glb</code>, <code>Ob_radar_Type22Surface.glb</code>, <code>Ob_radar_Type33Surface.glb</code>.</li>
+<li>Directores de tiro y reflectores: <code>Ob_firingControl_GFCSmk37.glb</code>, <code>Ob_searchlight.glb</code>, <code>ob_crane_smallCrane.glb</code>.</li>
+</ul>
+<hr />
+<h2>3. Inventario de Texturas y Atlas Pixel Art</h2>
+<p>Todas las texturas están ubicadas en <code>Assets/_Pixelfleet/Textures/</code>.</p>
+<p>Deben tener configurado en sus importaciones:</p>
+<ul>
+<li><code>Texture Type</code>: <code>Default</code></li>
+<li><code>Filter Mode</code>: <code>Point (no filter)</code></li>
+<li><code>Compression</code>: <code>None (Uncompressed)</code></li>
+<li><code>Generate Mip Maps</code>: <code>False</code></li>
+</ul>
+<p>Atlas oficiales del juego:</p>
+<ul>
+<li><strong>Cascos:</strong> <code>Hull_texture_EK_Kure.png</code>, <code>Hull_texture_EK_Sasebo.png</code>, <code>Hull_texture_EK_Yokosuka.png</code>, <code>Hull_texture_LAC_Measure1.png</code>.</li>
+<li>*<em>Cubiertas (</em>Decks<em>):</em>* <code>Deck_texture_EK_Kure.png</code>, <code>Deck_texture_EK_Sasebo.png</code>, <code>Deck_texture_REFERENCE.png</code>.</li>
+<li><strong>Superestructuras:</strong> <code>Structure_texture_EK_Kure.png</code>, <code>Structure_texture_EK_Sasebo.png</code>.</li>
+<li><strong>Armas:</strong> <code>Weapon_texture_Kuro.png</code>, <code>Weapon_texture_Measure1.png</code>.</li>
+<li><strong>Aviación:</strong> <code>Airplane_texture_LAC_Rider.png</code>.</li>
+<li><strong>Mar:</strong> <code>mar_nmap.jpg</code>.</li>
+</ul>
+<hr />
+<h2>4. Fases de Combate y Dinámica de Juego</h2>
+<p>La máquina de estados de <code>CombatManager.cs</code> reproduce el ciclo original:</p>
+<ol>
+<li><strong>Fase de Inicialización (<code>Initialization</code>):</strong> Carga de datos de misión, generación de la grilla hexagonal marina y posicionamiento de naves aliadas y enemigas.</li>
+<li><strong>Fase de Preparación (<code>Preparation</code>):</strong></li>
+</ol>
+<ul>
+<li>El jugador ajusta el rango táctico (R1 = corta distancia/torpedos, R2 = artillería media, R3 = artillería pesada/radares, R4 = detección lejana).</li>
+<li>El jugador asigna blancos manuales a baterías de armas específicas.</li>
+<li>Posibilidad de jugar cartas tácticas (cortinas de vapor, sobrecarga de calderas).</li>
+</ul>
+<ol>
+<li><strong>Fase de Acción (<code>Action</code>):</strong></li>
+</ol>
+<ul>
+<li>Se activan las armas autorizadas durante un temporizador de combate (15-20 segundos).</li>
+<li>Giro cinemático autónomo de torretas hacia el blanco designado.</li>
+<li>Disparo por salvas y balística de proyectiles hacia las secciones de la nave enemiga.</li>
+</ul>
+<ol>
+<li><strong>Fase de Resolución (<code>Resolution</code>):</strong></li>
+</ol>
+<ul>
+<li>Se detiene el fuego.</li>
+<li>Evaluación de secciones destruidas, hundimientos, recompensas y verificación de condiciones de victoria/derrota.</li>
+</ul>
+<hr />
+<h2>5. Astillero / Editor de Naves en Runtime (Astillero del Jugador)</h2>
+<p>En lugar de herramientas de desarrollo internas de Godot, el jugador contará con un <strong>Astillero interactivo en tiempo de ejecución (Drydock)</strong>:</p>
+<ul>
+<li>Interfaz uGUI orientada a móviles y PC.</li>
+<li>Selección de casco base (<code>ShipHullDataSO</code>).</li>
+<li>Visualización 3D giratoria de la nave con cámara orbital.</li>
+<li>Selección de sockets interactivos sobre la nave (destacados mediante halos luminosos).</li>
+<li>Menú lateral con superestructuras, armas y radares compatibles según las restricciones del slot.</li>
+<li>Montaje dinámico en tiempo real utilizando <code>ShipBuilderService</code>.</li>
+<li>Guardado y exportación de la configuración como <code>ConfiguredShipSO</code> (o JSON para partidas del jugador).</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neko   Escolta EK — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#barcos">Barcos</a> <span class="sep">/</span> <span class="current">Neko   Escolta EK</span></nav>
+    <div>
+      <h1>⚓ Neko   Escolta EK</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXd3qtMgDd_NKydnEkjcozqk35fnHFjncTqBwzd88VkhdxeDnaPy7Rm3NugH_YU3CDQuE6r1YuTEOtC_T0C9dOFXtoLs1awYc81Facsgot93Rn3WXCV79AZjhvATfNPN1WUshkYDEKOi5s9JI_22pPTfdL0?key=RsRErarsiYTaLAOngyGhlw" alt="" loading="lazy" /></p>
+<p>El <strong>Neko</strong> es la unidad de escolta estándar del <strong>Kaigun Eterno</strong>, diseñada específicamente para la guerra de desgaste y la protección de activos vitales. Con una eslora compacta y un diseño de casco optimizado para la estabilidad, actúa como el &quot;ojo avizor&quot; de la flota.</p>
+<table><thead><tr><th>Basado en</th><th>Mikura</th></tr></thead><tbody>
+<tr><td>Referencia</td><td><strong><a href="http://www.modelshipgallery.com/gallery/misc/ijn/Ukuru-350-ak/">http://www.modelshipgallery.com/gallery/misc/ijn/Ukuru-350-ak/</a></strong></td></tr>
+<tr><td>WIkipedia</td><td>https://en.m.wikipedia.org/wiki/Mikura-class_escort_ship</td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Info</strong></h3>
+<table><thead><tr><th>Categoria</th><th>3</th><th>Mikura</th><th>Ingame</th></tr></thead><tbody>
+<tr><td>Tipo</td><td>Escolta</td><td></td><td></td></tr>
+<tr><td>Eslora</td><td>77.7 mts</td><td></td><td></td></tr>
+<tr><td>Velocidad</td><td>36 km/h</td><td></td><td></td></tr>
+<tr><td>Resistencia</td><td>1200</td><td></td><td></td></tr>
+<tr><td>Armadura</td><td>0</td><td></td><td></td></tr>
+<tr><td>Peso</td><td>940t</td><td></td><td></td></tr>
+</tbody></table>
+<h2><strong>Casco: Clase Neko</strong></h2>
+<p>Base estructural de pantoque curvado diseñada para la estabilidad en mares hostiles. Su desplazamiento medio equilibra la resistencia y la agilidad, ofreciendo el chasis ideal para operaciones de escolta y detección dentro de la flota del <strong>Kaigun Eterno</strong>.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Casco Neko</strong></td><td>Hull</td><td>12</td><td>3</td><td>500</td><td>600</td><td>15</td><td>hull_x12_EK_Neko.glb</td></tr>
+</tbody></table>
+<hr />
+<h2><strong>Módulo de Mando:</strong> [[Puente de Observación Senri]]</h2>
+<hr />
+<h2><strong>Área de Soporte:</strong> [[Matriz de Intercepción Hojo]]</h2>
+<hr />
+<h2><strong>Sala de Máquinas:</strong> [[Reactor Tatsumaki]]</h2>
+<hr />
+<h2><strong>Artillería: Batería Principal Neko</strong></h2>
+<p>Cañón de calibre medio diseñado para una cadencia de fuego sostenida contra unidades ligeras. Su escudo ligero prioriza la velocidad de recarga y el ángulo de giro, permitiendo saturar posiciones enemigas con precisión desde la plataforma del buque.</p>
+<table><thead><tr><th>Arma (Real)</th><th>Nombre Juego</th><th>Tipo (Asignación)</th><th>Daño</th><th>Pen.</th><th>Recarga (s)</th><th>Peso (t)</th><th>Crew (Min/Opt)</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>120mm Type 10</strong></td><td>[[AL EK - Do Type 98 (120mm 4.7&#x27; 50cal mark I)]]</td><td>AL (Artillería Ligera)</td><td>40</td><td>20</td><td>4.0</td><td>15</td><td>4 / 6</td><td>WIP</td></tr>
+<tr><td><strong>25mm Type 96</strong></td><td>[[Kesa 89 (Type 96 25mm AT AA) AAH_EK]]</td><td>AAH (Anti Aéreo Pesado)</td><td>8</td><td>5</td><td>0.5</td><td>2</td><td>2 / 3</td><td>WIP</td></tr>
+</tbody></table>
+<hr />
+<h3>==<strong>Sugerencia Táctica</strong>==</h3>
+<p>==En tu sistema de <strong>nodos</strong>, la Sala de Máquinas es única porque combina dos funciones: <strong>Evasión</strong> (Propulsión) y <strong>Defensa</strong> (AA). Podrías permitir al jugador decidir si asigna su tripulación a los motores para esquivar o a las ametralladoras para derribar aviones enemigos.==</p>
+<hr />
+<h2><strong>Slots</strong></h2>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>AL</td><td>AL, AAH, AAL</td><td>2</td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td>6</td></tr>
+<tr><td>DC</td><td>DC</td><td>6</td></tr>
+</tbody></table>
+<p>[[Eternal Kaigun]]</p>
+    </article>
+  </main>
+</body>
+</html>

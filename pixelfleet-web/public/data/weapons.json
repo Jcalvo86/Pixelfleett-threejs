@@ -1,0 +1,54 @@
+[
+  {
+    "id": "ek_al_do98",
+    "name": "Do Type 98 (120mm)",
+    "groupType": "MainBattery",
+    "modelUrl": "/assets/models/weapons/weapon_model_AL_Do98.glb",
+    "health": 60,
+    "shieldArmor": 15,
+    "baseDamage": 28,
+    "penetration": 36,
+    "fireRateCooldown": 3.2,
+    "rangeEfficacy": [100, 70, 30, 0],
+    "rangeAccuracy": [95, 80, 40, 0]
+  },
+  {
+    "id": "lac_al_ripshot",
+    "name": "5' Ripshot (127mm)",
+    "groupType": "MainBattery",
+    "modelUrl": "/assets/models/weapons/weapon_model_AL_Ripshot.glb",
+    "health": 65,
+    "shieldArmor": 16,
+    "baseDamage": 30,
+    "penetration": 38,
+    "fireRateCooldown": 3.0,
+    "rangeEfficacy": [100, 75, 35, 0],
+    "rangeAccuracy": [95, 82, 42, 0]
+  },
+  {
+    "id": "aal_generic",
+    "name": "20mm AA Light",
+    "groupType": "AntiAirLight",
+    "modelUrl": "/assets/models/weapons/weapon_model_AAL_generic.glb",
+    "health": 35,
+    "shieldArmor": 6,
+    "baseDamage": 10,
+    "penetration": 10,
+    "fireRateCooldown": 1.6,
+    "rangeEfficacy": [110, 40, 0, 0],
+    "rangeAccuracy": [95, 50, 0, 0]
+  },
+  {
+    "id": "aah_dual",
+    "name": "40mm AA Heavy Dual",
+    "groupType": "AntiAirHeavy",
+    "modelUrl": "/assets/models/weapons/weapon_model_AAH_x2.glb",
+    "health": 50,
+    "shieldArmor": 10,
+    "baseDamage": 18,
+    "penetration": 20,
+    "fireRateCooldown": 2.2,
+    "rangeEfficacy": [100, 70, 20, 0],
+    "rangeAccuracy": [90, 72, 25, 0]
+  }
+]

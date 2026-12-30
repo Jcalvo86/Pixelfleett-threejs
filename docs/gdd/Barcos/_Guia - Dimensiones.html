@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Guia   Dimensiones — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#barcos">Barcos</a> <span class="sep">/</span> <span class="current"> Guia   Dimensiones</span></nav>
+    <div>
+      <h1>⚓  Guia   Dimensiones</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <table><thead><tr><th>Categoría</th><th>Tipo</th><th>Eslora aprox</th><th>Blockbench u</th><th>Hexagonos</th></tr></thead><tbody>
+<tr><td>C</td><td>Escolta</td><td>114 mts</td><td>10</td><td>2.5</td></tr>
+<tr><td>C</td><td>Destructor</td><td>114 mts</td><td>12</td><td>3</td></tr>
+<tr><td>D</td><td>Crucero liviano</td><td>160 mts</td><td>16</td><td>4</td></tr>
+<tr><td>E</td><td>Crucero</td><td>180 mts</td><td>20</td><td>5</td></tr>
+<tr><td>F</td><td>Crucero o Crucero pesado</td><td>205 mts</td><td>24</td><td>6</td></tr>
+<tr><td>G</td><td>Crucero pesado</td><td>246 mts</td><td>28</td><td>7</td></tr>
+<tr><td>H</td><td>Acorazado</td><td>263 - 270mts</td><td>32</td><td>8</td></tr>
+<tr><td>I</td><td>Acorazado Pesado</td><td>280 mts</td><td>36</td><td>9</td></tr>
+</tbody></table>
+<p>Valores aproximados por casco</p>
+<table><thead><tr><th>Categoría</th><th>Tipo</th><th>Resistencia&lt;br&gt;(min/max)</th><th>Armadura&lt;br&gt;(min/max)</th></tr></thead><tbody>
+<tr><td>C</td><td>Escolta</td><td>600/1200</td><td>15</td></tr>
+<tr><td>C</td><td>Destructor</td><td>1200/1800</td><td>10/19</td></tr>
+<tr><td>D</td><td>Crucero liviano</td><td>4000/6000</td><td>95/127</td></tr>
+<tr><td>E</td><td>Crucero</td><td>8000/20000</td><td>127/203</td></tr>
+<tr><td>F</td><td>Crucero o Crucero pesado</td><td></td><td></td></tr>
+<tr><td>G</td><td>Crucero pesado</td><td>9000</td><td>152</td></tr>
+<tr><td>H</td><td>Acorazado</td><td>21500/40000</td><td>307/409</td></tr>
+<tr><td>I</td><td>Acorazado Pesado</td><td></td><td></td></tr>
+</tbody></table>
+    </article>
+  </main>
+</body>
+</html>

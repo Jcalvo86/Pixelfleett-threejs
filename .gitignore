@@ -1,0 +1,24 @@
+# Dependencias y builds
+node_modules/
+dist/
+dev-dist/
+.capacitor/
+
+# Proyectos legacy / referencia / herramientas externas
+pixelfleet-mobile/
+pixelfleet-godot/
+Pixelfleet-docs/
+Pixelfleet-editor/
+pixelfleet-blog/
+References/
+tools/
+
+# Temporales y archivos de entorno local
+*.tmp
+*.log
+godot_out.txt
+*.code-workspace
+Iniciar-PixelFleet-Editor.bat
+.vscode/
+.DS_Store
+Thumbs.db

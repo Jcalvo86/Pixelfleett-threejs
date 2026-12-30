@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASSET TRACKER — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Inicio</a> <span class="sep">/</span> <a href="index.html">GDD</a> <span class="sep">/</span> <span class="current">ASSET TRACKER</span></nav>
+    <div>
+      <h1>⚓ ASSET TRACKER</h1>
+    </div>
+    <nav>
+      <a href="index.html">← Índice GDD</a>
+      <a href="../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>🎨 3D Asset Tracker &amp; Prefab Status</h1>
+<p>Este documento centraliza el estado de modelado, texturizado e implementación (creación de Prefabs/Resources en Godot) de todos los assets del juego.</p>
+<p><strong>Actualiza las casillas a <code>✅</code> a medida que el equipo de arte o desarrollo complete cada etapa.</strong></p>
+<hr />
+<h2>🚢 1. Cascos (Hulls)</h2>
+<table><thead><tr><th>Nombre del Casco</th><th>Tamaño</th><th>Modelo 3D (.glb)</th><th>Texturas</th><th>Prefab en Godot</th><th>Notas</th></tr></thead><tbody>
+<tr><td><strong>Neko</strong></td><td>77.7 m</td><td>✅</td><td>✅</td><td>⏳</td><td>Implementado</td></tr>
+<tr><td><strong>Yamaneko</strong> (Destructor)</td><td>109.5 m</td><td>✅</td><td>✅</td><td>⏳</td><td><code>hull_x24_EK_Hatsuharu.glb</code></td></tr>
+<tr><td><strong>Ward</strong> (Destructor)</td><td>96 m</td><td>✅</td><td>✅</td><td>✅</td><td><code>hull_x10_LAC_Ward.glb</code></td></tr>
+<tr><td><strong>Razor</strong> (Destructor)</td><td>106 m</td><td>✅</td><td>✅</td><td>⏳</td><td>Implementado</td></tr>
+<tr><td><strong>Seax</strong> (Destructor)</td><td>112 m</td><td>✅</td><td>✅</td><td>⏳</td><td>Implementado</td></tr>
+<tr><td><strong>Knife</strong> (Destructor)</td><td>114 m</td><td>✅</td><td>✅</td><td>⏳</td><td><code>hull_x24_LAC_Knife.glb</code></td></tr>
+<tr><td><strong>Rinkusu</strong></td><td>185 m</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Implementado</td></tr>
+<tr><td><strong>Hatchet</strong></td><td>165 m</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Pendiente de diseño</td></tr>
+<tr><td><strong>Rapier</strong></td><td>185 m</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Pendiente de diseño</td></tr>
+<tr><td><strong>Hyou</strong></td><td>203 m</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Pendiente de diseño</td></tr>
+<tr><td><strong>Cutlass</strong></td><td>205 m</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Pendiente de diseño</td></tr>
+<tr><td><strong>Mace</strong></td><td>210 m</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Pendiente de diseño</td></tr>
+<tr><td><strong>Yagaa</strong></td><td>220 m</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Pendiente de diseño</td></tr>
+</tbody></table>
+<hr />
+<h2>⚔️ 2. Armas (Weapons)</h2>
+<p><em>(Listado extraído de la base de datos de GDD. Cambiar estado según progreso).</em></p>
+<table><thead><tr><th>Arma / Nombre Juego</th><th>Modelo 3D</th><th>Texturas</th><th>Configurada (Resource/Prefab)</th></tr></thead><tbody>
+<tr><td>14&#x27; Blowhammer (14&#x27; 50cal) AH LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>16&#x27; Blowhammer (16&#x27; 45cal) AH LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>16&#x27; Hellbore (16&#x27; 50cal) AC LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>20mm Ashcannon (Oerlikon) AAL LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>4&#x27; Snapfire (4&#x27; 50cal) AL LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>40mm Ironrain (Bofor) AAH LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>5&#x27; Ripshot (5&#x27; 38cal) AL LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>5&#x27; WaveBreaker (5&#x27; 25cal) AAH LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>5&#x27; WaveBreaker mk2 (5&#x27; 54cal) AL LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>6&#x27; Blowhammer (6&#x27; 47cal) AS LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>75mm Stormfire (1.1&#x27; 75cal) AAH LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>8&#x27; Blowhammer (8&#x27; 55cal) AS LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Boomer M1 (K-gun) DC LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Coreblast Mk15 TRP LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Do Type 91 (127mm Type 89) AL EK</td><td>✅</td><td>✅</td><td>⏳</td><td><code>weapon_model_AL_Do91_Twin.glb</code></td></tr>
+<tr><td>Do Type 94 (100mm Type 98) AL EK</td><td>✅</td><td>✅</td><td>⏳</td><td><code>weapon_model_AL_Do91_Single.glb</code></td></tr>
+<tr><td>Do Type 98 (120mm 4.7&#x27; 50cal mark I) AL EK</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>EEF - S -</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Hardblast X (Mk 6 Depth Charge) DC LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Hardblast Z (Hedgehog) DC LAC</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Hawthorne MkII (QF3 pounder Hotchkiss) AL CA</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Iai Type 94 (356mm) AH EK</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Iai Type 94 (460mm) AL EK</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Iai Type 98 (460mm Yamato) AC EK</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Kesa 89 (Type 96 25mm AT AA) AAH EK</td><td>✅</td><td>✅</td><td>⏳</td><td><code>weapon_model_AAH_Kesa89_Twin.glb</code></td></tr>
+<tr><td>Kesa 93 (13mm Type 93) AAL EK</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Makko Type 89 (152mm 50 cal 41st year) AS EK</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Makko Type 91 (203mm 50 cal 3rd year) AS EK</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Seppa 8 (80mm - 40 10th Year) AAH EK</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+<tr><td>Tsuki 93 (Type 93 Long Lance) TRP EK</td><td>✅</td><td>✅</td><td>⏳</td><td><code>weapon_model_TRP_Tsuki93_Triple.glb</code></td></tr>
+<tr><td>Tsuki 95 (Type 95) TRP EK</td><td>⏳</td><td>⏳</td><td>⏳</td></tr>
+</tbody></table>
+<hr />
+<h2>🏗️ 3. Superestructuras (Modules &amp; Engines)</h2>
+<p><em>(Listado extraído de la base de datos de GDD. Cambiar estado según progreso).</em></p>
+<table><thead><tr><th>Superestructura</th><th>Modelo 3D</th><th>Texturas</th><th>Configurada (Resource/Prefab)</th><th>Origen</th></tr></thead><tbody>
+<tr><td>Centro de Logística Kōtetsu</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Rinkusu (SS_Support_Kotetsu.glb)</td></tr>
+<tr><td>Centro de Soporte Suirai-Do</td><td>✅</td><td>✅</td><td>⏳</td><td>Yamaneko (SS_Support_x4_EK_Hatsuharu.glb)</td></tr>
+<tr><td>Centro de exploración Sora-miru</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Matriz de Intercepción Hojo</td><td>✅</td><td>✅</td><td>⏳</td><td>Neko (SS_Support_Hojo.glb)</td></tr>
+<tr><td>Matriz de Sensores Aegis</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Knife</td></tr>
+<tr><td>Plataforma central Bastion</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Plataforma de despliegue Shadow-Mask</td><td>✅</td><td>✅</td><td>⏳</td><td>Razor (SS_Support_Shadow-Mask.glb)</td></tr>
+<tr><td>Plataforma de logística Ironheart</td><td>✅</td><td>✅</td><td>⏳</td><td>Seax (SS_Support_Ironheart.glb)</td></tr>
+<tr><td>Plataforma de mando Signal-Hub</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Plataforma de munición Rapid-Feed</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Plataforma de respuesta Steel-Core</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Puente Táctico Horizon</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Knife</td></tr>
+<tr><td>Puente Táctico Kokū-Zō</td><td>✅</td><td>✅</td><td>⏳</td><td>Yamaneko (SS_Bridge_x4_EK_Hatsuharu.glb)</td></tr>
+<tr><td>Puente Táctico Overwatch</td><td>✅</td><td>✅</td><td>⏳</td><td>Seax (SS_Bridge_Overwatch.glb)</td></tr>
+<tr><td>Puente Táctico Shield-Breaker</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Puente Táctico Sky-Clearer</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Puente de Mando Rin-Gan</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Rinkusu (SS_Bridge_RinGan.glb)</td></tr>
+<tr><td>Puente de Mando Ward</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Ward (SS_Bridge_Ward.glb)</td></tr>
+<tr><td>Puente de Observación Senri</td><td>✅</td><td>✅</td><td>⏳</td><td>Neko (SS_Bridge_Senri.glb)</td></tr>
+<tr><td>Puente de mando Longeye</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Seax (SS_Bridge_Longeye.glb)</td></tr>
+<tr><td>Puente de mando Shiro-Kan</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Hatchet (SS_Bridge_Shiro-Kan.glb)</td></tr>
+<tr><td>Puente de mando Ten-Chi</td><td>⏳</td><td>⏳</td><td>⏳</td><td>(SS_Bridge_Ten-Chi.glb)</td></tr>
+<tr><td>Puente de reconocimiento Swift-eye</td><td>✅</td><td>✅</td><td>⏳</td><td>Razor (SS_Bridge_Swift-eye.glb)</td></tr>
+<tr><td>Puente táctico All-sight</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Reactor Amaterasu</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Rinkusu</td></tr>
+<tr><td>Reactor Fudō-Myōō</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Reactor Kamikaze</td><td>✅</td><td>✅</td><td>⏳</td><td>Yamaneko (SS_Engine_x4_EK_Hatsuharu.glb)</td></tr>
+<tr><td>Reactor Raijin</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Reactor Tatsumaki</td><td>✅</td><td>✅</td><td>⏳</td><td>Neko (SS_Engine_Tatsumaki.glb)</td></tr>
+<tr><td>Reactor Tsukuyomi</td><td>⏳</td><td>⏳</td><td>⏳</td><td></td></tr>
+<tr><td>Turbina Cutlass-Forward</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Cutlass</td></tr>
+<tr><td>Turbina Cutlass-Rear</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Cutlass</td></tr>
+<tr><td>Turbina Dual Seax-Drive</td><td>✅</td><td>✅</td><td>⏳</td><td>Seax (SS_Engine_Seax.glb)</td></tr>
+<tr><td>Turbina Hatchet-Torque</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Hatchet</td></tr>
+<tr><td>Turbina Knife-Drive</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Knife</td></tr>
+<tr><td>Turbina Mace-Heavy</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Mace</td></tr>
+<tr><td>Turbina Rapier-Peak</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Rapier</td></tr>
+<tr><td>Turbina Razor-Drive</td><td>✅</td><td>✅</td><td>⏳</td><td>Razor (SS_Engine_Razor_Drive.glb)</td></tr>
+<tr><td>Turbina Razor-Boost</td><td>✅</td><td>✅</td><td>⏳</td><td>Razor (SS_Engine_Razor_Boost.glb)</td></tr>
+<tr><td>Turbina Ward-Drive</td><td>⏳</td><td>⏳</td><td>⏳</td><td>Ward (SS_Engine_Ward_Drive.glb)</td></tr>
+</tbody></table>
+    </article>
+  </main>
+</body>
+</html>

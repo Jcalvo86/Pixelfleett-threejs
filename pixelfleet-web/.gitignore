@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dev-dist/
+.capacitor/
+android/.gradle/
+android/app/build/
+android/build/
+vite_test_err.txt
+vite_test_out.txt
+*.log
+.DS_Store

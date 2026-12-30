@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seax   Destructor LAC — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#barcos">Barcos</a> <span class="sep">/</span> <span class="current">Seax   Destructor LAC</span></nav>
+    <div>
+      <h1>⚓ Seax   Destructor LAC</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p><strong><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfc9VKFTvydBxhvYCp2pMgu8KYeVh9sNyZeUXU-C7Te7FThXxKZX440rN5sOr1Oxrqy4dJScKIVm7z0TGc4EClk_E2Hod3X9vRvECs5edc1kZrSIu3fdw0Y780c_EKlDXdKnkh-fInPhZqA21sKI2ZgET8?key=RsRErarsiYTaLAOngyGhlw" alt="USN_Fletcher.png" loading="lazy" /></strong></p>
+<p>El estándar de excelencia en versatilidad y combate de superficie. Su diseño integral le permite cumplir cualquier rol, desde cazador de submarinos hasta escolta antiaérea pesada, siendo el equilibrio perfecto entre potencia de fuego, velocidad y resistencia.</p>
+<table><thead><tr><th>Basado en</th><th>USS Fletcher</th></tr></thead><tbody>
+<tr><td>Referencia</td><td><strong><a href="http://www.modelshipgallery.com/gallery/dd/dd-445/350-em/em-index.html">http://www.modelshipgallery.com/gallery/dd/dd-445/350-em/em-index.html</a></strong></td></tr>
+<tr><td>WIkipedia</td><td>https://en.m.wikipedia.org/wiki/USS_Fletcher_(DD-445)</td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Info</strong></h3>
+<table><thead><tr><th>Categoría</th><th>3</th><th>Fletcher</th></tr></thead><tbody>
+<tr><td>Tipo</td><td>Destructor</td><td></td></tr>
+<tr><td>Eslora</td><td>112 mts</td><td>112mts</td></tr>
+<tr><td>Velocidad</td><td>65 km/h</td><td></td></tr>
+<tr><td>Resistencia</td><td>2800</td><td></td></tr>
+<tr><td>Armadura</td><td>13</td><td></td></tr>
+<tr><td>Peso</td><td>2500t</td><td></td></tr>
+</tbody></table>
+<h3><strong>Casco: Chasis Integral Seax</strong></h3>
+<p>Estructura de cubierta continua que elimina puntos de tensión, otorgando una durabilidad superior a otros destructores. Su diseño hidrodinámico permite una navegación estable a altas velocidades, ofreciendo una plataforma de tiro firme incluso en maniobras evasivas.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Casco Seax</strong></td><td>Hull</td><td>12</td><td>3</td><td>1300</td><td>1500</td><td>13</td><td>hull_x12_LAC_Seax.glb</td></tr>
+</tbody></table>
+<h3><strong>Módulo de Mando:</strong> [[Puente Táctico Overwatch]]</h3>
+<h3><strong>Sala de Máquinas:</strong> [[Turbina Dual Seax-Drive]]</h3>
+<h3><strong>Área de Soporte:</strong> [[Plataforma de logística Ironheart]]</h3>
+<h3><strong>Batería de Torpedos: Lanzador de Alta Capacidad</strong></h3>
+<p>Montaje de tubos situado en el eje central que proyecta torpedos pesados de largo alcance. Es una amenaza constante para buques de línea, capaz de saturar rutas de navegación enemigas con una sola andanada coordinada.</p>
+<h3><strong>Artillería: Batería Universal de 127mm</strong></h3>
+<p>Cinco montajes individuales de doble propósito distribuidos a lo largo del buque. Su capacidad para atacar objetivos de superficie y aéreos simultáneamente convierte al <strong>Seax</strong> en una burbuja defensiva móvil para cualquier flota aliada.</p>
+<table><thead><tr><th>Arma (Real)</th><th>Nombre Juego</th><th>Tipo (Asignación)</th><th>Daño</th><th>Pen.</th><th>Recarga (s)</th><th>Peso (t)</th><th>Crew (Min/Opt)</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>5&quot;/38 cal</strong></td><td>[[AL LAC - 5&#x27; Ripshot (5&#x27; 38cal)]]</td><td>AL (Artillería Ligera)</td><td>45</td><td>25</td><td>3.5</td><td>18</td><td>5 / 8</td><td>WIP</td></tr>
+<tr><td><strong>1.1&quot;/75 cal</strong></td><td>[[75mm Stormfire (1.1&#x27; 75cal) AAH LAC]]</td><td>AAH (Anti Aéreo Pesado)</td><td>12</td><td>8</td><td>0.8</td><td>4</td><td>3 / 5</td><td>WIP</td></tr>
+<tr><td><strong>Mark 15 Torpedo</strong></td><td>[[TRP LAC - Coreblast Mk15]]</td><td>Torpedo</td><td>1200</td><td>0</td><td>30.0</td><td>5</td><td>2 / 4</td><td>WIP</td></tr>
+</tbody></table>
+<hr />
+<h3>==<strong>Sugerencia Táctica para el Seax:</strong>==</h3>
+<p>==Al ser el &quot;todoterreno&quot;, el <strong>Seax</strong> podría tener un slot extra de <strong>Soporte</strong> donde el jugador puede elegir entre mejorar el Sonar, los Radares o la cantidad de Cargas de Profundidad, permitiéndote adaptar el barco según la misión.==</p>
+<p>Slots</p>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>S</td><td>S</td><td>5 pos</td></tr>
+<tr><td>AAL</td><td>AAL</td><td>7 pos</td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td>5 pos</td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody></table>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>AL</td><td>AL, AAH, AAL</td><td>5</td></tr>
+<tr><td>AAL</td><td>AAL</td><td>6</td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td>1</td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody></table>
+<p>[[Liberty Army Corps]]</p>
+    </article>
+  </main>
+</body>
+</html>

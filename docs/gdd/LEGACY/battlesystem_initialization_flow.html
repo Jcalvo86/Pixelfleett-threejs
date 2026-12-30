@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>battlesystem initialization flow — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">battlesystem initialization flow</span></nav>
+    <div>
+      <h1>⚓ battlesystem initialization flow</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>🔄 BattleSystem - Flujo de Inicialización</h1>
+<p><strong>Versión:</strong> 1.0 - Documentación del flujo de inicialización (Enero 2025)</p>
+<p><strong>Estado:</strong> Documento de referencia técnica</p>
+<p><strong>Dependencia:</strong> README_BATTLESYSTEM.md</p>
+<blockquote>Este documento detalla el flujo completo de inicialización del BattleSystem, desde Unity hasta la carga de datos.</blockquote>
+<hr />
+<h2>📚 Tabla de Contenido</h2>
+<ol>
+<li><a href="#1-vista-general-del-flujo">Vista General del Flujo</a></li>
+<li><a href="#2-diagrama-de-secuencia">Diagrama de Secuencia</a></li>
+<li><a href="#3-detalles-por-componente">Detalles por Componente</a></li>
+<li><a href="#4-configuración-unity">Configuración Unity</a></li>
+<li><a href="#5-troubleshooting">Troubleshooting</a></li>
+</ol>
+<hr />
+<h2>1) Vista General del Flujo</h2>
+<h3><strong>Flujo Principal:</strong></h3>
+<pre><code>Unity Lifecycle → BattleSystem → InitializationPhase → DataStore → Handlers</code></pre>
+<h3><strong>Puntos de Entrada:</strong></h3>
+<ol>
+<li><strong>Unity Start()</strong> - Ejecución automática</li>
+<li><strong>BattleSystem.autoStart = true</strong> - Configuración en Inspector</li>
+<li><strong>BattleSystem.TestMission = true</strong> - Configuración de misión</li>
+</ol>
+<hr />
+<h2>2) Diagrama de Secuencia</h2>
+<pre><code>sequenceDiagram
+    participant Unity as Unity Engine
+    participant BS as BattleSystem
+    participant IP as InitializationPhase
+    participant DS as BattleDataStore
+    participant MH as MissionDataHandler
+    participant EL as EnemyLoader
+    participant EGM as EnemyGridManager
+
+    Unity-&gt;&gt;BS: Start()
+    BS-&gt;&gt;BS: StartSystem()
+    BS-&gt;&gt;BS: TransitionToPhase(Initialization)
+    BS-&gt;&gt;IP: StartPhase(dataStore)
+    IP-&gt;&gt;IP: StartInitializationProcess()
+    
+    Note over IP: Paso 1: Cargar Misión
+    IP-&gt;&gt;MH: LoadMissionAsync()
+    MH--&gt;&gt;IP: Mission_DataSO
+    
+    Note over IP: Paso 2: Cargar Enemigos
+    IP-&gt;&gt;EL: LoadEnemiesAsync()
+    EL--&gt;&gt;IP: List&lt;EnemyShipBattleInstance&gt;
+    
+    Note over IP: Paso 3: Cargar Flota
+    IP-&gt;&gt;IP: LoadFleetAsync()
+    IP--&gt;&gt;IP: List&lt;Ship_DataSO&gt;
+    
+    Note over IP: Paso 4: Poblar DataStore
+    IP-&gt;&gt;DS: SetMission_DataSO(mission)
+    IP-&gt;&gt;DS: SetAvailableFleet(fleet)
+    IP-&gt;&gt;DS: SetDeployedEnemyFleet(enemies)
+    
+    Note over IP: Paso 5: Configurar Handlers
+    IP-&gt;&gt;EGM: InitializeEnemyGrids(dataStore)
+    IP-&gt;&gt;EL: InitializeAsync(dataStore)
+    
+    IP--&gt;&gt;BS: OnPhaseCompleted()
+    BS-&gt;&gt;BS: TransitionToNextPhase()</code></pre>
+<hr />
+<h2>3) Detalles por Componente</h2>
+<h3><strong>3.1 Unity Engine</strong></h3>
+<ul>
+<li><strong>Responsabilidad:</strong> Ejecutar el ciclo de vida de Unity</li>
+<li><strong>Método:</strong> <code>Start()</code> automático</li>
+<li><strong>Configuración:</strong> Ninguna (automático)</li>
+</ul>
+<h3><strong>3.2 BattleSystem</strong></h3>
+<ul>
+<li><strong>Responsabilidad:</strong> Orquestar el flujo de fases</li>
+<li><strong>Métodos clave:</strong></li>
+<li><code>StartSystem()</code> - Inicia el sistema</li>
+<li><code>TransitionToPhase()</code> - Cambia de fase</li>
+<li><strong>Configuración Inspector:</strong></li>
+<li><code>autoStart = true</code></li>
+<li><code>testMission = true</code></li>
+<li><code>testMissionData = Mission_DataSO</code></li>
+</ul>
+<h3><strong>3.3 InitializationPhase</strong></h3>
+<ul>
+<li><strong>Responsabilidad:</strong> Cargar datos iniciales</li>
+<li><strong>Métodos clave:</strong></li>
+<li><code>StartPhase(dataStore)</code> - Recibe DataStore</li>
+<li><code>StartInitializationProcess()</code> - Proceso asíncrono</li>
+<li><code>PopulateBattleDataStore()</code> - Poblar datos</li>
+<li><strong>Dependencias:</strong></li>
+<li><code>MissionDataHandler</code></li>
+<li><code>FleetDataHandler</code></li>
+<li><code>EnemyLoader</code></li>
+<li><code>EnemyGridManager</code></li>
+</ul>
+<h3><strong>3.4 BattleDataStore</strong></h3>
+<ul>
+<li><strong>Responsabilidad:</strong> Almacenar estado persistente</li>
+<li><strong>Métodos clave:</strong></li>
+<li><code>SetMission_DataSO()</code></li>
+<li><code>SetAvailableFleet()</code></li>
+<li><code>SetDeployedEnemyFleet()</code></li>
+<li><strong>Acceso:</strong> Solo lectura para Handlers</li>
+</ul>
+<h3><strong>3.5 Handlers (EnemyLoader, EnemyGridManager)</strong></h3>
+<ul>
+<li><strong>Responsabilidad:</strong> Procesar datos específicos</li>
+<li><strong>Configuración:</strong> Reciben <code>IBattleDataStore</code> en lugar de <code>Mission_DataSO</code> directo</li>
+<li><strong>Acceso a datos:</strong> A través de <code>dataStore.CurrentMission</code></li>
+</ul>
+<hr />
+<h2>4) Configuración Unity</h2>
+<h3><strong>4.1 BattleSystem GameObject</strong></h3>
+<pre><code>BattleSystem
+├── BattleDataStore (Componente)
+├── InitializationPhase (Componente)
+└── [Configuración Inspector]
+    ├── Auto Start: true
+    ├── Test Mission: true
+    └── Test Mission Data: [Mission_DataSO]</code></pre>
+<h3><strong>4.2 Orden de Ejecución</strong></h3>
+<ol>
+<li><strong>Awake()</strong> - Inicialización de componentes</li>
+<li><strong>Start()</strong> - Inicio automático del sistema</li>
+<li><strong>Update()</strong> - Actualización continua de fases</li>
+</ol>
+<h3><strong>4.3 Dependencias Requeridas</strong></h3>
+<ul>
+<li><code>Mission_DataSO</code> asignado en Inspector</li>
+<li><code>FleetStructureManager</code> asignado en InitializationPhase</li>
+<li><code>PlayerGrid</code> y <code>EnemyGrid</code> GameObjects en escena</li>
+</ul>
+<hr />
+<h2>5) Troubleshooting</h2>
+<h3><strong>5.1 Problemas Comunes</strong></h3>
+<h4><strong>&quot;No hay configuración de misión disponible&quot;</strong></h4>
+<ul>
+<li><strong>Causa:</strong> <code>TestMissionData</code> no asignado en Inspector</li>
+<li><strong>Solución:</strong> Asignar <code>Mission_DataSO</code> en BattleSystem</li>
+</ul>
+<h4><strong>&quot;FleetStructureManager no está asignado&quot;</strong></h4>
+<ul>
+<li><strong>Causa:</strong> Referencia faltante en InitializationPhase</li>
+<li><strong>Solución:</strong> Asignar <code>FleetStructureManager</code> en Inspector</li>
+</ul>
+<h4><strong>&quot;BattleDataStore es null&quot;</strong></h4>
+<ul>
+<li><strong>Causa:</strong> DataStore no inicializado correctamente</li>
+<li><strong>Solución:</strong> Verificar que BattleDataStore esté en el mismo GameObject</li>
+</ul>
+<h3><strong>5.2 Logs de Debug</strong></h3>
+<pre><code>// Habilitar debug mode en BattleSystem
+[SerializeField] private bool debugMode = true;
+
+// Logs importantes:
+&quot;[BattleSystem] Sistema de batalla iniciado&quot;
+&quot;[InitializationPhase] Fase de inicialización iniciada&quot;
+&quot;[BattleDataStore] Misión establecida: {missionName}&quot;</code></pre>
+<h3><strong>5.3 Verificación de Estado</strong></h3>
+<pre><code>// Verificar estado del sistema
+if (battleSystem.IsRunning)
+{
+    Debug.Log($&quot;Fase actual: {battleSystem.CurrentPhaseType}&quot;);
+    Debug.Log($&quot;DataStore disponible: {battleSystem.DataStore != null}&quot;);
+}</code></pre>
+<hr />
+<h2>6) Arquitectura y Principios</h2>
+<h3><strong>6.1 Principios Aplicados</strong></h3>
+<ul>
+<li><strong>Single Responsibility:</strong> Cada componente tiene una responsabilidad específica</li>
+<li><strong>Dependency Inversion:</strong> Handlers dependen de abstracciones (IBattleDataStore)</li>
+<li><strong>Centralized Data:</strong> Todos los datos pasan por BattleDataStore</li>
+</ul>
+<h3><strong>6.2 Flujo de Datos</strong></h3>
+<pre><code>Mission_DataSO → BattleDataStore → Handlers (solo lectura)</code></pre>
+<h3><strong>6.3 Comunicación</strong></h3>
+<ul>
+<li><strong>Descendente:</strong> BattleSystem → InitializationPhase → Handlers</li>
+<li><strong>Ascendente:</strong> Handlers → InitializationPhase → BattleSystem (eventos)</li>
+</ul>
+<hr />
+<h2>7) Evolución y Mejoras</h2>
+<h3><strong>7.1 Cambios Recientes (Enero 2025)</strong></h3>
+<ul>
+<li>Eliminación de referencias directas a <code>Mission_DataSO</code> en Handlers</li>
+<li>Centralización de datos en <code>BattleDataStore</code></li>
+<li>Flujo jerárquico correcto: System → Phase → Handler</li>
+</ul>
+<h3><strong>7.2 Mejoras Futuras</strong></h3>
+<ul>
+<li>[ ] Sistema de configuración más robusto</li>
+<li>[ ] Validación de dependencias en tiempo de compilación</li>
+<li>[ ] Sistema de eventos más granular</li>
+</ul>
+<hr />
+<h2>Referencias</h2>
+<ul>
+<li><a href="../README_BATTLESYSTEM.html">README_BATTLESYSTEM.md</a></li>
+<li><a href="../AI_CONTEXT.html">AI_CONTEXT.md</a></li>
+<li><a href="../_BATTLESYSTEM_UNITYGUIDE.html">BattleSystem Unity Guide</a></li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

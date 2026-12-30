@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Migración Web (Three.js + TypeScript)</title>
+  <style>
+    :root {
+      --bg: #0d131a;
+      --surface: #141e29;
+      --surface-2: #1a2735;
+      --border: #26384b;
+      --text: #e6eef7;
+      --muted: #93a7bd;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --info: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header .meta { color: var(--muted); font-size: 0.9rem; }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.95rem;
+    }
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .stat .label { color: var(--muted); font-size: 0.85rem; }
+    .stat .value { font-size: 1.15rem; font-weight: 700; margin-top: 0.25rem; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.5rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    a.card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    a.card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+    a.card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    code {
+      background: var(--surface-2);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #cfe8ff;
+    }
+    .note {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" style="width:100%;font-size:0.85rem;color:var(--muted);margin-bottom:0.35rem;">
+      <a href="../../index.html" style="margin-left:0;">Inicio</a>
+      <span> / </span>
+      <a href="../project-status.html" style="margin-left:0;">Project Status</a>
+      <span> / </span>
+      <span style="color:var(--text);">Migración Web (Three.js + TS)</span>
+    </nav>
+    <div>
+      <h1>🌐 PixelFleet — Migración Web (Three.js + TypeScript)</h1>
+      <div class="meta">Objetivo: <code>pixelfleet-web/</code> · Vite + TypeScript + Three.js · PC (8 GB RAM) y Android (PWA / Capacitor)</div>
+    </div>
+    <nav>
+      <a href="../../index.html">← Portal</a>
+      <a href="battle-spec.html">Batalla Spec</a>
+      <a href="architecture.html">Arquitectura</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid">
+      <div class="stat">
+        <div class="label">Stack Web</div>
+        <div class="value">Vite + TS + Three.js</div>
+      </div>
+      <div class="stat">
+        <div class="label">Modo de Juego</div>
+        <div class="value">Single-player</div>
+      </div>
+      <div class="stat">
+        <div class="label">Plataformas</div>
+        <div class="value">PC + Android (PWA/Cap)</div>
+      </div>
+      <div class="stat">
+        <div class="label">Estado Actual</div>
+        <div class="value">Hitos 0–5 Completados</div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="battle-spec.html">
+        <h3>Especificación de Batalla</h3>
+        <p>Dual-Arena, split diagonal 1/3, puntaje 150 PTS, balística de 2 tramos, ráfagas AA de 5 tiros y partículas estilo Commandos.</p>
+      </a>
+      <a class="card" href="architecture.html">
+        <h3>Arquitectura y Equivalencias</h3>
+        <p>Tabla completa Unity → Three.js, árbol de directorios de <code>pixelfleet-web/</code> y contrato técnico <code>AGENTS.md</code> (DoD).</p>
+      </a>
+      <a class="card" href="roadmap.html">
+        <h3>Plan por Hitos (Vertical Slice)</h3>
+        <p>Secuencia de Hito 0 a Hito 5 con entregables y criterios de verificación en navegador y Android.</p>
+      </a>
+    </div>
+
+    <section>
+      <h2>1. Alcance y Plataformas Objetivo</h2>
+      <div class="note">
+        <strong>Fuente de verdad:</strong> Las mecánicas y el arte respetan estrictamente el GDD en <code>Pixelfleet-docs/</code> y la implementación de referencia en <code>pixelfleet-mobile/Assets/_Pixelfleet/Scripts/</code>.
+      </div>
+      <ul style="margin-top: 1rem;">
+        <li><strong>Género:</strong> Estrategia naval táctica / Tower Defense modular con ambientación dieselpunk (WW2).</li>
+        <li><strong>Red y persistencia:</strong> Sin servidor multijugador requerido. El perfil, inventario, barcos personalizados y flotas se guardan en <code>localStorage</code> (con fallback a <code>starter-profile.json</code>).</li>
+        <li><strong>Objetivo de rendimiento:</strong> Correr fluido en un PC de 8 GB de RAM y teléfonos Android de gama media (<code>devicePixelRatio</code> cap a <code>1.5</code>, <code>ObjectPool</code> y cero alocaciones en <code>update(dt)</code>).</li>
+        <li><strong>Controles:</strong> API unificada <code>PointerEvent</code> (ratón y gestos táctiles: pan, pinch-zoom, órbita y tap con áreas mínimas de <code>44×44 px</code>).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Mecánicas Verificadas (GDD + Unity)</h2>
+      <ul>
+        <li><strong>Ensamblaje modular jerárquico:</strong> <code>Casco</code> (HP, blindaje, sockets base) → <code>Superestructuras</code> (exponen sub-sockets como <code>Puente/Radar</code>) → <code>Armas</code> y <code>Objetos</code>. Jerarquía de tamaños: <code>AC &gt; AH &gt; AS &gt; AL &gt; AAH &gt; AAL</code>, más slots dedicados <code>TRP</code> y <code>DC</code>.</li>
+        <li><strong>Grilla hexagonal táctica:</strong> Coordenadas axiales/offset con <code>HexSpacingX = 3.4641016</code> (<code>2 * sqrt(3)</code>) y <code>HexSpacingY = 4.0</code>. Dos tableros independientes (aliado y enemigo).</li>
+        <li><strong>Combate por fases (<code>BATTLE_SYSTEM_SPEC.md</code>):</strong> <code>Preparation → Action → Resolution → MissionEnd</code>. Dual-Arena (<code>(0,0,0)</code> aliado y <code>(1200,0,0)</code> enemigo) con cámaras isométricas ortográficas (<code>orthoSize = 8.5</code>) y split-screen diagonal <code>1/3</code> en Acción.</li>
+        <li><strong>Distancia Relativa Abstracta (R1–R4) y Puntaje:</strong> Rango compartido (<code>500 / 1200 / 2500 / 4000 m</code>). Fin de ronda al alcanzar <code>150 PTS</code> (<code>1</code> daño = <code>+1 PT</code>, <code>1</code> avión = <code>+25 PTS</code>), sin temporizador.</li>
+        <li><strong>Secciones, Armas y Balística:</strong> 3 secciones por barco (<code>Proa</code>, <code>Centro</code>, <code>Popa</code>) con fórmula <code>effectiveArmor = max(0, armor - pen)</code>; balística de 2 tramos con rumbo fijo; ráfagas AA de 5 disparos; incursiones aéreas en Ronda 2 y flujo de selección en 2 clics.</li>
+        <li><strong>Partículas Pixel Art (estilo Commandos):</strong> <code>PixelParticleSystem</code> en 1 solo <code>InstancedMesh</code> (640 partículas 3D con gravedad, fricción y paleta escalonada) + VFX progresivo de humo/fuego por sección.</li>
+        <li><strong>Flujo de pantallas:</strong> <code>MainMenu</code> → <code>MissionSelect</code> → <code>FleetSelect</code> → <code>Combat</code> + <code>Shipyard</code> (Astillero) + sistema de diálogos de asistente con retratos pixel-art.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Requisitos Visuales y de Arte</h2>
+      <ul>
+        <li><strong>Modelos 3D:</strong> Reutilización directa de los <code>.glb</code> existentes en <code>pixelfleet-mobile/Assets/_Pixelfleet/Models/</code> (<code>Hulls/</code>, <code>Superstructures/</code>, <code>Weapons/</code>, <code>Objects/</code>, <code>Planes/</code>).</li>
+        <li><strong>Texturas Pixel Art Multi-Atlas:</strong> Filtrado estricto <code>THREE.NearestFilter</code> en <code>magFilter</code> y <code>minFilter</code>, <code>generateMipmaps = false</code> y <code>colorSpace = THREE.SRGBColorSpace</code>.</li>
+        <li><strong>Shaders a portar:</strong>
+          <ul>
+            <li><code>PixelFleetToon</code>: cel-shading por bandas escalonadas.</li>
+            <li><code>PixelFleetSea</code>: mar pixel-art con <em>pixel snapping</em> en mundo, scroll dual y oleaje sinusoidal ligero.</li>
+            <li><code>DiagonalSplitScreen</code>: composición dual-camera (0% en <code>Preparation</code> → 50/50 diagonal a <code>10°</code> en <code>Action</code>).</li>
+          </ul>
+        </li>
+        <li><strong>VFX Pixel Art:</strong> Billboards animados por UV-offset (<code>PixelFxPool</code>) y estela de proa (<code>BowWakeFx</code>).</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

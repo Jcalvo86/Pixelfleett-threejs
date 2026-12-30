@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Arquitectura y Equivalencias Web</title>
+  <style>
+    :root {
+      --bg: #0d131a;
+      --surface: #141e29;
+      --surface-2: #1a2735;
+      --border: #26384b;
+      --text: #e6eef7;
+      --muted: #93a7bd;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --info: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header .meta { color: var(--muted); font-size: 0.9rem; }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.95rem;
+    }
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 1180px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+    }
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    code {
+      background: var(--surface-2);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.86em;
+      color: #cfe8ff;
+    }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: #dbeafe;
+      margin: 0;
+    }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" style="width:100%;font-size:0.85rem;color:var(--muted);margin-bottom:0.35rem;">
+      <a href="../../index.html" style="margin-left:0;">Inicio</a>
+      <span> / </span>
+      <a href="index.html" style="margin-left:0;">Migración Web</a>
+      <span> / </span>
+      <span style="color:var(--text);">Arquitectura y Equivalencias</span>
+    </nav>
+    <div>
+      <h1>🏗️ Arquitectura y Equivalencias (Unity → Three.js)</h1>
+      <div class="meta">Límite estricto de modularidad: ≤ 250–300 líneas por archivo TypeScript</div>
+    </div>
+    <nav>
+      <a href="index.html">← Resumen</a>
+      <a href="roadmap.html">Roadmap →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Tabla de Equivalencias Unity → Three.js + TypeScript</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capa</th>
+            <th>Unity (<code>pixelfleet-mobile</code>)</th>
+            <th>Three.js + TS (<code>pixelfleet-web</code>)</th>
+            <th>Notas de Migración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Core / Loop</strong></td>
+            <td><code>MonoBehaviour.Update</code> / <code>LateUpdate</code>, <code>SceneManager</code></td>
+            <td><code>GameApp.ts</code> + <code>ScreenRouter.ts</code></td>
+            <td>Un único <code>WebGLRenderer</code>, <code>requestAnimationFrame</code> con <code>dt</code> acotado (<code>&lt;= 0.05s</code>) y <code>devicePixelRatio</code> cap a <code>1.5</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Bus de Eventos</strong></td>
+            <td><code>CombatEvents.cs</code> (<code>static event Action</code>)</td>
+            <td><code>TypedEventBus&lt;T&gt;</code> (<code>src/core/EventBus.ts</code>)</td>
+            <td>Patrón Mediator + Observer tipado con limpieza obligatoria por pantalla (<code>dispose()</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Datos Estáticos</strong></td>
+            <td><code>ScriptableObjects</code> (<code>ShipHullDataSO</code>, <code>WeaponDataSO</code>, <code>MissionDataSO</code>, etc.)</td>
+            <td>Interfaces TS (<code>src/data/types/</code>) + JSON (<code>public/data/*.json</code>) + <code>CatalogRepository.ts</code></td>
+            <td>Carga única al iniciar; desacoplado de la lógica de combate.</td>
+          </tr>
+          <tr>
+            <td><strong>Sesión y Perfil</strong></td>
+            <td><code>GameSession.cs</code>, <code>PlayerProfileService.cs</code> (783 LOC), <code>PlayerFleetService.cs</code></td>
+            <td><code>GameSessionStore.ts</code>, <code>ProfileStorage.ts</code>, <code>FleetStorage.ts</code></td>
+            <td>Persistencia en <code>localStorage</code> con fallback a <code>starter-profile.json</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Assets y Texturas</strong></td>
+            <td><code>Resources</code> + <code>PixelArtTexturePostprocessor.cs</code></td>
+            <td><code>AssetManager.ts</code> + <code>TextureConfig.ts</code></td>
+            <td><code>GLTFLoader</code> + <code>TextureLoader</code> con caché. Fuerza <code>NearestFilter</code>, <code>generateMipmaps = false</code> y <code>SRGBColorSpace</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Shaders</strong></td>
+            <td><code>PixelFleetToon</code>, <code>PixelFleetOutline</code>, <code>PixelFleetSea</code>, <code>DiagonalSplitScreen</code></td>
+            <td><code>ToonPixelMaterial.ts</code>, <code>PixelSeaMaterial.ts</code>, <code>DiagonalSplitRenderer.ts</code></td>
+            <td>GLSL ligero + <code>WebGLRenderTarget</code> para composición dual-camera en diagonal.</td>
+          </tr>
+          <tr>
+            <td><strong>Ensamblaje Modular</strong></td>
+            <td><code>ShipBuilderService.cs</code>, <code>ShipSocket.cs</code>, <code>ShipAppearanceController.cs</code></td>
+            <td><code>ShipAssembler.ts</code>, <code>SocketRegistry.ts</code>, <code>ShipAppearanceApplier.ts</code></td>
+            <td>Detecta nodos socket al instanciar el <code>.glb</code>, monta superestructuras primero, refresca sub-sockets y monta armas/objetos.</td>
+          </tr>
+          <tr>
+            <td><strong>Grilla Hexagonal</strong></td>
+            <td><code>HexGridService.cs</code>, <code>HexGridVisualizer.cs</code>, <code>HexCellVisual.cs</code></td>
+            <td><code>HexMath.ts</code> + <code>HexGridMesh.ts</code></td>
+            <td>Un solo draw call usando <code>THREE.InstancedMesh</code> e <code>instanceColor</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Combate (Orquestador)</strong></td>
+            <td><code>CombatManager.cs</code> (866 LOC)</td>
+            <td><code>CombatStateMachine.ts</code>, <code>CombatRoundRules.ts</code>, <code>DamageResolver.ts</code>, <code>EnemyAIController.ts</code>, <code>AirRaidSystem.ts</code></td>
+            <td>Descompuesto en módulos independientes ≤ 250 líneas con pruebas unitarias para reglas y fórmulas.</td>
+          </tr>
+          <tr>
+            <td><strong>Combate (Entidades)</strong></td>
+            <td><code>ShipCombatActor.cs</code>, <code>ShipSection.cs</code>, <code>WeaponController.cs</code> (631 LOC), <code>SimpleProjectile.cs</code>, <code>EnemyAirUnit.cs</code></td>
+            <td><code>ShipActor.ts</code>, <code>ShipSection.ts</code>, <code>TurretKinematics.ts</code>, <code>WeaponFiring.ts</code>, <code>ProjectilePool.ts</code>, <code>AirUnitPool.ts</code></td>
+            <td><code>ObjectPool</code> obligatorio para proyectiles y aviones; raycasting sobre volúmenes ligeros.</td>
+          </tr>
+          <tr>
+            <td><strong>Cámara y Controles</strong></td>
+            <td><code>TacticalCameraController.cs</code>, <code>ShipyardCameraOrbit.cs</code>, <code>TurretInteractionController.cs</code></td>
+            <td><code>TacticalCamera.ts</code>, <code>PointerGestureController.ts</code>, <code>SceneRaycaster.ts</code></td>
+            <td><code>PointerEvent</code> unificado para mouse y touch (pan, pinch-zoom, órbita, tap) respetando el split diagonal.</td>
+          </tr>
+          <tr>
+            <td><strong>VFX Pixel Art</strong></td>
+            <td><code>PixelFxPlayer.cs</code>, <code>PixelFxSurface.cs</code>, <code>ShipBowWaveVfx.cs</code>, <code>SectionDamageVfx.cs</code></td>
+            <td><code>PixelFxPool.ts</code>, <code>BowWakeFx.ts</code></td>
+            <td>Billboards spritesheet con UV-offset en pool; sin crear meshes en runtime.</td>
+          </tr>
+          <tr>
+            <td><strong>UI / HUD</strong></td>
+            <td>uGUI Canvas (<code>CombatUI</code>, <code>WeaponActionBarUI</code>, <code>HealthBar3D</code>, <code>AssistantMessageSystem</code>, etc.)</td>
+            <td>HTML/CSS Overlay (<code>src/ui/</code>) con <code>image-rendering: pixelated</code></td>
+            <td>Mucho más ligero que UI en WebGL. Barras 3D proyectadas vía <code>Vector3.project(camera)</code> a <code>transform: translate3d(...)</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Android</strong></td>
+            <td>Unity Android Build</td>
+            <td><code>vite-plugin-pwa</code> + <code>@capacitor/android</code></td>
+            <td>Instalable offline como PWA y empaquetable como APK/AAB en landscape fullscreen.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Estructura de Directorios (<code>pixelfleet-web/</code>)</h2>
+      <pre>pixelfleet-web/
+├── AGENTS.md                        # Reglas técnicas y DoD
+├── index.html                       # Canvas WebGL + contenedores de UI overlay
+├── package.json                     # Vite, TypeScript, Three.js, Vitest, Capacitor
+├── tsconfig.json                    # strict: true
+├── vite.config.ts                   # Build optimizado + PWA manifest
+├── capacitor.config.ts              # Configuración Android (landscape, fullscreen)
+├── public/
+│   ├── assets/
+│   │   ├── models/                  # .glb (hulls, superstructures, weapons, objects, planes)
+│   │   ├── textures/                # Atlas pixel-art PNG (hull, deck, structure, weapon, sea, ui)
+│   │   └── audio/                   # SFX ligeros (futura fase)
+│   └── data/                        # hulls, superstructures, weapons, objects, ships, fleets, missions, starter-profile
+└── src/
+    ├── main.ts                      # Boot, AssetManager y ScreenRouter
+    ├── core/                        # GameApp, EventBus, ScreenRouter, ObjectPool, MathUtils
+    ├── assets/                      # AssetManager, TextureConfig
+    ├── data/                        # types/, CatalogRepository, GameSessionStore, ProfileStorage
+    ├── render/                      # SceneFactory, ToonPixelMaterial, PixelSeaMaterial, DiagonalSplitRenderer
+    ├── input/                       # PointerGestureController, TacticalCamera, SceneRaycaster
+    ├── hex/                         # HexMath, HexGridMesh
+    ├── assembly/                    # SocketRegistry, ShipAssembler, ShipAppearanceApplier
+    ├── combat/                      # CombatEvents, CombatStateMachine, CombatRoundRules, DamageResolver,
+    │                                # ShipActor, ShipSection, TurretKinematics, WeaponFiring,
+    │                                # ProjectilePool, EnemyAIController, AirRaidSystem
+    ├── vfx/                         # PixelFxPool, BowWakeFx
+    ├── screens/                     # MainMenuScreen, MissionSelectScreen, FleetSelectScreen, ShipyardScreen, CombatScreen
+    └── ui/                          # styles/, components/, hud/ (CombatHud, WeaponActionBar, WorldOverlayProjector, BossHealthBar)</pre>
+    </section>
+
+    <section>
+      <h2>3. Contrato Técnico (<code>AGENTS.md</code> / Definition of Done)</h2>
+      <ul>
+        <li><strong>Stack estricto:</strong> Vite + TypeScript (<code>strict: true</code>) + Three.js + HTML/CSS para UI. Prohibidos motores pesados (Babylon, PlayCanvas, Ammo/Rapier) sin aprobación.</li>
+        <li><strong>Límite de tamaño:</strong> Máximo <strong>250–300 líneas</strong> por archivo <code>.ts</code>. Si crece más, dividir por responsabilidad.</li>
+        <li><strong>Patrón Mediator + Event Bus:</strong> <em>Call down, emit up</em>. La lógica de combate no importa el DOM; la UI solo escucha eventos y despacha comandos.</li>
+        <li><strong>Arte Pixel Art:</strong> Todo atlas de barco, módulo, mar o VFX usa <code>NearestFilter</code>, <code>generateMipmaps = false</code> y <code>SRGBColorSpace</code>.</li>
+        <li><strong>Cero alocaciones en <code>update(dt)</code>:</strong> Reutilizar vectores/cuaterniones scratch y <code>ObjectPool</code> para proyectiles, aviones y VFX.</li>
+        <li><strong>Limpieza obligatoria:</strong> Cada pantalla implementa <code>dispose()</code> para desuscribir eventos y liberar recursos dinámicos.</li>
+        <li><strong>Controles táctiles:</strong> Interacciones vía <code>PointerEvent</code> con objetivos táctiles mínimos de <code>44×44 px</code>.</li>
+        <li><strong>Definition of Done (DoD):</strong>
+          <ol>
+            <li><code>npm run typecheck</code> (<code>tsc --noEmit</code>) con 0 errores.</li>
+            <li><code>npm run build</code> (Vite) sin warnings críticos.</li>
+            <li>Tests unitarios en Vitest pasando al 100% para lógica pura (<code>HexMath</code>, <code>DamageResolver</code>, <code>CombatRoundRules</code>).</li>
+            <li>Ningún archivo nuevo o modificado supera las 300 líneas.</li>
+            <li>Verificado en Desktop (1280×720) y Mobile Landscape (844×390 touch) sin errores en consola.</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCHITECTURE MASTER — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">ARCHITECTURE MASTER</span></nav>
+    <div>
+      <h1>⚓ ARCHITECTURE MASTER</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>PixelFleet TD: Master Architecture Guide</h1>
+<blockquote><strong>Version</strong>: 2.0 (Domain-Driven Refactor)</blockquote>
+<blockquote><strong>Last Updated</strong>: December 2025</blockquote>
+<p>This document is the <strong>single source of truth</strong> for the project&#x27;s technical architecture. It supersedes all previous diagram and planning documents.</p>
+<hr />
+<h2>1. High-Level Architecture</h2>
+<p>PixelFleet TD follows a <strong>Layered Architecture</strong> with strict dependency rules, organized internally by <strong>Domain (Feature)</strong>.</p>
+<h3>Dependency Flow</h3>
+<p><code>Systems (Gameplay)</code> -&gt; <code>Core (State)</code> -&gt; <code>Services (Tools)</code> -&gt; <code>Shared (Definitions)</code></p>
+<h3>By Assembly (.asmdef)</h3>
+<ol>
+<li><strong><code>PixelFleet.Shared</code></strong> (Base Layer)</li>
+</ol>
+<ul>
+<li><strong>Rule</strong>: Cannot reference ANY other layer.</li>
+<li><strong>Content</strong>: Pure Logic, Data Definitions (<code>ScriptableObjects</code>), Constants, Factories.</li>
+</ul>
+<ol>
+<li><strong><code>PixelFleet.Services</code></strong> (Tool Layer)</li>
+</ol>
+<ul>
+<li><strong>Rule</strong>: Can only reference <code>Shared</code>.</li>
+<li><strong>Content</strong>: Isolated technical providers (Audio, Input, SaveSystem).</li>
+</ul>
+<ol>
+<li><strong><code>PixelFleet.Core</code></strong> (State Layer)</li>
+</ol>
+<ul>
+<li><strong>Rule</strong>: Can reference <code>Shared</code> and <code>Services</code>.</li>
+<li><strong>Content</strong>: Global State, User Data, Managers (<code>ShipManager</code>), App Facade.</li>
+</ul>
+<ol>
+<li><strong><code>PixelFleet.Systems</code></strong> (Scene Layer)</li>
+</ol>
+<ul>
+<li><strong>Rule</strong>: Can reference everything.</li>
+<li><strong>Content</strong>: Specific Scene Logic (Battle, Editor, Menu).</li>
+</ul>
+<hr />
+<h2>2. Application Lifecycle</h2>
+<p>The game follows a strict initialization flow to ensure data integrity.</p>
+<h3>Components</h3>
+<ul>
+<li><strong><code>_Bootstrap</code> Scene</strong>: Build Index 0. Entry point.</li>
+<li><strong><code>GameManager</code></strong>: Persistent Singleton (<code>DontDestroyOnLoad</code>) in <code>_Core</code>.</li>
+<li><strong><code>App</code> Facade</strong>: Static accessor (<code>App.Player</code>, <code>App.Ships</code>) in <code>_Core</code>.</li>
+</ul>
+<h3>Startup Sequence</h3>
+<ol>
+<li>User launches app -&gt; <strong><code>_Bootstrap</code></strong> scene loads.</li>
+<li><code>BootstrapSceneController</code> instantiates <strong><code>GameManager</code></strong> prefab.</li>
+<li><code>GameManager</code>:</li>
+</ol>
+<ul>
+<li>Initializes <code>Session_Context</code> (Memory).</li>
+<li>Loads <code>PlayerData</code> (Disk -&gt; Memory).</li>
+<li>Registers itself into <code>App</code> facade.</li>
+</ul>
+<ol>
+<li><code>GameManager</code> loads <strong><code>MainMenu</code></strong> scene.</li>
+<li>Visual Loader (Loading Screen) hides.</li>
+</ol>
+<hr />
+<h2>3. Core Domains</h2>
+<h3>A. Ships &amp; Parts (<code>_Core/Ships</code>, <code>_Core/ShipParts</code>)</h3>
+<p>Separation of &quot;Whole Ships&quot; vs &quot;Components&quot;.</p>
+<table><thead><tr><th>Component</th><th>Responsibility</th><th>Location</th></tr></thead><tbody>
+<tr><td><strong>ShipLibrary</strong></td><td>Database of Official Presets (SOs).</td><td><code>_Core/Ships</code></td></tr>
+<tr><td><strong>ShipManager</strong></td><td>Manages User Fleet (Save/Load) &amp; Presets access.</td><td><code>_Core/Ships</code></td></tr>
+<tr><td><strong>ShipPartsLibrary</strong></td><td>Database of ALL Parts (Hulls, Weapons).</td><td><code>_Core/ShipParts</code></td></tr>
+<tr><td><strong>ShipPartsManager</strong></td><td>Filter/Find parts (e.g., &quot;Get all Lasers&quot;).</td><td><code>_Core/ShipParts</code></td></tr>
+</tbody></table>
+<h3>B. Missions (<code>_Core/Missions</code> - Planned)</h3>
+<ul>
+<li><strong><code>Mission_DataSO</code></strong>: Definitions in <code>_Shared</code>.</li>
+<li><strong><code>MissionProgress</code></strong>: User progress (Stars, HighScore) stored in <code>PlayerData</code>.</li>
+</ul>
+<h3>C. Economy (<code>_Core/Economy</code> - Planned)</h3>
+<ul>
+<li><strong><code>CurrencyManager</code></strong>: Centralized logic for Credits/Scrap transactions preventing duplication of logic.</li>
+</ul>
+<hr />
+<h2>4. Gameplay Systems (Scene Logic)</h2>
+<h3>A. Ship Editor (<code>_Systems/ShipEditor</code>)</h3>
+<p>Allows players to build custom ships.</p>
+<ul>
+<li><strong>Flow</strong>:</li>
+</ul>
+<ol>
+<li>Get <code>CustomShipData</code> from <code>ShipManager</code> (or create new).</li>
+<li>Use <code>Ship_Factory</code> (Shared) to visualize it.</li>
+<li><code>InstallationManager</code> validates rules (Fits in slot?).</li>
+<li>Save back to <code>ShipManager</code>.</li>
+</ol>
+<h3>B. Mission Select (<code>_Systems/MissionSelect</code>)</h3>
+<ul>
+<li><strong>Flow</strong>:</li>
+</ul>
+<ol>
+<li>Read <code>MissionLibrary</code> to list levels.</li>
+<li>Check <code>PlayerData.MissionStatus</code> to show lock/unlock state.</li>
+<li>User selects Mission + Fleet -&gt; Write to <code>Session_Context</code>.</li>
+<li>Load &quot;Battle&quot; scene.</li>
+</ol>
+<h3>C. Battle System (<code>_Systems/Battle</code>)</h3>
+<p>The core loop.</p>
+<ul>
+<li><strong>Initialization</strong>: Reads <code>Session_Context</code> to know <em>what</em> to spawn.</li>
+<li><strong>Phases</strong>:</li>
+</ul>
+<ol>
+<li><strong>Deployment</strong>: Place ships on Grid.</li>
+<li><strong>Resource</strong>: Manage Crew/Power.</li>
+<li><strong>Combat</strong>: Wave Spawning &amp; Resolution.</li>
+<li><strong>Reward</strong>: Calculate loot -&gt; Update <code>PlayerData</code>.</li>
+</ol>
+<hr />
+<h2>5. Folder Structure Map</h2>
+<pre><code>Assets/Scripts/
+├── 01_Core/                  [Assembly: PixelFleet.Core]
+│   ├── Data/                 (PlayerData, SessionContext)
+│   ├── Managers/             (GameManager)
+│   ├── Ships/                (ShipManager, ShipLibrary)
+│   ├── ShipParts/            (ShipPartsManager, ShipPartsLibrary)
+│   └── App.cs                (Facade)
+│
+├── 02_Shared/                [Assembly: PixelFleet.Shared]
+│   ├── Ships/                (Ship_DataSO, Ship_Factory, Hulls...)
+│   ├── Missions/             (Mission_DataSO...)
+│   └── Combat/               (Damage Formulas)
+│
+├── 03_Services/              [Assembly: PixelFleet.Services]
+│   ├── Audio/
+│   ├── Input/
+│   └── Save/
+│
+└── 04_Systems/               [Assembly: PixelFleet.Systems]
+    ├── Battle/               (BattleManager, Grid...)
+    ├── ShipEditor/           (EditorController...)
+    └── MainMenu/</code></pre>
+    </article>
+  </main>
+</body>
+</html>

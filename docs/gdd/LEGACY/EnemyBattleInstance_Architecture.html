@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnemyBattleInstance Architecture — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">EnemyBattleInstance Architecture</span></nav>
+    <div>
+      <h1>⚓ EnemyBattleInstance Architecture</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Arquitectura de Instancias de Batalla Enemigas</h1>
+<h2>Resumen</h2>
+<p>El sistema de enemigos utiliza una jerarquía clara de instancias de batalla que separa los blueprints (ScriptableObjects) de las instancias reales en combate.</p>
+<h2>Cambios Recientes (Refactorización)</h2>
+<ul>
+<li><strong>Eliminado <code>EnemyShip_DataSO</code></strong>: Era redundante con <code>Ship_DataSO</code></li>
+<li><strong>Propiedades movidas a <code>EnemyFleet_DataSO</code></strong>: <code>behaviorType</code>, <code>difficultyLevel</code>, <code>experienceReward</code>, <code>creditReward</code></li>
+<li><strong>Simplificado <code>EnemyShipBattleInstance</code></strong>: Ahora usa solo <code>Ship_DataSO</code> y recibe propiedades desde la flota</li>
+<li><strong>Mejor arquitectura</strong>: Menos duplicación, más escalable, comportamiento a nivel de flota</li>
+</ul>
+<h2>Jerarquía de Clases</h2>
+<h3>1. Blueprints (ScriptableObjects)</h3>
+<pre><code>EnemyFleet_DataSO (Blueprint de Flota)
+├── fleetId: &quot;attack_fleet_001&quot;
+├── fleetName: &quot;Flota de Ataque Nivel 1&quot;
+├── gridSize, formationType, etc.
+├── behaviorType, difficultyLevel, experienceReward, creditReward
+└── initialEnemyPositions: List&lt;EnemyShipPosition_Data&gt;
+
+Ship_DataSO (Blueprint de Barco - Reutilizado)
+├── shipId: &quot;destroyer_001&quot;
+├── shipName: &quot;Destructor Clase A&quot;
+├── baseHealth, baseArmor, etc.
+└── (Propiedades específicas de enemigos ahora en la flota)</code></pre>
+<h3>2. Instancias de Batalla (Runtime)</h3>
+<pre><code>EnemyFleetBattleInstance (Flota en Batalla)
+├── FleetId: &quot;attack_fleet_001&quot;
+├── FleetName: &quot;Flota de Ataque Nivel 1&quot;
+├── Ships: List&lt;EnemyShipBattleInstance&gt;
+├── IsActive, IsDestroyed, ShipsDestroyed
+└── LayoutTemplate: EnemyFleet_DataSO (referencia)
+
+EnemyShipBattleInstance (Barco en Batalla)
+├── instanceId: &quot;attack_fleet_001_destroyer_001_01&quot;
+├── CurrentHealth, CurrentArmor, GridPosition
+├── IsActive, IsDestroyed, TotalDamageDealt
+├── behaviorType, experienceReward, creditReward (asignados desde flota)
+└── baseShip: Ship_DataSO (referencia)</code></pre>
+<h2>Flujo de Creación</h2>
+<h3>1. Configuración (Editor)</h3>
+<pre><code>// Crear blueprint de flota
+var fleetBlueprint = ScriptableObject.CreateInstance&lt;EnemyFleet_DataSO&gt;();
+fleetBlueprint.fleetId = &quot;attack_fleet_001&quot;;
+fleetBlueprint.fleetName = &quot;Flota de Ataque Nivel 1&quot;;
+// ... configurar posiciones
+
+// Crear blueprint de barco (ahora usa Ship_DataSO)
+var shipBlueprint = ScriptableObject.CreateInstance&lt;Ship_DataSO&gt;();
+shipBlueprint.shipId = &quot;destroyer_001&quot;;
+shipBlueprint.shipName = &quot;Destructor Clase A&quot;;
+// ... configurar estadísticas base</code></pre>
+<h3>2. Inicialización (Runtime)</h3>
+<pre><code>// En InitializationPhase
+var fleetInstance = new EnemyFleetBattleInstance(
+    fleetBlueprint.fleetId,
+    fleetBlueprint.fleetName,
+    layoutIndex,
+    fleetBlueprint
+);
+
+// Crear barcos desde posiciones
+foreach (var position in fleetBlueprint.initialEnemyPositions)
+{
+    var shipInstance = new EnemyShipBattleInstance(position.enemyShip);
+    shipInstance.instanceId = $&quot;{fleetInstance.FleetId}_{position.enemyShip.shipId}_{positionIndex:00}&quot;;
+    
+    // Asignar propiedades desde la flota
+    shipInstance.SetBehaviorFromFleet(fleetBlueprint.behaviorType);
+    shipInstance.SetRewardsFromFleet(fleetBlueprint.experienceReward, fleetBlueprint.creditReward);
+    
+    fleetInstance.AddShip(shipInstance);
+}</code></pre>
+<h3>3. Batalla (Runtime)</h3>
+<pre><code>// Aplicar daño
+dataStore.ApplyDamageToEnemyShip(&quot;attack_fleet_001_destroyer_001_01&quot;, 50f);
+
+// Verificar estado
+var ship = dataStore.GetEnemyShip(&quot;attack_fleet_001_destroyer_001_01&quot;);
+if (ship.status == EnemyShipStatus.Destroyed)
+{
+    // Actualizar estado de la flota si es necesario
+    // (FleetId ahora se maneja a nivel de flota, no de barco individual)
+}</code></pre>
+<h2>Características Principales</h2>
+<h3>EnemyFleetBattleInstance</h3>
+<ul>
+<li><strong>Gestión de Barcos</strong>: Agregar, remover, obtener barcos</li>
+<li><strong>Estado de Flota</strong>: Activa, destruida, porcentaje de destrucción</li>
+<li><strong>Estadísticas de Batalla</strong>: Daño infligido/recibido, barcos destruidos</li>
+<li><strong>Gestión de Formación</strong>: Rotación, actualización de formación</li>
+</ul>
+<h3>EnemyShipBattleInstance</h3>
+<ul>
+<li><strong>Sistema de Salud</strong>: Salud actual, armadura, aplicación de daño</li>
+<li><strong>Posicionamiento</strong>: Grid position, world position, rotación</li>
+<li><strong>Combat</strong>: Daño infligido/recibido, precisión, eficiencia</li>
+<li><strong>IA</strong>: Comportamiento, objetivo actual, cooldowns</li>
+<li><strong>Sistemas</strong>: Estado de motores, armas, escudos, comunicaciones</li>
+</ul>
+<h2>Ventajas de esta Arquitectura</h2>
+<ol>
+<li><strong>Separación Clara</strong>: Blueprints vs Instancias</li>
+<li><strong>Estado Dinámico</strong>: Las instancias cambian durante la batalla</li>
+<li><strong>Jerarquía Lógica</strong>: Flota contiene barcos</li>
+<li><strong>Trazabilidad</strong>: Cada instancia mantiene referencia a su blueprint</li>
+<li><strong>Gestión Centralizada</strong>: BattleDataStore maneja todas las instancias</li>
+<li><strong>Debugging Fácil</strong>: IDs descriptivos y métodos de debug</li>
+</ol>
+<h2>IDs Generados</h2>
+<h3>FleetID</h3>
+<ul>
+<li><strong>Formato</strong>: <code>attack_fleet_001</code>, <code>defense_fleet_002</code></li>
+<li><strong>Fuente</strong>: <code>EnemyFleet_DataSO.fleetId</code></li>
+</ul>
+<h3>ShipID</h3>
+<ul>
+<li><strong>Formato</strong>: <code>{FleetID}_{ShipTemplateID}_{PositionIndex}</code></li>
+<li><strong>Ejemplo</strong>: <code>attack_fleet_001_destroyer_001_01</code></li>
+</ul>
+<h2>Métodos de Debug</h2>
+<h3>EnemyFleetBattleInstance</h3>
+<pre><code>string debugInfo = fleet.GetDebugInfo();
+// Fleet: Flota de Ataque Nivel 1 (attack_fleet_001)
+// Ships: 3/4 active
+// Destroyed: 1
+// Position: (0, 0, 0)
+// Formation: Standard
+// Rotation: 0°
+// State: Active</code></pre>
+<h3>EnemyShipBattleInstance</h3>
+<pre><code>string debugInfo = ship.GetDebugInfo();
+// Ship: Destructor Clase A (attack_fleet_001_destroyer_001_01)
+// Fleet: attack_fleet_001
+// Health: 75.0/100.0 (75.0%)
+// Armor: 25.0/50.0 (50.0%)
+// Position: Grid(2,3) World(10.5,0.0,15.2)
+// Rotation: 45.0°
+// Behavior: Aggressive
+// Target: player_ship_001
+// State: Active</code></pre>
+<h2>Integración con BattleDataStore</h2>
+<p>El <code>BattleDataStore</code> ahora maneja:</p>
+<ul>
+<li><code>List&lt;EnemyFleetBattleInstance&gt; deployedEnemyFleets</code></li>
+<li><code>List&lt;EnemyShipBattleInstance&gt; allEnemyShips</code></li>
+<li>Métodos para obtener flotas y barcos por ID</li>
+<li>Aplicación de daño con actualización automática de estado</li>
+<li>Gestión centralizada de todas las instancias enemigas</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

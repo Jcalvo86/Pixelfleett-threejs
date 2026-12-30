@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEGACY ROADMAP — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">LEGACY ROADMAP</span></nav>
+    <div>
+      <h1>⚓ LEGACY ROADMAP</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h3><strong>FASE 1: MVP - Prototipo Jugable</strong></h3>
+<h4><strong>Core Systems</strong> ✅ <em>COMPLETADO</em></h4>
+<p><strong>Objetivo</strong>: Sistema básico de construcción y combate</p>
+<p><strong>Battle System Core</strong> 🔄 <em>EN PROGRESO</em> (Actualizado: 2026-03-25)</p>
+<ul>
+<li>[x] Sistema de Estados de Combate (CombatManager) ✅</li>
+<li>[x] Gestión de Áreas de Combate (GameArea / Scene) ✅</li>
+<li>[x] Navegación de Cámara (Isometrica + Zoom Real) ✅</li>
+<li>[x] Sistema de Spawning de Flotas (FleetSpawnerService) ✅</li>
+<li>[x] Despliegue con Reglas de Movimiento (1-hex limit) ✅</li>
+<li>[x] Visualización de Ocupación de Grilla (Color Coding) ✅</li>
+<li>[ ] IA de Combate y Escaneo de Objetivos (ShipCombatActor) 🔄</li>
+<li>[ ] Sistema de Armas y Control de Torretas (WeaponController) 🔄</li>
+<li>[ ] Sistema de Daño y Proyectiles 🔄</li>
+</ul>
+<p><strong>Mission System Core</strong> ✅ <em>COMPLETADO</em></p>
+<ul>
+<li>[x] MissionInventory</li>
+<li>[x] MissionSelectionManager</li>
+<li>[x] Carga dinámica de misiones</li>
+<li>[x] UI de selección de misiones</li>
+<li>[x] MissionData ScriptableObjects</li>
+</ul>
+<p><strong>MissionLoader System</strong> ✅ <em>COMPLETADO</em></p>
+<ul>
+<li>[x] <strong>Arquitectura modular del MissionLoader</strong> ✅ <em>COMPLETADO</em></li>
+<li>[x] MissionLoader como coordinador principal</li>
+<li>[x] FleetLoader para carga de flota del jugador</li>
+<li>[x] EnemyLoader para carga de oleadas enemigas</li>
+<li>[x] ScenarioLoader para carga de escenarios</li>
+<li>[x] Sistema de eventos centralizado</li>
+</ul>
+<ul>
+<li>[x] <strong>Sistema de debug &quot;Watched&quot;</strong> ✅ <em>COMPLETADO</em></li>
+<li>[x] Implementación de DebugSystem.LogWatched para seguimiento de flujo</li>
+<li>[x] Logs categorizados por importancia (Watched, Important, General, Error)</li>
+<li>[x] Seguimiento detallado de cada paso del proceso de carga</li>
+<li>[x] Sistema de logging estructurado y organizado</li>
+</ul>
+<ul>
+<li>[x] <strong>Corrección de bug de validación circular</strong> ✅ <em>COMPLETADO</em></li>
+<li>[x] Identificación del problema en MissionLoadData.IsValid()</li>
+<li>[x] Corrección del círculo vicioso en la validación</li>
+<li>[x] Implementación de validación limpia sin dependencias circulares</li>
+<li>[x] Sistema de validación robusto y funcional</li>
+</ul>
+<ul>
+<li>[x] <strong>Sistema de testing funcional</strong> ✅ <em>COMPLETADO</em></li>
+<li>[x] Escena de prueba MissionLoaderTest</li>
+<li>[x] MissionTestController con interfaz de testing</li>
+<li>[x] Botones de control para pruebas (cargar misión, crear datos de test, debug info)</li>
+<li>[x] Sistema de testing completamente funcional</li>
+</ul>
+<ul>
+<li>[x] <strong>Desacoplamiento de componentes</strong> ✅ <em>COMPLETADO</em></li>
+<li>[x] Sub-loaders funcionando por referencia en lugar de en el mismo GameObject</li>
+<li>[x] BattleConfig opcional con creación automática por defecto</li>
+<li>[x] Sistema flexible y modular para mejor organización de escenas</li>
+<li>[x] Validación de referencias requeridas antes de inicialización</li>
+</ul>
+<ul>
+<li>[x] <strong>Flujo de carga de misión completo</strong> (Actualizado: 2026-03-25) ✅</li>
+<li>[x] <strong>Reglas de Despliegue Tactico</strong> (Actualizado: 2026-03-25) ✅</li>
+<li>[x] Movimiento Libre en Fase 1 de Preparación.</li>
+<li>[x] Límite de 1 Hexágono en fases de preparación posteriores.</li>
+<li>[x] Bloqueo total de movimiento en Fase de Acción.</li>
+<li>[x] <strong>Feedback Visual de Grilla</strong> (Actualizado: 2026-03-25) ✅</li>
+<li>[x] Snapping de alta precisión con alineación de proa.</li>
+<li>[x] Codificación de colores por estado: Blanco (Libre), Azul (Ocupado), Celeste (Reserva).</li>
+</ul>
+<h4><strong>Gameplay Loop</strong> 🔄 <em>EN PROGRESO</em></h4>
+<p><strong>Objetivo</strong>: Loop de juego básico funcional</p>
+<p><strong>Wave System</strong> 🔄 <em>EN PROGRESO</em> (Actualizado: 2026-03-25)</p>
+<ul>
+<li>[x] Estructura de Datos de Oleadas (WaveDataResource) ✅</li>
+<li>[ ] Lógica de Spawn dinámico de enemigos 🔄</li>
+<li>[ ] Patrones de movimiento en grilla 🔄</li>
+<li>[ ] Sistema de puntuación y resolución 🔄</li>
+<li>[ ] Transición entre oleadas (WaveManager) 🔄</li>
+</ul>
+<p><strong>Resource System</strong></p>
+<ul>
+<li>[ ] Puntos de energía</li>
+<li>[ ] Sistema de tripulantes básico</li>
+<li>[ ] Balance inicial de gameplay</li>
+</ul>
+<h4><strong>UI/UX Base</strong></h4>
+<p><strong>Objetivo</strong>: Experiencia de usuario completa</p>
+<p><strong>Core UI</strong></p>
+<ul>
+<li>[ ] HUD principal</li>
+<li>[ ] Menús básicos</li>
+<li>[ ] Tutorial básico</li>
+<li>[ ] Sistema de guardado/carga</li>
+</ul>
+<hr />
+<h3><strong>FASE 2: Contenido Base - Juego Completo</strong></h3>
+<h4><strong>Ship Content</strong></h4>
+<p><strong>Objetivo</strong>: Implementar todos los tipos de barcos</p>
+<p><strong>Hull Implementation</strong></p>
+<ul>
+<li>[ ] Kaibōkan clase Mikura</li>
+<li>[ ] Destructor Fubuki</li>
+<li>[ ] Crucero Takao</li>
+<li>[ ] Acorazado Yamato</li>
+</ul>
+<p><strong>Module System Enhancement</strong></p>
+<ul>
+<li>[ ] Sistema de superestructuras completo</li>
+<li>[ ] Implementación de posiciones (Proa, Centro, Popa)</li>
+<li>[ ] Sistema de bonificaciones</li>
+<li>[ ] Sistema de artillería base</li>
+<li>[ ] Tipos básicos de armas</li>
+<li>[ ] Sistema de daño y alcance</li>
+</ul>
+<h4><strong>Enemy Content &amp; Balance</strong></h4>
+<p><strong>Objetivo</strong>: Enemigos variados y balance de juego</p>
+<p><strong>Enemy Types</strong></p>
+<ul>
+<li>[ ] Enemigos aéreos (Bombarderos, Cazas, Kamikazes)</li>
+<li>[ ] Enemigos navales (Torpederas, Destructores, Submarinos)</li>
+<li>[ ] Balance de dificultad</li>
+<li>[ ] Sistema de progresión inicial</li>
+</ul>
+<hr />
+<h3><strong>FASE 3: Pulido y Contenido Adicional - Experiencia Completa</strong></h3>
+<h4><strong>Gameplay Enhancement</strong></h4>
+<p><strong>Objetivo</strong>: Mejorar la experiencia de juego</p>
+<p><strong>Advanced Features</strong></p>
+<ul>
+<li>[ ] Sistema de habilidades especiales</li>
+<li>[ ] Mejoras de UI/UX</li>
+<li>[ ] Feedback visual mejorado</li>
+<li>[ ] Efectos de partículas</li>
+<li>[ ] Sonidos y música</li>
+<li>[ ] Sistema de plantillas de barcos</li>
+<li>[ ] Optimización de rendimiento</li>
+</ul>
+<h4><strong>Final Content</strong></h4>
+<p><strong>Objetivo</strong>: Contenido completo del juego</p>
+<p><strong>Campaign System</strong></p>
+<ul>
+<li>[ ] Sistema de campaña</li>
+<li>[ ] Misiones principales</li>
+<li>[ ] Eventos especiales</li>
+<li>[ ] Modo infinito</li>
+<li>[ ] Sistema de logros</li>
+<li>[ ] Armería y astillero</li>
+<li>[ ] Sistema de desbloqueos</li>
+</ul>
+<hr />
+<h3><strong>FASE 4: Lanzamiento - Producto Final</strong></h3>
+<h4><strong>Launch Preparation</strong></h4>
+<p><strong>Objetivo</strong>: Preparación para lanzamiento</p>
+<p><strong>Final Polish</strong></p>
+<ul>
+<li>[ ] Testing exhaustivo</li>
+<li>[ ] Balance final</li>
+<li>[ ] Optimización de rendimiento</li>
+<li>[ ] Localización</li>
+<li>[ ] Preparación de build de lanzamiento</li>
+</ul>
+<hr />
+<h2>🛠️ <strong>IMPLEMENTACIÓN TÉCNICA DETALLADA</strong></h2>
+<h3><strong>Arquitectura Core (Fase 1)</strong></h3>
+<h4><strong>Battle System Implementation</strong> (Actualizado: 2026-03-25)</h4>
+<ul>
+<li><strong>INITIALIZATION</strong>: Carga de recursos y preparación de escena. ✅</li>
+<li><strong>PREPARATION</strong>: Reposicionamiento de barcos (Reglas de 1-hex) y uso de cartas. ✅</li>
+<li><strong>ACTION</strong>: Fase de combate autónomo. 🔄</li>
+<li><strong>RESOLUTION</strong>: Cálculo de resultados y daños acumulados. 🔄</li>
+<li><strong>MISSION_END</strong>: Evaluación de victoria/derrota. 🔄</li>
+</ul>
+<h4><strong>ShipEditor System Implementation</strong></h4>
+<ul>
+<li>Carga de Hulls y Modelos GLB. ✅</li>
+<li>Edición de Slots (Posición, Rotación). ✅</li>
+<li>Instalación de Módulos y Superestructuras. ✅</li>
+<li>Persistencia de Datos (ConfiguredShipResource). ✅</li>
+</ul>
+<h4><strong>Manager Classes Structure</strong> (Actualizado: 2026-03-25)</h4>
+<ul>
+<li>✅ <strong>CombatManager</strong>: Gestión central del flujo de combate.</li>
+<li>✅ <strong>GameArea</strong>: Coordinador de escena, entrada y cámara.</li>
+<li>✅ <strong>FleetSpawnerService</strong>: Servicio de instanciación de flotas.</li>
+<li>✅ <strong>ShipBuilder_Service</strong>: Constructor dinámico de naves.</li>
+<li>✅ <strong>SelectionService</strong>: Sistema de rayos para selección de barcos.</li>
+<li>✅ <strong>HexGridService</strong>: Lógica de grilla y navegación.</li>
+<li>🔄 <strong>WaveManager</strong>: Gestión de oleadas (en planificación).</li>
+<li>🔄 <strong>ShipCombatActor</strong>: Lógica autónoma de combate de barcos (en planificación).</li>
+</ul>
+<h4><strong>Event System</strong></h4>
+<ul>
+<li>✅ State change events</li>
+<li>🔄 Round progression events</li>
+<li>🔄 Ship status events</li>
+<li>🔄 Mission objective events</li>
+</ul>
+<h3><strong>Testing Strategy</strong></h3>
+<ul>
+<li>✅ Unit tests for core logic</li>
+<li>🔄 Integration tests for state transitions</li>
+<li>🔄 Playtest scenarios for each increment</li>
+<li>🔄 Performance benchmarks</li>
+</ul>
+<p>│   └── Core/            ✅ Implementado</p>
+<p>│       ├── ScriptableObjects/</p>
+<p>│       └── Ships/</p>
+<p>└── Resources/</p>
+<p>├── Missions/         ✅ Implementado</p>
+<p>├── Ships/           ✅ Implementado</p>
+<p>└── Fleet/           ✅ Implementado</p>
+<pre><code>
+---
+
+## 📊 **MÉTRICAS Y CRITERIOS DE ÉXITO**
+
+### **Criterios de Completitud por Fase**
+
+#### **Fase 0 - Editor de Elementos**
+- 🔄 **AssetEditor**: 60% funcional
+
+#### **Fase 1 - MVP** (Actualizado: 2026-03-25)
+- ✅ **ShipEditor**: 100% funcional (Construcción, Slots, Persistencia).
+- ✅ **Navegación y Grilla**: 100% funcional (Precisión Hex, Movimiento 1-hex).
+- ✅ **Mission System**: 100% funcional (Carga de misiones y oleadas).
+- ✅ **MissionLoader**: 100% funcional.
+- 🔄 **Combat AI**: 20% funcional (Estructura base lista).
+- 🔄 **Battle Core**: 70% funcional (Fases PREP e INIT completas).
+- 🔄 **Wave System**: 40% funcional (Estructura WaveData lista).
+- 🔄 **UI/UX**: 70% funcional (Cards, Combat UI básico).
+
+#### **Fase 2 - Contenido Base**
+- **Ship Content**: 0% → 100%
+- **Enemy Content**: 0% → 100%
+- **Balance**: 0% → 100%
+
+#### **Fase 3 - Pulido**
+- **Advanced Features**: 0% → 100%
+- **Campaign System**: 0% → 100%
+- **Polish**: 0% → 100%
+
+#### **Fase 4 - Lanzamiento**
+- **Testing**: 0% → 100%
+- **Optimization**: 0% → 100%
+- **Launch Prep**: 0% → 100%
+
+### **Métricas de Jugabilidad**
+- **Tiempo promedio de sesión**: 20-30 minutos
+- **Tasa de retención**: &gt;70% después de 3 sesiones
+- **Variedad de estrategias utilizadas**: &gt;5 estrategias viables
+- **Satisfacción del usuario**: &gt;4.0/5.0 en playtests
+
+### **Métricas Técnicas (Godot)**
+- **Rendimiento**: 60 FPS estables en entorno 3D.
+- **Tiempo de carga**: &lt;5 segundos entre Escenas (usando MissionLoader).
+- **Memoria**: &lt;1GB RAM en uso (optimizado con recursos compartidos).
+- **Tamaño de build**: &lt;200MB (objetivo inicial).
+
+---
+
+## ⚠️ **GESTIÓN DE RIESGOS**
+
+### **Riesgos Técnicos**
+- **Dependencias complejas**: Identificar early, crear fallbacks
+- **Integración de sistemas**: Testing regular, documentación de APIs
+- **Performance**: Profiling continuo, optimización incremental
+- **Escalabilidad**: Arquitectura modular desde el inicio
+
+### **Riesgos de Contenido**
+- **Balance de juego**: Playtesting semanal, ajustes iterativos
+- **Variedad de contenido**: Pipeline de contenido establecido
+- **Engagement**: Múltiples loops de progresión
+
+### **Riesgos de Proyecto**
+- **Scope creep**: Definir MVP claramente, priorizar features
+- **Timeline**: Buffers de 20% en cada fase
+- **Team coordination**: Comunicación diaria, documentación clara
+
+---
+
+## 🎯 **CRITERIOS DE AVANCE**
+
+### **Criterios para Avanzar a Siguiente Fase**
+
+#### **Fase 0 → Fase 1**
+- ✅ AssetEditor 100% funcional
+
+#### **Fase 1 → Fase 2** (Actualizado: 2026-03-25)
+- ✅ ShipEditor 100% funcional
+- ✅ Navegación y Grilla 100% funcional
+- ✅ Mission System 100% funcional
+- ✅ MissionLoader System 100% funcional
+- 🔄 Wave System 40% funcional
+- 🔄 Battle Core 70% funcional
+- 🔄 UI/UX 70% funcional
+
+#### **Fase 2 → Fase 3**
+- **Ship Content**: 100% implementado
+- **Enemy Content**: 100% implementado
+- **Balance**: 80% balanceado
+- **Testing**: 70% test coverage
+
+#### **Fase 3 → Fase 4**
+- **Advanced Features**: 100% implementado
+- **Campaign System**: 100% implementado
+- **Polish**: 90% completado
+- **Performance**: Objetivos cumplidos
+
+#### **Fase 4 → Lanzamiento**
+- **Testing**: 100% completado
+- **Optimization**: 100% completado
+- **Launch Prep**: 100% completado
+- **Final Approval**: Obtenida
+
+---
+
+## 🚀 **POST-LANZAMIENTO**
+
+### **Expansiones Planificadas**
+1. **Nuevas facciones**: Evaluación post-lanzamiento
+2. **Sistema de clima dinámico**: Basado en feedback de usuarios
+3. **Eventos especiales**: Contenido regular
+4. **Contenido cosmético**: Skins, emblemas, banderas
+5. **Modo multijugador**: Evaluación post-lanzamiento
+
+### **Actualizaciones de Contenido**
+- **Nuevos cascos**: 2-3 por expansión
+- **Nuevas superestructuras**: 5-10 por expansión
+- **Nuevas armas**: 8-15 por expansión
+- **Nuevos enemigos**: 3-5 tipos por expansión
+- **Nuevas misiones**: 10-20 por expansión
+
+-----
+## BACKLOG
+
+-Creación del editor de flotas
+-Cartas de estrategia para cada flota
+-Creación de misiones
+-Creación de flotas enemigas</code></pre>
+    </article>
+  </main>
+</body>
+</html>

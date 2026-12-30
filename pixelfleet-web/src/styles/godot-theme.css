@@ -1,0 +1,150 @@
+/* PixelFleet Godot UI Theme — 9-slice pixel-art assets from pixelfleet-godot/UI */
+
+.godot-pixel-frame,
+.screen-card,
+.hud-panel,
+.hud-chip,
+.combat-bottom-bar,
+.enemy-boss-bar,
+.weapon-action-bar,
+.mission-modal-card,
+.dialogue-box,
+.slot-row,
+.nav-btn,
+.ship-btn,
+.mission-item,
+.range-btn,
+.action-btn,
+.weapon-mode-btn,
+.slot-row select {
+  image-rendering: pixelated;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Main Panels: Background.png (192x192, margin 36) */
+.screen-card,
+.hud-panel,
+.mission-modal-card,
+.dialogue-box {
+  border-style: solid;
+  border-width: 14px;
+  border-image-source: url('/assets/ui/Background.png');
+  border-image-slice: 36 fill;
+  border-image-repeat: stretch;
+  backdrop-filter: none;
+}
+
+/* Sub-panels & HUD containers: Group 13.png (128x128, margin 24) */
+.hud-chip,
+.combat-bottom-bar,
+.enemy-boss-bar,
+.weapon-action-bar,
+.slot-row {
+  border-style: solid;
+  border-width: 10px;
+  border-image-source: url('/assets/ui/Group 13.png');
+  border-image-slice: 24 fill;
+  border-image-repeat: stretch;
+  backdrop-filter: none;
+}
+
+.enemy-boss-bar {
+  filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.45));
+}
+
+/* Primary & Navigation Buttons: Button.png / Button_Selected.png (margin 36) */
+.nav-btn,
+.action-btn {
+  border-style: solid;
+  border-width: 10px;
+  border-image-source: url('/assets/ui/Button.png');
+  border-image-slice: 36 fill;
+  border-image-repeat: stretch;
+  padding: 2px 12px;
+  color: #f1f5f9;
+  text-shadow: 0 1px 0 #090d14;
+}
+
+.nav-btn:hover,
+.action-btn:hover,
+.nav-btn.primary {
+  border-image-source: url('/assets/ui/Button_Selected.png');
+  color: #ffffff;
+}
+
+.nav-btn:active,
+.action-btn:active {
+  border-image-source: url('/assets/ui/Button_Selected.png');
+  transform: translateY(1px);
+}
+
+.nav-btn:disabled,
+.action-btn:disabled {
+  opacity: 0.55;
+  filter: grayscale(0.4);
+}
+
+/* Secondary & Small Buttons: Button_Simple*.png (236x110, margin 12) */
+.ship-btn,
+.mission-item,
+.range-btn,
+.weapon-mode-btn {
+  border-style: solid;
+  border-width: 6px;
+  border-image-source: url('/assets/ui/Button_Simple.png');
+  border-image-slice: 12 fill;
+  border-image-repeat: stretch;
+  padding: 2px 10px;
+  color: #e6eef7;
+  text-shadow: 0 1px 0 #090d14;
+}
+
+.ship-btn:hover,
+.mission-item:hover,
+.range-btn:hover,
+.weapon-mode-btn:hover,
+.ship-btn.active,
+.mission-item.active,
+.range-btn.active,
+.weapon-mode-btn.active {
+  border-image-source: url('/assets/ui/Button_Simple_Selected.png');
+  color: #ffffff;
+}
+
+.ship-btn:active,
+.mission-item:active,
+.range-btn:active,
+.weapon-mode-btn:active {
+  border-image-source: url('/assets/ui/Button_Simple_Pressed.png');
+  transform: translateY(1px);
+}
+
+.range-btn:disabled {
+  opacity: 0.45;
+  filter: grayscale(0.5);
+}
+
+/* Inputs & Selects: Input.png (255x64, margin 12) */
+.slot-row select {
+  border-style: solid;
+  border-width: 6px;
+  border-image-source: url('/assets/ui/Input.png');
+  border-image-slice: 12 fill;
+  border-image-repeat: stretch;
+  padding: 2px 8px;
+  color: #e6eef7;
+}
+
+.slot-row select option {
+  background: #0d131a;
+  color: #e6eef7;
+}
+
+/* Dialogue portrait frame */
+.dialogue-portrait {
+  border-radius: 0;
+  border: 2px solid #475569;
+  background: #090d14;
+}

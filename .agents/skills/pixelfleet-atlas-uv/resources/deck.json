@@ -1,0 +1,512 @@
+{
+  "template_id": "deck",
+  "name": "Cubiertas (Deck)",
+  "category": "deck",
+  "image_width": 256,
+  "image_height": 512,
+  "grid_unit": 8,
+  "modular_block": 32,
+  "active_preview_texture": "Assets/Material/Decks/Textures/Deck_texture_REFERENCE.png",
+  "assigned_textures": [
+    "Assets/Material/Decks/Textures/Deck_texture_REFERENCE.png",
+    "Assets/Material/Decks/Textures/Deck_texture_EK_Kure.png",
+    "Assets/Material/Decks/Textures/Deck_texture_EK_Sasebo.png",
+    "Assets/Material/Decks/Textures/Deck_texture_LAC_Measure1.png"
+  ],
+  "regions": [
+    {
+      "id": "deck_metal_plain",
+      "category": "deck_metal",
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 192,
+      "description": "Zona de cubierta metálica azul lisa (4 columnas de 8px x 32 filas)",
+      "color": "#3b82f6",
+      "tile_size": {
+        "w": 32,
+        "h": 32
+      },
+      "slicing_rule": "MODULAR_CHUNKS",
+      "sub_blocks": [
+        {
+          "index": 0,
+          "offset_x": 0,
+          "offset_y": 0,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 0, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 1,
+          "offset_x": 32,
+          "offset_y": 0,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 0, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 2,
+          "offset_x": 0,
+          "offset_y": 32,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 1, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 3,
+          "offset_x": 32,
+          "offset_y": 32,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 1, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 4,
+          "offset_x": 0,
+          "offset_y": 64,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 2, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 5,
+          "offset_x": 32,
+          "offset_y": 64,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 2, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 6,
+          "offset_x": 0,
+          "offset_y": 96,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 3, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 7,
+          "offset_x": 32,
+          "offset_y": 96,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 3, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 8,
+          "offset_x": 0,
+          "offset_y": 128,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 4, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 9,
+          "offset_x": 32,
+          "offset_y": 128,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 4, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 10,
+          "offset_x": 0,
+          "offset_y": 160,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 5, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 11,
+          "offset_x": 32,
+          "offset_y": 160,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 5, Col 1]",
+          "allow_random": true
+        }
+      ],
+      "uv_blender": {
+        "u": [
+          0,
+          0.25
+        ],
+        "v": [
+          0.625,
+          1
+        ]
+      },
+      "uv_godot": {
+        "u": [
+          0,
+          0.25
+        ],
+        "v": [
+          0,
+          0.375
+        ]
+      }
+    },
+    {
+      "id": "deck_wood_plain",
+      "category": "deck_wood",
+      "x": 0,
+      "y": 192,
+      "w": 64,
+      "h": 192,
+      "description": "Zona de cubierta de madera/tablones amarilla (4 columnas de 8px x 32 filas)",
+      "color": "#eab308",
+      "tile_size": {
+        "w": 32,
+        "h": 32
+      },
+      "slicing_rule": "MODULAR_CHUNKS",
+      "sub_blocks": [
+        {
+          "index": 0,
+          "offset_x": 0,
+          "offset_y": 0,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 0, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 1,
+          "offset_x": 32,
+          "offset_y": 0,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 0, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 2,
+          "offset_x": 0,
+          "offset_y": 32,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 1, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 3,
+          "offset_x": 32,
+          "offset_y": 32,
+          "w": 32,
+          "h": 32,
+          "tag": "liso",
+          "description": "Bloque [Fila 1, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 4,
+          "offset_x": 0,
+          "offset_y": 64,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 2, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 5,
+          "offset_x": 32,
+          "offset_y": 64,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 2, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 6,
+          "offset_x": 0,
+          "offset_y": 96,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 3, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 7,
+          "offset_x": 32,
+          "offset_y": 96,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 3, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 8,
+          "offset_x": 0,
+          "offset_y": 128,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 4, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 9,
+          "offset_x": 32,
+          "offset_y": 128,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 4, Col 1]",
+          "allow_random": true
+        },
+        {
+          "index": 10,
+          "offset_x": 0,
+          "offset_y": 160,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 5, Col 0]",
+          "allow_random": true
+        },
+        {
+          "index": 11,
+          "offset_x": 32,
+          "offset_y": 160,
+          "w": 32,
+          "h": 32,
+          "tag": "plain",
+          "description": "Bloque [Fila 5, Col 1]",
+          "allow_random": true
+        }
+      ],
+      "uv_blender": {
+        "u": [
+          0,
+          0.25
+        ],
+        "v": [
+          0.25,
+          0.625
+        ]
+      },
+      "uv_godot": {
+        "u": [
+          0,
+          0.25
+        ],
+        "v": [
+          0.375,
+          0.75
+        ]
+      }
+    },
+    {
+      "id": "deck_metal_barbette_XL",
+      "category": "turret_ring_XL",
+      "x": 96,
+      "y": 0,
+      "w": 32,
+      "h": 64,
+      "description": "Asiento de barbeta circular Extra Grande (Acorazados 14\" a 18\")",
+      "color": "#ef4444",
+      "uv_blender": {
+        "u": [
+          0.375,
+          0.5
+        ],
+        "v": [
+          0.875,
+          1
+        ]
+      },
+      "uv_godot": {
+        "u": [
+          0.375,
+          0.5
+        ],
+        "v": [
+          0,
+          0.125
+        ]
+      }
+    },
+    {
+      "id": "deck_metal_barbette_L",
+      "category": "turret_ring_L",
+      "x": 128,
+      "y": 0,
+      "w": 32,
+      "h": 64,
+      "description": "Asiento de barbeta circular Grande (Cruceros pesados 8\")",
+      "color": "#f97316",
+      "uv_blender": {
+        "u": [
+          0.5,
+          0.625
+        ],
+        "v": [
+          0.875,
+          1
+        ]
+      },
+      "uv_godot": {
+        "u": [
+          0.5,
+          0.625
+        ],
+        "v": [
+          0,
+          0.125
+        ]
+      }
+    },
+    {
+      "id": "deck_metal_barbette_M",
+      "category": "turret_ring_M",
+      "x": 160,
+      "y": 0,
+      "w": 32,
+      "h": 64,
+      "description": "Asiento de barbeta circular Mediana (Cruceros ligeros y destructores 5\"-6\")",
+      "color": "#8b5cf6",
+      "uv_blender": {
+        "u": [
+          0.625,
+          0.75
+        ],
+        "v": [
+          0.875,
+          1
+        ]
+      },
+      "uv_godot": {
+        "u": [
+          0.625,
+          0.75
+        ],
+        "v": [
+          0,
+          0.125
+        ]
+      }
+    },
+    {
+      "id": "deck_metal_barbette_S",
+      "category": "turret_ring_S",
+      "x": 192,
+      "y": 0,
+      "w": 32,
+      "h": 64,
+      "description": "Asiento de barbeta circular Pequeña (Montajes menores 3\", 40mm, 20mm)",
+      "color": "#06b6d4",
+      "uv_blender": {
+        "u": [
+          0.75,
+          0.875
+        ],
+        "v": [
+          0.875,
+          1
+        ]
+      },
+      "uv_godot": {
+        "u": [
+          0.75,
+          0.875
+        ],
+        "v": [
+          0,
+          0.125
+        ]
+      }
+    },
+    {
+      "id": "deck_metal_footprint_superstructure",
+      "category": "superstructure_footprint",
+      "x": 96,
+      "y": 64,
+      "w": 32,
+      "h": 64,
+      "description": "Huella negra zócalo para puente de mando o casetas",
+      "color": "#111827",
+      "uv_blender": {
+        "u": [
+          0.375,
+          0.5
+        ],
+        "v": [
+          0.75,
+          0.875
+        ]
+      },
+      "uv_godot": {
+        "u": [
+          0.375,
+          0.5
+        ],
+        "v": [
+          0.125,
+          0.25
+        ]
+      }
+    },
+    {
+      "id": "grating_walkway",
+      "category": "grating",
+      "x": 64,
+      "y": 128,
+      "w": 32,
+      "h": 64,
+      "description": "Rejilla / pasarela metálica de ventilación (Grating strip)",
+      "color": "#10b981",
+      "uv_blender": {
+        "u": [
+          0.25,
+          0.375
+        ],
+        "v": [
+          0.625,
+          0.75
+        ]
+      },
+      "uv_godot": {
+        "u": [
+          0.25,
+          0.375
+        ],
+        "v": [
+          0.25,
+          0.375
+        ]
+      }
+    }
+  ]
+}

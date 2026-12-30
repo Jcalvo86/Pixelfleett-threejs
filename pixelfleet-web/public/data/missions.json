@@ -1,0 +1,45 @@
+[
+  {
+    "id": "mission_01_tutorial",
+    "title": "01 · Patrulla del Estrecho",
+    "description": "Intercepta una avanzada ligera del Kaigun Eterno y practica el control de rangos R1–R4.",
+    "creditsReward": 1000,
+    "xpReward": 120,
+    "enemyFleetId": "fleet_enemy_kaigun",
+    "introSpeaker": "Marino",
+    "introPortrait": "sailor",
+    "introDialogues": [
+      "¡Almirante! Avistamos dos escoltas EK Neko en el horizonte.",
+      "En Preparación puedes elegir el rango R1–R4 y ajustar el modo de cada torreta.",
+      "Cuando estés listo, pulsa INICIAR ACCIÓN para abrir fuego."
+    ]
+  },
+  {
+    "id": "mission_02_skirmish",
+    "title": "02 · Escaramuza en Alta Mar",
+    "description": "El enemigo coordina fuego concentrado y despliega incursiones aéreas. Usa modo Anti-Aéreo.",
+    "creditsReward": 1600,
+    "xpReward": 200,
+    "enemyFleetId": "fleet_enemy_kaigun",
+    "introSpeaker": "Oficial",
+    "introPortrait": "officer",
+    "introDialogues": [
+      "Detectamos bombarderos hostiles aproximándose a nuestra formación.",
+      "Asigna al menos una batería en modo Anti-Aéreo para proteger las cubiertas."
+    ]
+  },
+  {
+    "id": "mission_03_hawkeye",
+    "title": "03 · Operación Ojo de Halcón",
+    "description": "Combate decisivo contra la fuerza de bloqueo enemiga. Prioriza sus secciones dañadas.",
+    "creditsReward": 2400,
+    "xpReward": 320,
+    "enemyFleetId": "fleet_enemy_kaigun",
+    "introSpeaker": "Piloto",
+    "introPortrait": "pilot",
+    "introDialogues": [
+      "Cielos despejados sobre el sector norte, pero la flota enemiga mantiene formación cerrada.",
+      "¡Buena caza, Almirante!"
+    ]
+  }
+]

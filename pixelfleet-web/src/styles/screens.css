@@ -1,0 +1,203 @@
+.screen-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  padding: 16px;
+}
+
+.screen-card {
+  pointer-events: auto;
+  background: rgba(13, 19, 26, 0.9);
+  border: 1px solid #26384b;
+  border-radius: 12px;
+  padding: 16px;
+  color: #e6eef7;
+  backdrop-filter: blur(4px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+.menu-stack {
+  width: min(320px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: center;
+}
+
+.menu-title {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #38bdf8;
+  letter-spacing: 0.04em;
+}
+
+.menu-meta {
+  font-size: 0.82rem;
+  color: #93a7bd;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #334e68;
+  background: #141e29;
+  color: #e6eef7;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  border-color: #38bdf8;
+}
+
+.nav-btn.primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #38bdf8;
+}
+
+.mission-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(240px, 1.2fr);
+  gap: 12px;
+  width: min(760px, calc(100vw - 32px));
+  margin: auto;
+}
+
+@media (max-width: 640px) {
+  .mission-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mission-item {
+  min-height: 48px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #26384b;
+  background: #141e29;
+  color: #e6eef7;
+  cursor: pointer;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.mission-item.active {
+  border-color: #38bdf8;
+  background: #0c4a6e;
+}
+
+.side-panel {
+  width: min(320px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slot-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  background: #141e29;
+  border: 1px solid #26384b;
+  border-radius: 6px;
+}
+
+.slot-row label {
+  font-size: 0.78rem;
+  color: #93a7bd;
+}
+
+.slot-row select {
+  min-height: 40px;
+  background: #0d131a;
+  color: #e6eef7;
+  border: 1px solid #334e68;
+  border-radius: 6px;
+  padding: 0 8px;
+}
+
+.dialogue-box {
+  position: fixed;
+  left: 50%;
+  bottom: 74px;
+  transform: translateX(-50%);
+  width: min(680px, calc(100vw - 24px));
+  background: rgba(13, 19, 26, 0.94);
+  border: 2px solid #38bdf8;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  z-index: 35;
+}
+
+.dialogue-portrait {
+  width: 68px;
+  height: 68px;
+  border-radius: 6px;
+  border: 1px solid #334e68;
+  object-fit: cover;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.dialogue-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialogue-speaker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 3px;
+}
+
+.dialogue-text {
+  font-size: 0.85rem;
+  color: #e6eef7;
+  line-height: 1.35;
+}
+
+.dialogue-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dialogue-actions button {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+}

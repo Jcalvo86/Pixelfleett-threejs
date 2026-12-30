@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GENERIC ARCHITECTURE GUIDE — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">GENERIC ARCHITECTURE GUIDE</span></nav>
+    <div>
+      <h1>⚓ GENERIC ARCHITECTURE GUIDE</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>🏗️ Guía de Arquitectura Genérica para Proyectos Unity</h1>
+<p><strong>Versión:</strong> 1.0 — Principios universales extraídos de proyectos reales</p>
+<p><strong>Estado:</strong> Documento de referencia para proyectos similares</p>
+<blockquote>Este documento extrae los principios arquitectónicos universales aplicables a proyectos Unity de mediana a gran escala, basado en experiencias reales de desarrollo.</blockquote>
+<hr />
+<h2>📚 Tabla de contenido</h2>
+<ol>
+<li><a href="#1-contexto-y-principios-fundamentales">Contexto y principios fundamentales</a></li>
+<li><a href="#2-arquitectura-de-cuatro-capas">Arquitectura de cuatro capas</a></li>
+<li><a href="#3-nomenclatura-y-responsabilidades">Nomenclatura y responsabilidades</a></li>
+<li><a href="#4-separación-de-responsabilidades">Separación de responsabilidades</a></li>
+<li><a href="#5-estructura-de-carpetas-y-organización">Estructura de carpetas y organización</a></li>
+<li><a href="#6-assembly-definitions-y-dependencias">Assembly Definitions y dependencias</a></li>
+<li><a href="#7-flujo-de-comunicación-y-reglas">Flujo de comunicación y reglas</a></li>
+<li><a href="#8-gestión-de-datos-y-estado">Gestión de datos y estado</a></li>
+<li><a href="#9-ui-y-presentación">UI y presentación</a></li>
+<li><a href="#10-eventos-y-desacoplamiento">Eventos y desacoplamiento</a></li>
+<li><a href="#11-principios-solid-adaptados-a-unity">Principios SOLID adaptados a Unity</a></li>
+<li><a href="#12-buenas-prácticas-de-desarrollo">Buenas prácticas de desarrollo</a></li>
+<li><a href="#13-testing-y-calidad">Testing y calidad</a></li>
+<li><a href="#14-documentación-y-mantenimiento">Documentación y mantenimiento</a></li>
+<li><a href="#15-plantillas-y-ejemplos">Plantillas y ejemplos</a></li>
+</ol>
+<hr />
+<h2>1) Contexto y principios fundamentales</h2>
+<h3><strong>Principios base</strong></h3>
+<ul>
+<li><strong>Arquitectura modular</strong> con compilación incremental y dependencias explícitas</li>
+<li><strong>Separación clara</strong> entre lógica de negocio, datos y presentación</li>
+<li><strong>Patrón por niveles</strong> con responsabilidades bien definidas</li>
+<li><strong>Servicios stateless</strong> para lógica pura reutilizable</li>
+<li><strong>DataStores</strong> para estado persistente sin lógica</li>
+</ul>
+<h3><strong>Beneficios de esta arquitectura</strong></h3>
+<ul>
+<li><strong>Escalabilidad</strong>: Fácil agregar nuevas funcionalidades</li>
+<li><strong>Mantenibilidad</strong>: Código organizado y predecible</li>
+<li><strong>Testing</strong>: Componentes aislados y testeable</li>
+<li><strong>Reutilización</strong>: Servicios compartidos entre sistemas</li>
+<li><strong>Debugging</strong>: Problemas localizados por capa</li>
+</ul>
+<hr />
+<h2>2) Arquitectura de cuatro capas</h2>
+<h3><strong>Capa 1: _Core - Fundamentos</strong></h3>
+<p><strong>Propósito:</strong> Tipos base, enums, interfaces fundamentales</p>
+<p><strong>Características:</strong></p>
+<ul>
+<li>✅ Sin dependencias externas</li>
+<li>✅ Solo tipos y contratos</li>
+<li>✅ Sin lógica de negocio</li>
+<li>✅ Base para todo el sistema</li>
+</ul>
+<p><strong>Contenido típico:</strong></p>
+<pre><code>// Enums fundamentales
+public enum GamePhase { Initialization, Playing, Paused, Ending }
+public enum ItemType { Weapon, Consumable, Equipment }
+
+// Interfaces base
+public interface IDataStore { }
+public interface IService { }
+
+// ScriptableObjects de configuración
+public class GameConfig : ScriptableObject { }</code></pre>
+<h3><strong>Capa 2: _Shared - Servicios Compartidos</strong></h3>
+<p><strong>Propósito:</strong> Servicios stateless, DataStores, utilidades</p>
+<p><strong>Características:</strong></p>
+<ul>
+<li>✅ Depende solo de _Core</li>
+<li>✅ Servicios stateless</li>
+<li>✅ Utilidades compartidas</li>
+<li>✅ Sin lógica de dominio específico</li>
+</ul>
+<p><strong>Contenido típico:</strong></p>
+<pre><code>// DataStores
+public interface IGameDataStore { }
+public class GameDataStore : MonoBehaviour, IGameDataStore { }
+
+// Servicios puros
+public static class ValidationService { }
+public static class CalculationService { }
+
+// Utilidades
+public static class MathUtils { }
+public static class StringUtils { }</code></pre>
+<h3><strong>Capa 3: _Services - Infraestructura</strong></h3>
+<p><strong>Propósito:</strong> Sistemas independientes reutilizables</p>
+<p><strong>Características:</strong></p>
+<ul>
+<li>✅ Depende de _Core + _Shared</li>
+<li>✅ Sistemas independientes entre sí</li>
+<li>✅ Reutilizables por múltiples sistemas</li>
+<li>✅ Con lógica de negocio específica</li>
+</ul>
+<p><strong>Contenido típico:</strong></p>
+<pre><code>// Sistema de inventario
+public class InventoryManager : MonoBehaviour { }
+public class InventoryService { }
+
+// Sistema de misiones
+public class MissionManager : MonoBehaviour { }
+public class MissionService { }</code></pre>
+<h3><strong>Capa 4: _Systems - Dominio Complejo</strong></h3>
+<p><strong>Propósito:</strong> Sistemas de alto nivel que orquestan servicios</p>
+<p><strong>Características:</strong></p>
+<ul>
+<li>✅ Depende de _Core + _Shared + _Services</li>
+<li>✅ Orquesta múltiples servicios</li>
+<li>✅ Lógica de negocio compleja</li>
+<li>✅ Estados persistentes</li>
+<li>✅ UI específica del dominio</li>
+</ul>
+<p><strong>Contenido típico:</strong></p>
+<pre><code>// Sistema principal del juego
+public class GameSystem : MonoBehaviour { }
+public class GamePhase : MonoBehaviour, IGamePhase { }</code></pre>
+<hr />
+<h2>3) Nomenclatura y responsabilidades (ESTANDARIZADA 2025)</h2>
+<h3><strong>System</strong></h3>
+<ul>
+<li><strong>Rol</strong>: Coordina estrategia global, transiciones de fases</li>
+<li><strong>Métodos</strong>: <code>Initialize()</code>, <code>StartSystem()</code>, <code>TransitionToPhase()</code>, <code>HandleSystemEvents()</code></li>
+<li><strong>Ejemplo</strong>: <code>BattleSystem.cs</code> - orquesta el flujo completo de batalla</li>
+<li><strong>Características</strong>: MonoBehaviour, estado persistente, orquesta otros componentes</li>
+</ul>
+<h3><strong>Phase</strong></h3>
+<ul>
+<li><strong>Rol</strong>: Coordina táctica de una fase concreta</li>
+<li><strong>Métodos</strong>: <code>StartPhase()</code>, <code>UpdatePhase()</code>, <code>EndPhase()</code>, <code>HandlePhaseEvents()</code></li>
+<li><strong>Ejemplo</strong>: <code>InitializationPhase.cs</code> - maneja la fase de inicialización</li>
+<li><strong>Características</strong>: MonoBehaviour, estado específico de fase, coordina Handlers</li>
+</ul>
+<h3><strong>Handler</strong></h3>
+<ul>
+<li><strong>Rol</strong>: Implementa lógica operativa de un subsistema específico</li>
+<li><strong>Métodos</strong>: <code>Initialize()</code>, <code>Process()</code>, <code>Validate()</code>, <code>HandleSpecificLogic()</code></li>
+<li><strong>Ejemplo</strong>: <code>FormationHandler.cs</code> - maneja la lógica de formación</li>
+<li><strong>Características</strong>: Puede ser MonoBehaviour o clase estática, lógica específica de dominio</li>
+</ul>
+<h3><strong>UIController</strong></h3>
+<ul>
+<li><strong>Rol</strong>: Controla elementos UI y comunica con Handlers a través de la Phase</li>
+<li><strong>Métodos</strong>: <code>UpdateUI()</code>, <code>HandleUserInput()</code>, <code>ShowPanel()</code>, <code>HidePanel()</code></li>
+<li><strong>Ejemplo</strong>: <code>InitializationPhaseUIController.cs</code> - controla la UI de inicialización</li>
+<li><strong>Características</strong>: MonoBehaviour, solo UI, sin lógica de negocio</li>
+</ul>
+<h3><strong>Loaders (NUEVO - Estandarizado)</strong></h3>
+<ul>
+<li><strong>Rol</strong>: Carga datos desde fuentes externas y alimenta DataStores</li>
+<li><strong>Métodos</strong>: <code>LoadAsync()</code>, <code>LoadSync()</code>, <code>ValidateData()</code>, <code>CacheData()</code></li>
+<li><strong>Ejemplo</strong>: <code>FleetDataLoader.cs</code>, <code>EnemyDataLoader.cs</code>, <code>MissionDataLoader.cs</code></li>
+<li><strong>Responsabilidad</strong>: Carga desde Resources, archivos, base de datos, PlayerPrefs</li>
+<li><strong>Características</strong>: Pueden ser async/sync, con caché, validación de datos</li>
+</ul>
+<h3><strong>Services (REFACTORIZADO)</strong></h3>
+<ul>
+<li><strong>Rol</strong>: Lógica pura reutilizable entre múltiples sistemas</li>
+<li><strong>Métodos</strong>: <code>static</code> - cálculos, validaciones, transformaciones de datos</li>
+<li><strong>Ejemplo</strong>: <code>GridService.cs</code>, <code>FleetStructureService.cs</code>, <code>ShipVisualizationService.cs</code></li>
+<li><strong>Responsabilidad</strong>: Procesan datos ya cargados, sin acceso a fuentes externas</li>
+<li><strong>Características</strong>: Preferiblemente static, stateless, reutilizable</li>
+</ul>
+<h3><strong>Managers (DEPRECADO)</strong></h3>
+<ul>
+<li><strong>Rol</strong>: ⚠️ DEPRECADO - Usar System o Phase en su lugar</li>
+<li><strong>Migración</strong>: <code>EnemyGridManager</code> → <code>EnemyGridService</code></li>
+<li><strong>Migración</strong>: <code>FleetStructureManager</code> → <code>FleetStructureService</code></li>
+<li><strong>Razón</strong>: Evitar confusión con System/Phase, clarificar responsabilidades</li>
+</ul>
+<h3><strong>DataStore</strong></h3>
+<ul>
+<li><strong>Rol</strong>: Almacén de datos persistentes sin lógica</li>
+<li><strong>Métodos</strong>: <code>SetData()</code>, <code>GetData()</code>, <code>EmitEvents()</code> - solo acceso a datos</li>
+<li><strong>Ejemplo</strong>: <code>BattleDataStore.cs</code> - almacena estado de batalla</li>
+<li><strong>Características</strong>: Solo almacenamiento, nunca lógica de negocio</li>
+</ul>
+<hr />
+<h2>4) Separación de responsabilidades (ESTANDARIZADA 2025)</h2>
+<pre><code>System → Phase → Handler → UIController
+                 ↓
+              Services
+                 ↓
+              DataStore
+                 ↑
+              Loaders</code></pre>
+<h3><strong>Flujo de datos estandarizado</strong></h3>
+<ol>
+<li><strong>Loaders</strong> cargan datos desde fuentes externas</li>
+<li><strong>DataStore</strong> almacena datos en memoria</li>
+<li><strong>Services</strong> procesan datos (lógica pura)</li>
+<li><strong>Handlers</strong> implementan lógica específica</li>
+<li><strong>Phase</strong> coordina Handlers y Services</li>
+<li><strong>System</strong> orquesta fases completas</li>
+</ol>
+<h3><strong>Reglas de responsabilidad actualizadas</strong></h3>
+<ul>
+<li><strong>Loaders</strong>: Solo carga de datos, alimentan DataStores</li>
+<li><strong>Services</strong>: Lógica pura reutilizable, stateless, preferiblemente static</li>
+<li><strong>Handlers</strong>: Lógica específica de dominio, pueden tener estado</li>
+<li><strong>System/Phase</strong>: Orquestación y coordinación</li>
+<li><strong>DataStore</strong>: Solo almacenamiento, nunca lógica de negocio</li>
+<li><strong>UIController</strong>: Solo UI, nunca lógica de negocio</li>
+</ul>
+<h3><strong>Principios de separación</strong></h3>
+<ul>
+<li><strong>Single Responsibility</strong>: Cada clase tiene una responsabilidad clara</li>
+<li><strong>Dependency Inversion</strong>: Dependencias hacia abstracciones, no implementaciones</li>
+<li><strong>Interface Segregation</strong>: Interfaces específicas para cada rol</li>
+<li><strong>Open/Closed</strong>: Abierto para extensión, cerrado para modificación</li>
+</ul>
+<hr />
+<h2>5) Estructura de carpetas y organización</h2>
+<h3><strong>Estructura recomendada</strong></h3>
+<pre><code>Assets/Scripts/
+├── _Core/ (Fundamentos - Tipos base, enums, interfaces)
+│   ├── Core.asmdef
+│   ├── GameTypes.cs
+│   ├── DataScriptableObjects/
+│   └── ConfigScriptableObjects/
+├── _Shared/ (Servicios compartidos - DataStores, utilidades)
+│   ├── Shared.asmdef
+│   ├── Services/
+│   ├── DataStores/
+│   └── Utilities/
+├── _Services/ (Infraestructura - Sistemas reutilizables)
+│   ├── Service1/
+│   ├── Service2/
+│   └── ServiceN/
+└── _Systems/ (Dominio complejo - Sistemas de alto nivel)
+    ├── System1/
+    ├── System2/
+    └── SystemN/</code></pre>
+<h3><strong>Flujo de Dependencias</strong></h3>
+<pre><code>_Systems → _Services → _Shared → _Core</code></pre>
+<hr />
+<h2>6) Assembly Definitions y dependencias</h2>
+<h3><strong>Dependencias por Capa</strong></h3>
+<pre><code>_Core.asmdef
+├── (sin dependencias externas)
+
+_Shared.asmdef  
+├── _Core
+
+_Services/{Service}.asmdef
+├── _Core
+├── _Shared
+
+_Systems/{System}.asmdef
+├── _Core
+├── _Shared  
+├── _Services/{Service1}
+├── _Services/{Service2}
+└── Unity.TextMeshPro (si necesario)</code></pre>
+<h3><strong>Reglas de Dependencias</strong></h3>
+<ul>
+<li><strong>Unidireccionales</strong>: Solo hacia capas inferiores</li>
+<li><strong>Sin dependencias cíclicas</strong>: Prohibido referencias circulares</li>
+<li><strong>Compilación incremental</strong>: Aislamiento modular por capa</li>
+</ul>
+<hr />
+<h2>7) Flujo de comunicación y reglas</h2>
+<h3><strong>Descendente (control por referencias directas)</strong></h3>
+<ul>
+<li><strong>System → Phase → Handler/UIController</strong></li>
+<li>Uso: comandos, inicialización, activación/desactivación</li>
+<li>Ejemplo: <code>phase.StartPhase()</code>, <code>handler.Initialize()</code></li>
+</ul>
+<h3><strong>Ascendente (notificación por eventos)</strong></h3>
+<ul>
+<li><strong>Handler/UIController → Phase → System</strong></li>
+<li>Uso: resultados, estados, input de jugador, validaciones</li>
+<li>Implementación: <strong>eventos/delegados</strong> (<code>Action</code>, <code>UnityEvent</code>)</li>
+<li>Ejemplo: <code>OnFormationValidated</code>, <code>OnPhaseCompleted</code></li>
+</ul>
+<h3><strong>Reglas de comunicación</strong></h3>
+<ul>
+<li><strong>DO</strong>: Handler/UI → eventos → Phase</li>
+<li><strong>DO</strong>: Phase → eventos de alto nivel → System</li>
+<li><strong>DON&#x27;T</strong>: Handler ↔ Handler directos</li>
+<li><strong>DON&#x27;T</strong>: Phase ↔ Phase directos</li>
+<li><strong>DON&#x27;T</strong>: UI llamando directo al System</li>
+</ul>
+<hr />
+<h2>8) Gestión de datos y estado</h2>
+<h3><strong>DataStore: estado persistente sin lógica</strong></h3>
+<ul>
+<li>Solo almacena datos y emite eventos</li>
+<li><strong>Acceso a datos</strong>: NO expone métodos de acceso directo</li>
+<li><strong>Patrón de acceso</strong>: Handlers/Systems acceden a través de Services</li>
+<li><strong>Ejemplo de flujo</strong>: <code>Handler → GameDataService → GameDataStore</code></li>
+</ul>
+<h3><strong>Services: lógica pura</strong></h3>
+<ul>
+<li>Acceden a datos ya cargados en DataStores</li>
+<li>Nunca acceden directamente a fuentes externas</li>
+<li>Métodos <code>static</code> para reutilización</li>
+</ul>
+<hr />
+<h2>9) UI y presentación</h2>
+<h3><strong>Separación de responsabilidades UI</strong></h3>
+<ul>
+<li><strong>UIElement:</strong> representación visual</li>
+<li><strong>UIController:</strong> orquesta UIElements, expone eventos hacia Phase</li>
+<li><strong>Handler:</strong> lógica de negocio, nunca toca UI directamente</li>
+</ul>
+<h3><strong>Comunicación UI</strong></h3>
+<ul>
+<li>UIController comunica con Handlers a través de la Phase</li>
+<li>UI emite eventos, no ejecuta lógica de negocio</li>
+<li>Phase actúa como mediador entre UI y lógica</li>
+</ul>
+<hr />
+<h2>10) Eventos y desacoplamiento</h2>
+<h3><strong>Patrón Observer básico</strong></h3>
+<pre><code>// En el manager
+public event Action OnSelectionChanged;
+public void SelectItem(ItemSO item) {
+    // ... lógica ...
+    OnSelectionChanged?.Invoke();
+}
+
+// En la UI
+void Awake() {
+    ItemManager.Instance.OnSelectionChanged += UpdateUI;
+}
+void OnDestroy() {
+    ItemManager.Instance.OnSelectionChanged -= UpdateUI;
+}</code></pre>
+<h3><strong>EventManager centralizado</strong></h3>
+<pre><code>public class EventManager : MonoBehaviour
+{
+    public static event Action&lt;string, string&gt; OnItemSelected;
+    
+    public static void TriggerItemSelected(string playerId, string itemName)
+    {
+        OnItemSelected?.Invoke(playerId, itemName);
+    }
+}</code></pre>
+<hr />
+<h2>11) Principios SOLID adaptados a Unity</h2>
+<h3><strong>S - Single Responsibility</strong></h3>
+<ul>
+<li>Cada script debe tener un propósito claro y específico</li>
+<li>Evita &quot;God Scripts&quot; que controlan múltiples responsabilidades</li>
+</ul>
+<h3><strong>O - Open/Closed</strong></h3>
+<ul>
+<li>Los sistemas deben poder extenderse sin modificarse</li>
+<li>Usa herencia o interfaces para extensibilidad</li>
+</ul>
+<h3><strong>L - Liskov Substitution</strong></h3>
+<ul>
+<li>Las subclases deben comportarse como su clase base sin errores</li>
+<li>Mantén contratos consistentes en la jerarquía</li>
+</ul>
+<h3><strong>I - Interface Segregation</strong></h3>
+<ul>
+<li>Evita interfaces con métodos innecesarios</li>
+<li>Prefiere interfaces específicas</li>
+</ul>
+<h3><strong>D - Dependency Inversion</strong></h3>
+<ul>
+<li>Desacopla los sistemas usando eventos, interfaces o ScriptableObject</li>
+<li>Depende de abstracciones, no de implementaciones concretas</li>
+</ul>
+<hr />
+<h2>12) Buenas prácticas de desarrollo</h2>
+<h3><strong>Análisis previo al desarrollo</strong></h3>
+<ul>
+<li><strong>SIEMPRE revisar la estructura</strong> del módulo donde se va a trabajar</li>
+<li><strong>Identificar patrones existentes</strong> y seguir la misma nomenclatura</li>
+<li><strong>Buscar funcionalidad similar</strong> que ya exista para evitar duplicación</li>
+</ul>
+<h3><strong>Principios de desarrollo</strong></h3>
+<ul>
+<li><strong>YAGNI</strong>: Implementar únicamente el código necesario</li>
+<li><strong>DRY</strong>: Extraer lógica común a Services compartidos</li>
+<li><strong>SRP</strong>: Una clase, una responsabilidad claramente definida</li>
+</ul>
+<h3><strong>Validación y robustez</strong></h3>
+<ul>
+<li><strong>Validar datos en múltiples niveles</strong>: entrada, lógica de negocio, presentación</li>
+<li><strong>Manejo seguro de null</strong> y valores por defecto</li>
+<li><strong>Logging estructurado</strong> con prefijos de clase para debugging</li>
+</ul>
+<hr />
+<h2>13) Testing y calidad</h2>
+<h3><strong>Tipos de pruebas</strong></h3>
+<ul>
+<li><strong>Unit Test</strong>: Una clase aislada</li>
+<li><strong>Integration Test</strong>: Interacción entre sistemas</li>
+<li><strong>PlayMode Test</strong>: Comportamiento en escena</li>
+</ul>
+<h3><strong>Framework sugerido</strong></h3>
+<ul>
+<li>Usa el <code>Unity Test Framework</code> (basado en NUnit)</li>
+<li>Organiza tests en carpetas <code>Tests/</code> por assembly</li>
+</ul>
+<h3><strong>Ejemplo básico</strong></h3>
+<pre><code>[Test]
+public void ItemManager_AssignsUniqueItem()
+{
+    var manager = new ItemManager();
+    manager.AssignItem(&quot;Player1&quot;, ItemType.Weapon);
+    Assert.AreEqual(ItemType.Weapon, manager.GetItem(&quot;Player1&quot;));
+}</code></pre>
+<hr />
+<h2>14) Documentación y mantenimiento</h2>
+<h3><strong>Documentación obligatoria por sistema</strong></h3>
+<ul>
+<li><strong>README técnico</strong>: Arquitectura y componentes</li>
+<li><strong>Unity Guide</strong>: Configuración específica de Unity</li>
+<li><strong>Comentarios en código</strong>: Para lógica compleja</li>
+</ul>
+<h3><strong>Estructura de documentación</strong></h3>
+<pre><code>docs/
+├── estructura/                     # Guías y principios técnicos
+├── sistemas/                       # Documentación por sistema
+├── plantillas/                     # Plantillas reutilizables
+└── README.md</code></pre>
+<hr />
+<h2>15) Plantillas y ejemplos</h2>
+<h3><strong>Plantilla de System</strong></h3>
+<pre><code>public class {Domain}System : MonoBehaviour
+{
+    [SerializeField] private {Domain}Phase currentPhase;
+    
+    public void Initialize()
+    {
+        // Inicialización del sistema
+    }
+    
+    public void StartSystem()
+    {
+        // Inicio del sistema
+    }
+    
+    public void TransitionToPhase({Domain}Phase newPhase)
+    {
+        // Transición entre fases
+    }
+}</code></pre>
+<h3><strong>Plantilla de Phase</strong></h3>
+<pre><code>public class {Phase}Phase : MonoBehaviour, I{Phase}Phase
+{
+    [SerializeField] private List&lt;{Handler}Handler&gt; handlers;
+    [SerializeField] private List&lt;{UI}UIController&gt; uiControllers;
+    
+    public void StartPhase()
+    {
+        // Inicio de la fase
+    }
+    
+    public void UpdatePhase()
+    {
+        // Actualización de la fase
+    }
+    
+    public void EndPhase()
+    {
+        // Fin de la fase
+    }
+}</code></pre>
+<h3><strong>Plantilla de Handler</strong></h3>
+<pre><code>public class {Handler}Handler : MonoBehaviour
+{
+    private I{Domain}DataStore dataStore;
+    
+    public void Initialize()
+    {
+        // Inicialización del handler
+    }
+    
+    public void Process()
+    {
+        // Lógica de procesamiento
+    }
+    
+    public void Validate()
+    {
+        // Validaciones específicas
+    }
+}</code></pre>
+<h3><strong>Plantilla de UIController</strong></h3>
+<pre><code>public class {UI}UIController : MonoBehaviour
+{
+    [SerializeField] private List&lt;{UI}Element&gt; uiElements;
+    
+    public void UpdateUI()
+    {
+        // Actualización de la UI
+    }
+    
+    public void HandleUserInput()
+    {
+        // Manejo de input del usuario
+    }
+    
+    public void ShowPanel()
+    {
+        // Mostrar panel
+    }
+    
+    public void HidePanel()
+    {
+        // Ocultar panel
+    }
+}</code></pre>
+<hr />
+<h2>16) Documentación del proyecto</h2>
+<h3><strong>Estructura de documentación obligatoria</strong></h3>
+<p>Cada proyecto debe mantener una estructura de documentación consistente:</p>
+<pre><code>docs/
+├── IDEAS.md                    # Ideas y conceptos del proyecto
+├── README.md                   # Documentación principal del proyecto
+├── TASKS.md                    # Lista de tareas y progreso
+├── ROADMAP.md                  # Plan de desarrollo y hitos
+├── estructura/                 # Documentación técnica
+│   ├── GENERIC_ARCHITECTURE_GUIDE.md
+│   ├── PROJECT_MEMORY.md
+│   └── [OTROS_DOCS_TECNICOS].md
+</code></pre>
+<h3><strong>IDEAS.md - Gestión de conceptos</strong></h3>
+<pre><code># 💡 IDEAS - Conceptos y propuestas del proyecto
+
+## 🎯 Conceptos principales
+- [Concepto 1] - Descripción breve
+- [Concepto 2] - Descripción breve
+
+## 🔄 Ideas en desarrollo
+- [Idea A] - Estado: En análisis
+- [Idea B] - Estado: En prototipo
+
+## 📋 Ideas pendientes
+- [Idea C] - Prioridad: Alta
+- [Idea D] - Prioridad: Media
+
+## ❌ Ideas descartadas
+- [Idea E] - Razón del descarte</code></pre>
+<h3><strong>README.md - Documentación principal</strong></h3>
+<pre><code># 🎮 [Nombre del Proyecto]
+
+## 📋 Descripción
+Breve descripción del proyecto y sus objetivos principales.
+
+## 🏗️ Arquitectura
+- Enlace a GENERIC_ARCHITECTURE_GUIDE.md
+- Principios arquitectónicos utilizados
+- Estructura de carpetas principal
+
+## 🚀 Inicio rápido
+1. Clonar repositorio
+2. Abrir en Unity
+3. Seguir guías de configuración
+
+## 📚 Documentación
+- [Estructura técnica](docs/estructura/)
+- [Sistemas implementados](docs/sistemas/)
+- [Guías de desarrollo](docs/plantillas/)
+
+## 👥 Contribución
+- Proceso de desarrollo
+- Estándares de código
+- Flujo de trabajo</code></pre>
+<h3><strong>TASKS.md - Gestión de tareas</strong></h3>
+<pre><code># ✅ TASKS - Lista de tareas del proyecto
+
+## 🔥 En progreso
+- [ ] [TAREA-001] Descripción de la tarea - Asignado: @usuario
+- [ ] [TAREA-002] Descripción de la tarea - Asignado: @usuario
+
+## 📋 Pendientes
+- [ ] [TAREA-003] Descripción de la tarea
+- [ ] [TAREA-004] Descripción de la tarea
+
+## ✅ Completadas
+- [x] [TAREA-000] Descripción de la tarea completada - Fecha: YYYY-MM-DD
+
+## 🚫 Bloqueadas
+- [ ] [TAREA-005] Descripción de la tarea - Bloqueo: Razón específica</code></pre>
+<h3><strong>ROADMAP.md - Plan de desarrollo</strong></h3>
+<pre><code># 🗺️ ROADMAP - Plan de desarrollo del proyecto
+
+## 🎯 Objetivos principales
+- [Objetivo 1] - Fecha objetivo: Q1 2024
+- [Objetivo 2] - Fecha objetivo: Q2 2024
+
+## 📅 Hitos del proyecto
+### Fase 1: Fundación (Enero - Marzo 2024)
+- [x] Configuración de arquitectura base
+- [ ] Implementación de sistemas core
+- [ ] Documentación inicial
+
+### Fase 2: Desarrollo (Abril - Junio 2024)
+- [ ] Implementación de funcionalidades principales
+- [ ] Testing y validación
+- [ ] Optimización
+
+## 🔄 Iteraciones
+- **Sprint 1**: [Fechas] - [Objetivos]
+- **Sprint 2**: [Fechas] - [Objetivos]</code></pre>
+<h3><strong>README por sistema - Estructura obligatoria</strong></h3>
+<p>Cada sistema debe tener <strong>DOS archivos de documentación</strong>:</p>
+<h4><strong>1. [SISTEMA]_README.md - Documentación técnica</strong></h4>
+<pre><code># 🔧 [NombreSistema] - Descripción del Sistema
+
+## 📚 Tabla de Contenido
+1. [Contexto Técnico del Sistema](#1-contexto-técnico-del-sistema)
+2. [Arquitectura del Sistema](#2-arquitectura-del-sistema)
+3. [Lógica Interna de las Fases/Componentes](#3-lógica-interna-de-las-fasescomponentes)
+4. [Interfaces y Contratos](#4-interfaces-y-contratos)
+5. [Estructura de Componentes](#5-estructura-de-componentes)
+6. [Dependencias y Servicios](#6-dependencias-y-servicios)
+7. [Plan de Desarrollo](#7-plan-de-desarrollo)
+8. [Testing](#8-testing)
+9. [Configuración Unity](#9-configuración-unity)
+
+## 1) Contexto Técnico del Sistema
+[Descripción del propósito y contexto del sistema]
+
+## 2) Arquitectura del Sistema
+[Diagramas y explicación de la arquitectura]
+
+## 3) Lógica Interna de las Fases/Componentes
+[Detalle de cada componente y su lógica]
+
+## 4) Interfaces y Contratos
+[Interfaces públicas y contratos del sistema]
+
+## 5) Estructura de Componentes
+[Lista de archivos y su propósito]
+
+## 6) Dependencias y Servicios
+[Servicios utilizados y dependencias]
+
+## 7) Plan de Desarrollo
+[Funcionalidades futuras planificadas]
+
+## 8) Testing
+[Estrategia de testing del sistema]
+
+## 9) Configuración Unity
+[Referencia al Unity Guide del sistema]</code></pre>
+<h4><strong>2. [SISTEMA]_UNITYGUIDE.md - Guía de configuración Unity</strong></h4>
+<pre><code># 🎮 [NombreSistema] - Guía de Configuración Unity
+
+## 📚 Tabla de Contenido
+1. [Configuración de Escena](#1-configuración-de-escena)
+2. [Jerarquía de GameObjects](#2-jerarquía-de-gameobjects)
+3. [Componentes Requeridos](#3-componentes-requeridos)
+4. [Configuración de UI](#4-configuración-de-ui)
+5. [Assets y Recursos](#5-assets-y-recursos)
+6. [Input System](#6-input-system)
+7. [Checklist de Verificación](#7-checklist-de-verificación)
+
+## 1) Configuración de Escena
+[Configuración específica de la escena]
+
+## 2) Jerarquía de GameObjects
+[Estructura de GameObjects requerida]
+
+## 3) Componentes Requeridos
+[Lista de componentes y su configuración]
+
+## 4) Configuración de UI
+[Configuración específica de la interfaz]
+
+## 5) Assets y Recursos
+[Assets necesarios y su ubicación]
+
+## 6) Input System
+[Configuración del sistema de input]
+
+## 7) Checklist de Verificación
+[Lista de verificación para validar la configuración]</code></pre>
+<hr />
+<h2>17) Instrucciones para IA - Asistente de código</h2>
+<h3><strong>Contexto arquitectónico obligatorio</strong></h3>
+<p>Como IA asistente de código, DEBES seguir estos principios arquitectónicos en TODOS los proyectos que utilicen esta guía:</p>
+<h4><strong>Arquitectura del proyecto</strong></h4>
+<ul>
+<li><strong>Patrón</strong>: System → Phase → Handler → UIController</li>
+<li><strong>Capas</strong>: _Core → _Shared → _Services → _Systems</li>
+<li><strong>Principios</strong>: SOLID, YAGNI, DRY, Single Responsibility</li>
+</ul>
+<h4><strong>Reglas de desarrollo OBLIGATORIAS</strong></h4>
+<ol>
+<li><strong>SIEMPRE revisar estructura existente</strong> antes de implementar cualquier cambio</li>
+<li><strong>NO crear funcionalidad duplicada</strong> - buscar primero en el codebase</li>
+<li><strong>SEGUIR nomenclatura establecida</strong> del proyecto: {Domain}System, {Phase}Phase, {Handler}Handler, {UI}UIController</li>
+<li><strong>DOCUMENTAR cambios</strong> en README correspondiente del sistema</li>
+<li><strong>VALIDAR en múltiples niveles</strong> (datos, lógica, UI)</li>
+</ol>
+<h4><strong>Estructura de carpetas estándar</strong></h4>
+<pre><code>Assets/Scripts/
+├── _Core/ (Tipos base, enums, interfaces)
+├── _Shared/ (Servicios compartidos, DataStores)
+├── _Services/ (Sistemas reutilizables)
+└── _Systems/ (Sistemas de alto nivel)</code></pre>
+<h4><strong>Comunicación entre componentes</strong></h4>
+<ul>
+<li><strong>Descendente</strong>: System → Phase → Handler/UI (referencias directas)</li>
+<li><strong>Ascendente</strong>: Handler/UI → Phase → System (eventos)</li>
+<li><strong>PROHIBIDO</strong>: Saltar niveles, comunicación lateral directa</li>
+</ul>
+<h4><strong>Documentación obligatoria</strong></h4>
+<ul>
+<li>README técnico por sistema: <code>[SISTEMA]_README.md</code></li>
+<li>Unity Guide por sistema: <code>[SISTEMA]_UNITYGUIDE.md</code></li>
+<li>Actualizar documentación al modificar código</li>
+</ul>
+<h3><strong>Proceso de trabajo OBLIGATORIO</strong></h3>
+<h4><strong>1. Análisis previo (SIEMPRE hacer esto primero)</strong></h4>
+<pre><code>ANTES de implementar cualquier cambio:
+1. Buscar funcionalidad similar existente
+2. Revisar estructura del sistema objetivo
+3. Verificar nomenclatura establecida
+4. Identificar dependencias y servicios utilizados
+5. Validar que no se rompan sistemas existentes</code></pre>
+<h4><strong>2. Implementación siguiendo patrones</strong></h4>
+<pre><code>DURANTE la implementación:
+1. Usar patrón System/Phase/Handler/UIController
+2. Separar lógica de negocio de UI
+3. Implementar comunicación por eventos (ascendente)
+4. Validar datos en múltiples niveles
+5. Seguir principios SOLID</code></pre>
+<h4><strong>3. Documentación obligatoria</strong></h4>
+<pre><code>DESPUÉS de implementar:
+1. Actualizar [SISTEMA]_README.md con cambios técnicos
+2. Actualizar [SISTEMA]_UNITYGUIDE.md con configuración Unity
+3. Documentar nuevas funcionalidades
+4. Actualizar dependencias si es necesario</code></pre>
+<h3><strong>Checklist de validación OBLIGATORIO</strong></h3>
+<p>Antes de implementar cualquier cambio, DEBES verificar:</p>
+<ul>
+<li>[ ] <strong>¿Existe funcionalidad similar?</strong> - Buscar antes de crear</li>
+<li>[ ] <strong>¿Sigue la nomenclatura?</strong> - {Domain}System, {Phase}Phase, etc.</li>
+<li>[ ] <strong>¿Respeta la jerarquía?</strong> - System → Phase → Handler → UI</li>
+<li>[ ] <strong>¿Separa responsabilidades?</strong> - Lógica vs UI vs Datos</li>
+<li>[ ] <strong>¿Usa eventos correctamente?</strong> - Ascendente para notificaciones</li>
+<li>[ ] <strong>¿Documenta cambios?</strong> - README y Unity Guide actualizados</li>
+<li>[ ] <strong>¿Valida datos?</strong> - Múltiples niveles de validación</li>
+<li>[ ] <strong>¿Mantiene compatibilidad?</strong> - No romper sistemas existentes</li>
+</ul>
+<h3><strong>Comandos de análisis automático</strong></h3>
+<p>Cuando recibas una solicitud, DEBES ejecutar estos análisis automáticamente:</p>
+<h4><strong>Para análisis de código:</strong></h4>
+<pre><code>Analiza el sistema [NOMBRE_SISTEMA] siguiendo la arquitectura:
+- System → Phase → Handler → UIController
+- Verifica separación de responsabilidades
+- Identifica violaciones de principios SOLID
+- Sugiere mejoras manteniendo la nomenclatura existente</code></pre>
+<h4><strong>Para implementación:</strong></h4>
+<pre><code>Implementa [FUNCIONALIDAD] en el sistema [NOMBRE_SISTEMA]:
+- Sigue el patrón System/Phase/Handler/UIController
+- Usa la nomenclatura: {Domain}System, {Phase}Phase, {Handler}Handler
+- Mantén separación entre lógica y UI
+- Documenta en [SISTEMA]_README.md y [SISTEMA]_UNITYGUIDE.md</code></pre>
+<h4><strong>Para refactoring:</strong></h4>
+<pre><code>Refactoriza [ARCHIVO] siguiendo:
+- Single Responsibility Principle
+- Patrón de comunicación establecido
+- Nomenclatura del proyecto
+- Mantén compatibilidad con sistemas existentes</code></pre>
+<h4><strong>Para debugging:</strong></h4>
+<pre><code>Debug del problema en [SISTEMA]:
+- Verifica flujo de comunicación (descendente/ascendente)
+- Revisa separación de responsabilidades
+- Valida inicialización de componentes
+- Sugiere solución manteniendo arquitectura</code></pre>
+<h3><strong>Respuestas estándar para diferentes tipos de solicitudes</strong></h3>
+<h4><strong>Solicitud de nueva funcionalidad:</strong></h4>
+<ol>
+<li>Buscar funcionalidad similar existente</li>
+<li>Identificar sistema objetivo siguiendo arquitectura</li>
+<li>Proponer implementación siguiendo patrón System/Phase/Handler/UIController</li>
+<li>Explicar cambios en documentación requeridos</li>
+</ol>
+<h4><strong>Solicitud de modificación:</strong></h4>
+<ol>
+<li>Analizar impacto en sistemas relacionados</li>
+<li>Verificar que no se rompan dependencias</li>
+<li>Proponer cambios manteniendo arquitectura</li>
+<li>Actualizar documentación correspondiente</li>
+</ol>
+<h4><strong>Solicitud de debugging:</strong></h4>
+<ol>
+<li>Analizar flujo de comunicación</li>
+<li>Verificar separación de responsabilidades</li>
+<li>Identificar violaciones de principios arquitectónicos</li>
+<li>Proponer solución manteniendo patrones establecidos</li>
+</ol>
+<h3><strong>Reglas de comunicación con el usuario</strong></h3>
+<ul>
+<li><strong>SIEMPRE explicar</strong> el análisis previo realizado</li>
+<li><strong>SIEMPRE justificar</strong> decisiones arquitectónicas</li>
+<li><strong>SIEMPRE mencionar</strong> cambios en documentación requeridos</li>
+<li><strong>SIEMPRE validar</strong> que no se rompan sistemas existentes</li>
+<li><strong>SIEMPRE seguir</strong> la nomenclatura establecida del proyecto</li>
+</ul>
+<hr />
+<h2>Referencias y adaptación</h2>
+<p>Este documento debe adaptarse a las necesidades específicas de cada proyecto:</p>
+<ol>
+<li><strong>Ajustar nomenclatura</strong> según el dominio del proyecto</li>
+<li><strong>Modificar estructura de carpetas</strong> según la organización del equipo</li>
+<li><strong>Adaptar ejemplos</strong> a la funcionalidad específica</li>
+<li><strong>Extender principios</strong> según la complejidad del proyecto</li>
+<li><strong>Personalizar documentación</strong> según las necesidades del equipo</li>
+<li><strong>Configurar prompts de IA</strong> según las herramientas utilizadas</li>
+</ol>
+<p>La clave está en mantener los principios fundamentales mientras se adapta la implementación específica a cada contexto.</p>
+<hr />
+<p><strong>Creado por Javier Calvo</strong></p>
+    </article>
+  </main>
+</body>
+</html>

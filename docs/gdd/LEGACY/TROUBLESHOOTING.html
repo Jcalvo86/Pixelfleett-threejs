@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TROUBLESHOOTING — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">TROUBLESHOOTING</span></nav>
+    <div>
+      <h1>⚓ TROUBLESHOOTING</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Troubleshooting Guide</h1>
+<h2>Slot Type Corruption Issue in Hull Editor</h2>
+<h3>Problem Description</h3>
+<p><strong>Issue</strong>: When creating a hull with a superstructure slot, the information updates correctly in real-time to <code>HullData</code>, but upon pressing the save button, the <code>HullData</code> information is updated and replaced by the data of an empty <code>WeaponSlot</code>.</p>
+<p><strong>Symptoms</strong>:</p>
+<ul>
+<li>Superstructure slots work correctly during real-time editing</li>
+<li>Data appears to transfer correctly to <code>HullData</code> in real-time</li>
+<li>Upon saving, superstructure slot data is corrupted into empty weapon slot data</li>
+<li>The save process overwrites correct data with incorrect data</li>
+</ul>
+<h3>Root Cause Analysis</h3>
+<h4>1. <strong>Inheritance Issue in SlotData System</strong></h4>
+<p>The problem originated from the <code>SlotData</code> class inheritance structure:</p>
+<pre><code>// In SlotData.cs (line 16)
+[SerializeField] private SlotType slotType = SlotType.Weapon; // Default value</code></pre>
+<ul>
+<li><strong><code>SlotData</code></strong> (base class) has a default <code>slotType = SlotType.Weapon</code></li>
+<li><strong><code>SuperstructureSlotData</code></strong> inherits from <code>SlotData</code> but doesn&#x27;t override this field</li>
+<li>When <code>SuperstructureSlotData</code> instances are created, they retain the default <code>SlotType.Weapon</code> value</li>
+</ul>
+<h4>2. <strong>Data Flow Corruption</strong></h4>
+<p>The corruption occurred in the <code>HullEditorManager.CaptureInstalledModulesConfiguration()</code> method:</p>
+<pre><code>// Original problematic code
+ModuleType slotModuleType = slot.SlotType.SlotType switch
+{
+    SlotType.Weapon =&gt; ModuleType.Weapon,
+    SlotType.Superstructure =&gt; ModuleType.Superstructure,
+    SlotType.Object =&gt; ModuleType.Object,
+    _ =&gt; ModuleType.Weapon  // ← This was the problem!
+};</code></pre>
+<ul>
+<li><code>SuperstructureSlotData</code> incorrectly reported <code>SlotType.Weapon</code> due to inheritance</li>
+<li>The switch statement defaulted to <code>ModuleType.Weapon</code></li>
+<li>This caused superstructure slots to be serialized as weapon slots</li>
+</ul>
+<h3>Solution Implementation</h3>
+<h4>1. <strong>Fixed SlotManager.cs - Added Proper Slot Type Management</strong></h4>
+<ul>
+<li><strong>Added <code>using System.Reflection;</code></strong> for reflection access to private fields</li>
+<li><strong>Created <code>SetSlotType()</code> helper method</strong> to safely set the private <code>slotType</code> field:</li>
+</ul>
+<pre><code>/// &lt;summary&gt;
+/// Establece el tipo de slot en un SlotData usando reflexión
+/// &lt;/summary&gt;
+private void SetSlotType(SlotData slotData, SlotType targetSlotType)
+{
+    if (slotData == null) return;
+    
+    try
+    {
+        var slotTypeField = typeof(SlotData).GetField(&quot;slotType&quot;, BindingFlags.NonPublic | BindingFlags.Instance);
+        if (slotTypeField != null)
+        {
+            slotTypeField.SetValue(slotData, targetSlotType);
+            var config = editorManager?.GetConfig();
+            config?.Log($&quot;Set slot type to {targetSlotType} for {slotData.GetType().Name}&quot;, AssetEditorConfig.LogLevel.Info);
+        }
+        else
+        {
+            Debug.LogWarning($&quot;[SlotManager] Could not find slotType field in {slotData.GetType().Name}&quot;);
+        }
+    }
+    catch (System.Exception e)
+    {
+        Debug.LogError($&quot;[SlotManager] Error setting slot type: {e.Message}&quot;);
+    }
+}</code></pre>
+<h4>2. <strong>Modified Slot Creation Process</strong></h4>
+<ul>
+<li><strong>Updated <code>GetSlotTypeData()</code> method</strong> to explicitly set correct slot types:</li>
+<li>Weapon slots: <code>SetSlotType(weaponSlotData, SlotType.Weapon)</code></li>
+<li>Superstructure slots: <code>SetSlotType(superstructureSlotData, SlotType.Superstructure)</code></li>
+<li>Object slots: <code>SetSlotType(objectSlotData, SlotType.Object)</code></li>
+</ul>
+<ul>
+<li><strong>Enhanced <code>AddSlot()</code> method</strong> with verification and correction:</li>
+</ul>
+<pre><code>// Verificar que el slot tenga el tipo correcto
+if (newSlot.SlotType != null)
+{
+    var actualSlotType = newSlot.SlotType.SlotType;
+    Debug.Log($&quot;[SlotManager] Slot {slotId} created with SlotType: {actualSlotType} (expected: {slotType})&quot;);
+    
+    // Si hay una discrepancia, corregirla
+    if (actualSlotType != slotType)
+    {
+        Debug.LogWarning($&quot;[SlotManager] Slot type mismatch detected! Expected: {slotType}, Got: {actualSlotType}. Correcting...&quot;);
+        SetSlotType(newSlot.SlotType, slotType);
+        Debug.Log($&quot;[SlotManager] Corrected slot type to: {newSlot.SlotType.SlotType}&quot;);
+    }
+}</code></pre>
+<h4>3. <strong>Added Initialization Verification</strong></h4>
+<ul>
+<li><strong>Created <code>VerifySlotTypes()</code> method</strong> to ensure default slot types are correct:</li>
+</ul>
+<pre><code>private void VerifySlotTypes()
+{
+    if (weaponSlotType != null &amp;&amp; weaponSlotType.SlotType != SlotType.Weapon)
+    {
+        Debug.LogWarning($&quot;[SlotManager] Weapon slot type has incorrect SlotType: {weaponSlotType.SlotType}. Correcting...&quot;);
+        SetSlotType(weaponSlotType, SlotType.Weapon);
+    }
+    
+    if (superstructureSlotType != null &amp;&amp; superstructureSlotType.SlotType != SlotType.Superstructure)
+    {
+        Debug.LogWarning($&quot;[SlotManager] Superstructure slot type has incorrect SlotType: {superstructureSlotType.SlotType}. Correcting...&quot;);
+        SetSlotType(superstructureSlotType, SlotType.Superstructure);
+    }
+    
+    if (objectSlotType != null &amp;&amp; objectSlotType.SlotType != SlotType.Object)
+    {
+        Debug.LogWarning($&quot;[SlotManager] Object slot type has incorrect SlotType: {objectSlotType.SlotType}. Correcting...&quot;);
+        SetSlotType(objectSlotType, SlotType.Object);
+    }
+}</code></pre>
+<h4>4. <strong>Enhanced HullEditorManager Debugging</strong></h4>
+<ul>
+<li><strong>Added detailed logging</strong> in <code>CaptureInstalledModulesConfiguration()</code>:</li>
+</ul>
+<pre><code>// Debug logging para identificar el problema
+config?.Log($&quot;Slot {slot.SlotId}: SlotType={slotTypeFromSlot}, ModuleType={slotModuleType}, SlotData.Type={slot.SlotType.GetType().Name}&quot;, AssetEditorConfig.LogLevel.Info);
+
+// Verificación adicional para superestructuras
+if (slotTypeFromSlot == SlotType.Superstructure)
+{
+    config?.Log($&quot;SUPERSTRUCTURE SLOT DETECTED: {slot.SlotId} - ModuleType set to {slotModuleType}&quot;, AssetEditorConfig.LogLevel.Info);
+}</code></pre>
+<h3>Files Modified</h3>
+<ol>
+<li><strong><code>Assets/Scripts/AssetEditor/HullEditor/Managers/SlotManager.cs</code></strong></li>
+</ol>
+<ul>
+<li>Added reflection support</li>
+<li>Implemented <code>SetSlotType()</code> helper method</li>
+<li>Enhanced slot creation with type verification</li>
+<li>Added initialization verification</li>
+</ul>
+<ol>
+<li><strong><code>Assets/Scripts/AssetEditor/HullEditor/Managers/HullEditorManager.cs</code></strong></li>
+</ol>
+<ul>
+<li>Enhanced debug logging in save process</li>
+<li>Improved slot type detection logic</li>
+</ul>
+<h3>Prevention Measures</h3>
+<h4>1. <strong>Design Pattern Improvements</strong></h4>
+<ul>
+<li><strong>Single Responsibility Principle</strong>: Each slot type now has explicit responsibility for its type</li>
+<li><strong>Explicit Type Setting</strong>: Slot types are explicitly set during creation, not relying on inheritance defaults</li>
+<li><strong>Verification at Multiple Levels</strong>: Type verification occurs at creation, initialization, and during operations</li>
+</ul>
+<h4>2. <strong>Runtime Validation</strong></h4>
+<ul>
+<li><strong>Type Mismatch Detection</strong>: The system now detects and corrects type mismatches automatically</li>
+<li><strong>Debug Logging</strong>: Comprehensive logging helps identify issues early</li>
+<li><strong>Fallback Correction</strong>: Automatic correction prevents data corruption</li>
+</ul>
+<h4>3. <strong>Code Quality Improvements</strong></h4>
+<ul>
+<li><strong>Reflection Safety</strong>: Safe reflection usage with proper error handling</li>
+<li><strong>Consistent Naming</strong>: Clear variable names and method signatures</li>
+<li><strong>Documentation</strong>: Comprehensive inline documentation for complex operations</li>
+</ul>
+<h3>Testing Results</h3>
+<p><strong>Before Fix</strong>:</p>
+<ul>
+<li>Superstructure slots created with <code>SlotType.Weapon</code> (incorrect)</li>
+<li>Save process corrupted data into weapon slots</li>
+<li>Real-time updates and save process were inconsistent</li>
+</ul>
+<p><strong>After Fix</strong>:</p>
+<ul>
+<li>Superstructure slots created with <code>SlotType.Superstructure</code> (correct)</li>
+<li>Save process preserves correct data</li>
+<li>Real-time updates and save process are now consistent</li>
+<li>Automatic type verification and correction prevents future issues</li>
+</ul>
+<h3>Lessons Learned</h3>
+<ol>
+<li><strong>Inheritance Defaults</strong>: Be cautious with default values in base classes that can affect derived classes</li>
+<li><strong>Type Safety</strong>: Always verify types at runtime, especially when dealing with polymorphic systems</li>
+<li><strong>Reflection Usage</strong>: Use reflection carefully but don&#x27;t avoid it when it&#x27;s the right tool for the job</li>
+<li><strong>Data Consistency</strong>: Ensure that real-time updates and persistent storage use the same data validation logic</li>
+<li><strong>Debug Logging</strong>: Comprehensive logging is crucial for identifying complex data flow issues</li>
+</ol>
+<h3>Future Considerations</h3>
+<ol>
+<li><strong>Unit Tests</strong>: Add unit tests for slot type creation and verification</li>
+<li><strong>Type Validation</strong>: Consider implementing compile-time type validation where possible</li>
+<li><strong>Performance</strong>: Monitor reflection usage performance impact</li>
+<li><strong>Maintenance</strong>: Regular verification that slot types remain correct after asset updates</li>
+</ol>
+    </article>
+  </main>
+</body>
+</html>

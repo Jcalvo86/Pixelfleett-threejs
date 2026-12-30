@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaisermarine — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#armadas">Armadas</a> <span class="sep">/</span> <span class="current">Kaisermarine</span></nav>
+    <div>
+      <h1>⚓ Kaisermarine</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p>Marina del Káiser</p>
+<p><strong>“El orden nace del abismo.”</strong></p>
+<p>Heredera de un imperio caído bajo las aguas, la Kaisermarine emergió como una teocracia tecnocrática que rinde culto al conocimiento antiguo y a las máquinas sumergidas. Sus ciudades flotantes son fortalezas góticas de acero oscuro, y sus barcos, templos móviles comandados por estrategas educados en las crónicas del Diluvio. Creen que la Gran Inundación fue un castigo por el caos humano y buscan imponer un nuevo orden racionalista sobre las olas.</p>
+<blockquote>Su ingeniería es temida, sus rituales mecánicos, incomprensibles. Todo movimiento está predicho, todo disparo calculado. En las profundidades, ya diseñan el próximo cataclismo.</blockquote>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td>Filosofía</td><td>Dominación a través del orden, la superioridad tecnológica y el fatalismo mitológico.</td></tr>
+<tr><td>Estrategia</td><td>Precisión implacable, fuego concentrado y despliegues meticulosamente calculados.</td></tr>
+<tr><td>Actitud</td><td>Fría, disciplinada, con una obsesión por la perfección y el legado eterno.</td></tr>
+<tr><td>Estética</td><td>Simetría brutalista, nombres que evocan titanes y monstruos griegos.</td></tr>
+</tbody></table>
+<p>Alemania, tras perder gran parte de su territorio norte, reconstruyó su poder desde las montañas bávaras y los fiordos industriales de Noruega, ahora fortificados y conectados por estructuras oceánicas.</p>
+<p>Su líder, <strong>Archimandrita Stahlgeist</strong>, emergió como símbolo de orden y reconstrucción, convirtiendo la ingeniería en ideología.</p>
+<p><strong>Fuerza</strong>: Megaestructuras navales y maquinaria gigante.</p>
+<p><strong>Territorio</strong>: Alpes, escandinavia sumergida, cordillera marina artificial.</p>
+<h2>KAISERMARINE — _La Piedra Bajo el Agua_</h2>
+<p>Cuando el mar tragó Berlín, no hubo llanto, solo un silencio amargo. El norte se hundió con sus puertos, sus fábricas, sus plazas imperiales. El agua no solo ahogó ciudades: borró la memoria de un pueblo que llevaba generaciones construyendo sobre la disciplina, la industria y el orgullo. Pero Alemania no desapareció. Se replegó. Y desde la roca fría de los Alpes, volvió a levantarse.</p>
+<p>El Káiser, un hombre de voz grave y mirada de mármol, emergió de la historia como si el tiempo le hubiese estado esperando. Bajo su bandera —negra, roja y dorada, cruzada por engranajes de hierro— comenzaron a tallar de nuevo: túneles, muros, astilleros, no de acero, sino de <strong>piedra</strong>. Un imperio subterráneo que no podía ser arrastrado por la marea.</p>
+<p>No hablaron de reconstruir. Hablaron de <strong>fortificar</strong>.</p>
+<p>No hablaron de salvar al mundo. Hablaron de <strong>sobrevivirle</strong>.</p>
+<p>Y cuando su primera nave descendió desde los montes como una aguja negra, los demás comprendieron: Alemania no había caído. Solo se había endurecido.</p>
+<h3><strong>Barcos – Metales, minerales y formaciones geológicas</strong></h3>
+<p>Símbolos de fuerza inquebrantable y dominio del mundo físico. Representan la ingeniería monumental y la firmeza de sus estructuras alpinas.</p>
+<p>→ _Granit, Eisen, Basalt, Obsidian, Eisenhorn, Schiefer, Kobalt, Quarz, Granit, Basalt, Titan, Obsidian, Eisen, Erzberg, Gebirge</p>
+<h3><strong>Armas – Designaciones técnicas con tono militar</strong></h3>
+<p>Evocan la precisión y complejidad germana, con una mezcla de códigos industriales y nombres funcionales con peso técnico.</p>
+<p>→ _SK-12, 8.8 Flakstahl, KRW-17, Bergkanone, K1 Kanone, SK-3 Geschütz, D-24 Flak, Eisenfaust 8cm, V12 Reißer, Sturmlanze-92, Scharfschütz M5, Panzerfaust-7, Höllenfeuer L1, Blitzmodul X</p>
+<h3><strong>Aviones – Dioses y criaturas mitológicas germánicas</strong></h3>
+<p>Imponentes, místicos y atemorizantes. Cada nombre invoca terror o respeto, y carga con el peso simbólico del mito nórdico.</p>
+<p>→ _Wotan, Fenrir, Valkyrie, Midgard, Sleipnir, Hades, Perun, Helios, Odin, Thor, Fenrir, Jormungandr, Surtur</p>
+<table><thead><tr><th>Avión real Luftwaffe</th><th>Rol principal</th><th>Nombre estilizado Kaisermarine</th><th></th></tr></thead><tbody>
+<tr><td><strong>Messerschmitt Bf 109</strong></td><td>Caza principal</td><td><strong>Wotan Wt 140</strong></td><td></td></tr>
+<tr><td><strong>Focke-Wulf Fw 190</strong></td><td>Caza versátil / ataque a tierra</td><td><strong>Fenrir Fr 901</strong></td><td></td></tr>
+<tr><td><strong>Messerschmitt Me 262</strong></td><td>Jet interceptor</td><td><strong>Sleipnir Jet-1</strong></td><td></td></tr>
+<tr><td><strong>Dornier Do 17</strong></td><td>Bombardero ligero</td><td><strong>Valkyrie Va 71</strong></td><td></td></tr>
+<tr><td><strong>Heinkel He 111</strong></td><td>Bombardero medio</td><td><strong>Midgard Mi 101</strong></td><td></td></tr>
+<tr><td><strong>Junkers Ju 88</strong></td><td>Bombardero rápido multifunción</td><td><strong>Jormungandr Jo 88</strong></td><td></td></tr>
+<tr><td><strong>Junkers Ju 87 “Stuka”</strong></td><td>Bombardeo en picado / terror</td><td><strong>Surtur Jo 78</strong></td><td></td></tr>
+<tr><td><strong>Arado Ar 234</strong></td><td>Bombardero a reacción</td><td><strong>Odin Od 345</strong></td><td></td></tr>
+<tr><td><strong>Messerschmitt Bf 110</strong></td><td>Caza pesado / escolta</td><td><strong>Thor Wt 150</strong></td><td></td></tr>
+<tr><td><strong>Heinkel He 219</strong></td><td>Caza nocturno</td><td><strong>Midgard Mi 109</strong></td><td></td></tr>
+</tbody></table>
+    </article>
+  </main>
+</body>
+</html>

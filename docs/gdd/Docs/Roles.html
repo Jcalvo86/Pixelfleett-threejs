@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roles — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#docs">Docs</a> <span class="sep">/</span> <span class="current">Roles</span></nav>
+    <div>
+      <h1>⚓ Roles</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>KAM (The Client Interface)</h1>
+<h2>1. Visión General del Rol</h2>
+<p>El KAM actúa como el Vigilante del Mercado. Su objetivo no es producir código ni diseño, sino asegurar la viabilidad económica del proyecto y gestionar la relación con el cliente externo. Es el único que ve las amenazas externas antes de que se conviertan en tickets del backlog.</p>
+<hr />
+<h2>2. Interfaz Técnica (La App del KAM)</h2>
+<p>Su pantalla funciona como una Terminal de Inteligencia de Mercado:</p>
+<ul>
+<li><strong>Radar de Requerimientos:</strong> Un área circular donde aparecen puntos (señales). Cada punto es una interacción potencial del cliente (Nueva Feature, Cambio de Alcance, Felicitación o Queja).</li>
+<li><strong>Gestor de Presupuesto:</strong> Una barra de salud financiera que baja constantemente (costo de oficina) y sube cuando se completan tareas con éxito.</li>
+<li><strong>Canal de &quot;Feedback&quot; Directo:</strong> Una lista de logs que muestra el nivel de satisfacción del cliente en tiempo real.</li>
+</ul>
+<hr />
+<h2>3. Mecánicas de Juego e Interacciones</h2>
+<h3>A. Flujo de Tareas (KAM → PO)</h3>
+<ul>
+<li><strong>Identificación:</strong> El KAM ve un punto en su radar y debe pulsar sobre él para &quot;decodificarlo&quot;.</li>
+<li><strong>Transferencia:</strong> Una vez identificado (ej: &quot;Bug de Seguridad&quot;), el KAM debe arrastrar el ticket hacia el área del Product Owner.</li>
+<li><strong>Voz:</strong> El KAM debe gritar: <em>&quot;¡PO, acaba de entrar un cambio de última hora, el cliente lo quiere para hoy!&quot;</em>.</li>
+</ul>
+<h3>B. El Recurso del Presupuesto (KAM ↔ Scrum Master)</h3>
+<ul>
+<li>El presupuesto es el &quot;combustible&quot; del juego. Si llega a cero, la empresa quiebra (Game Over).</li>
+<li>El KAM puede &quot;inyectar&quot; presupuesto a áreas específicas para acelerar procesos, pero a costa de aumentar el estrés del equipo (monitoreado por el Scrum Master).</li>
+</ul>
+<h3>C. Validación de Entrega (Equipo → KAM)</h3>
+<ul>
+<li>Cuando el QA hace un &quot;Deploy&quot;, el KAM recibe una notificación inmediata del éxito o fracaso ante el cliente.</li>
+<li>Si el deploy es exitoso, el KAM debe realizar un gesto de &quot;Cierre de Venta&quot; para transformar ese deploy en dinero (presupuesto) para el equipo.</li>
+</ul>
+<hr />
+<h2>4. Dinámicas de Crisis (Obstáculos)</h2>
+<table><thead><tr><th>Crisis</th><th>Efecto en el Juego</th><th>Acción del KAM</th></tr></thead><tbody>
+<tr><td><strong>Spam del Cliente</strong></td><td>El radar se llena de señales falsas o ruido visual.</td><td>Debe filtrar manualmente para encontrar las tareas reales.</td></tr>
+<tr><td><strong>Amenaza de Churn</strong></td><td>El cliente amenaza con irse, congelando los botones de los desarrolladores.</td><td>Debe realizar un minijuego de &quot;Negociación&quot; (sincronizar diales de voz) para calmar la situación.</td></tr>
+<tr><td><strong>Cambio de Prioridad</strong></td><td>El KAM debe cancelar una tarea que ya estaba en proceso.</td><td>Genera un &quot;desperdicio de recursos&quot; que el equipo siente como una pérdida de tiempo/energía.</td></tr>
+</tbody></table>
+<hr />
+<h2>5. El &quot;Ok Verbal&quot; Final</h2>
+<p>En la entrega final del Sprint, el QA puede tener el código listo y el PO puede haber validado la funcionalidad, pero el botón de &quot;Launch&quot; solo se activa cuando el KAM da su &quot;Check Comercial&quot; en la app tras confirmar por voz: <em>&quot;¡Contrato firmado, lancen el producto!&quot;</em>.</p>
+    </article>
+  </main>
+</body>
+</html>

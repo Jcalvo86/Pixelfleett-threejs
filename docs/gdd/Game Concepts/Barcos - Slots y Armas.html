@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barcos   Slots y Armas — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#game-concepts">Game Concepts</a> <span class="sep">/</span> <span class="current">Barcos   Slots y Armas</span></nav>
+    <div>
+      <h1>⚓ Barcos   Slots y Armas</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Slots y Armas de Barcos</h1>
+<p>Esta documentación detalla los tipos de armas disponibles en el juego y la lógica detrás de su clasificación, lo que permite determinar qué tipo de arma se puede equipar en cada <strong>Slot</strong> de los barcos.</p>
+<h2>Nomenclatura de Archivos de Armas</h2>
+<p>Dentro de la carpeta <code>Armas</code>, los documentos siguen un estándar de nomenclatura basado en prefijos para facilitar su identificación y asignación a los diferentes slots de los barcos. El formato general es:</p>
+<p><code>[Categoría/Slot] [Facción] - [Nombre del Arma] ([Especificación Técnica/Calibre])</code></p>
+<p><em>Ejemplo: <code>AS LAC - 8&#x27; Blowhammer (8&#x27; 55cal)</code></em></p>
+<h2>Categorías de Armas (Prefijos)</h2>
+<p>Estos prefijos definen el propósito del arma y, por consiguiente, el tamaño del Slot necesario en el barco para poder equiparla.</p>
+<h3>1. Anti Aéreo</h3>
+<ul>
+<li><strong>[[Anti-Air Heavy]]:</strong> Cañones antiaéreos de mayor calibre y rango (ej. 40mm Bofors, 75mm). Diseñados para formar barreras de fuego a media distancia contra la aviación enemiga.</li>
+<li><strong>[[Anti-Air Light]]:</strong> Ametralladoras y cañones ligeros de fuego rápido (ej. 20mm Oerlikon, 13mm). Enfocados en la defensa puntual y cercana frente a aeronaves que logran penetrar la primera línea defensiva.</li>
+</ul>
+<h3>2. Artillería (Fuego de Superficie)</h3>
+<ul>
+<li><strong>[[Artillería Capital]]:</strong> Los cañones más grandes y devastadores (ej. 460mm Yamato, 16&quot; Hellbore). Reservados exclusivamente para los acorazados más grandes. Tienen cadencia lenta pero daño e impacto masivos.</li>
+<li><strong>[[Artillería Pesada]]:</strong> Cañones de alto calibre (ej. 14&quot;, 16&quot; Blowhammer o 356mm). Suelen ser la batería principal de los acorazados estándar y algunos cruceros de batalla.</li>
+<li><strong>[[Artillería Secundaria]]:</strong> Cañones de calibre medio (ej. 6&quot; a 8&quot;, o 152mm a 203mm). Esta categoría incluye el armamento principal de los Cruceros Pesados y Ligeros, así como las baterías auxiliares (secundarias) instaladas a los costados de los inmensos acorazados.</li>
+<li><strong>[[Artillería Ligera]]:</strong> Cañones de menor calibre o multipropósito (ej. 100mm, 127mm o 5&quot;). Funcionan típicamente como la batería principal de los destructores (DD) y como armamento defensivo o secundario en naves más grandes.</li>
+</ul>
+<h3>3. Armamento Especial</h3>
+<ul>
+<li><strong>[[Torpedos]]:</strong> Tubos lanzatorpedos. Armamento antibuque de gran potencia que viaja por debajo de la línea de flotación. Utilizados mayormente por destructores y algunos cruceros (ej. Type 93 Long Lance).</li>
+<li><strong>[[Cargas de Profundidad]]:</strong> Armamento antisubmarino indispensable (ej. Hedgehog, K-gun). Lanzan explosivos al agua para detonar por presión o proximidad y hundir submarinos enemigos.</li>
+</ul>
+<h2>Lógica y Jerarquía de Asignación en los Barcos</h2>
+<p>La asignación de armas en los barcos funciona bajo un sistema de <strong>Jerarquía de Tamaños</strong>. Un slot diseñado para soportar un arma de cierta categoría (y por ende de gran peso/volumen) será capaz de instalar cualquier arma defensiva o de ataque de categorías inferiores.</p>
+<p>La regla de compatibilidad fluye en orden descendente, de la siguiente manera:</p>
+<ul>
+<li><strong>Slot AC (Artillería Capital):</strong> Puede equipar armas AC, AH, AS, AL, AAH y AAL.</li>
+<li><strong>Slot AH (Artillería Pesada):</strong> Puede equipar armas AH, AS, AL, AAH y AAL.</li>
+<li><strong>Slot AS (Artillería Secundaria):</strong> Puede equipar armas AS, AL, AAH y AAL.</li>
+<li><strong>Slot AL (Artillería Ligera):</strong> Puede equipar armas <strong>AL</strong>, <strong>AAH</strong> y <strong>AAL</strong>.</li>
+<li><strong>Slot AAH (Anti Aéreo Pesado):</strong> Puede equipar armas <strong>AAH</strong> y <strong>AAL</strong>.</li>
+<li><strong>Slot AAL (Anti Aéreo Liviano):</strong> Puede equipar de forma exclusiva armas <strong>AAL</strong>.</li>
+</ul>
+<p><em>(Nota: Los Torpedos <code>TRP</code> y Cargas de Profundidad <code>DC</code> operan usualmente como slots especializados e independientes de esta jerarquía, debido a que requieren infraestructura dedicada bajo la cubierta o bordes para raíles).</em></p>
+<p>Esta jerarquía junto con la agrupación en carpetas (Rol -&gt; Facción -&gt; Nombre -&gt; Detalles) permite que el sistema de customización sea tremendamente flexible y realista, abriendo la puerta a que un jugador sacrifique por ejemplo un cañón ligero para tener más defensas antiaéreas si la misión lo requiere.</p>
+<h2>Tabla de Pesos Estimados por Categoría</h2>
+<p>Basándonos en el catálogo actual de armamento, se establecen los siguientes rangos de pesos aproximados para tener una idea de la capacidad que necesita cada tipo de Slot en un navío. Aunque el sistema se fije en prefijos (AAL, AS, etc.) más que en el número exacto para equiparlo, esta tabla sirve como referencia del &quot;costo en peso&quot; que añade cada pieza.</p>
+<table><thead><tr><th>Categoría</th><th>Nombre</th><th>Rango de Peso Estimado</th><th>Ejemplos del juego</th></tr></thead><tbody>
+<tr><td><strong>AAL</strong></td><td>Anti Aéreo Liviano</td><td><strong>1 t - 2 t</strong></td><td>Oerlikon 20mm (2t), 13mm Type 93 (1t)</td></tr>
+<tr><td><strong>AAH</strong></td><td>Anti Aéreo Pesado</td><td><strong>2 t - 10 t</strong></td><td>Bofors 40mm (5t), WaveBreaker 5&quot; 25cal (10t)</td></tr>
+<tr><td><strong>DC</strong></td><td>Cargas de Profundidad</td><td><strong>2 t - 5 t</strong></td><td>Hedgehog (5t), K-gun (3t)</td></tr>
+<tr><td><strong>TRP</strong></td><td>Torpedos</td><td><strong>5 t - 15 t</strong></td><td>Mk15 (5t), Long Lance (15t)</td></tr>
+<tr><td><strong>AL</strong></td><td>Artillería Ligera</td><td><strong>15 t - 20 t</strong></td><td>Ripshot 5&quot; (18t), Montaje 127mm (20t)</td></tr>
+<tr><td><strong>AS</strong></td><td>Artillería Secundaria</td><td><strong>25 t - 45 t</strong></td><td>6&quot; Blowhammer (25t), Makko 203mm (40t)</td></tr>
+<tr><td><strong>AC</strong></td><td>Artillería Capital</td><td><strong>70 t - 250 t</strong></td><td>Yamato 460mm (250t)</td></tr>
+<tr><td><strong>AH</strong></td><td>Artillería Pesada</td><td><strong>110 t - 160 t</strong></td><td>14&quot; Blowhammer (110t), 16&quot; Blowhammer (160t)</td></tr>
+</tbody></table>
+<p><em>Nota: La categoría &quot;AC&quot; tiene una variación gigantesca porque incluye cañones ultra-pesados y excepcionales, mientras que algunos registros de &quot;AH&quot; e incluso &quot;AC&quot; pueden solaparse dependiendo de si se contemplan armazones viejos o torretas dobles vs triples.</em></p>
+    </article>
+  </main>
+</body>
+</html>

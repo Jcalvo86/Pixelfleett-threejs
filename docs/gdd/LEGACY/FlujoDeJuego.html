@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlujoDeJuego — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">FlujoDeJuego</span></nav>
+    <div>
+      <h1>⚓ FlujoDeJuego</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Flujo de Juego - Secuencia de Batalla</h1>
+<h2>Descripción General</h2>
+<p>Este documento describe el flujo principal del juego durante una secuencia de batalla/misión en PixelFleet TD. La secuencia sigue un patrón específico que combina la gestión estratégica de la flota con rondas de combate táctico.</p>
+<h2>Secuencia Principal</h2>
+<h3>1. Carga de Misión</h3>
+<ul>
+<li>Cargar información de la flota enemiga</li>
+<li>Cargar parámetros y objetivos de la misión</li>
+<li>Inicializar LevelManager con datos de la misión</li>
+<li>Configurar condiciones específicas y requisitos de victoria</li>
+</ul>
+<h3>2. Despliegue de Flota del Jugador</h3>
+<ul>
+<li>Cargar la flota seleccionada por el jugador</li>
+<li>Posicionar barcos en el área de batalla designada</li>
+<li>Inicializar estados y sistemas de los barcos</li>
+</ul>
+<h3>3. Preparación del Modo Combate</h3>
+<ul>
+<li>Entrar en modo de configuración simplificada de flota</li>
+<li>Permitir a los jugadores ajustar configuraciones para la siguiente ronda</li>
+<li>Las opciones de configuración pueden incluir:</li>
+<li>Ajustes de formación</li>
+<li>Configuración de armamento</li>
+<li>Distribución de energía</li>
+<li>Asignación de habilidades especiales</li>
+</ul>
+<h3>4. Inicio de Ronda</h3>
+<ul>
+<li>Generar oleada de enemigos</li>
+<li>Inicializar parámetros específicos de la oleada</li>
+<li>Configurar temporizadores y condiciones de la ronda</li>
+</ul>
+<h3>5. Fase de Juego</h3>
+<ul>
+<li>Período de interacción activa del jugador</li>
+<li>Mecánicas principales de juego:</li>
+<li>Movimiento y posicionamiento de barcos</li>
+<li>Sistemas de combate y armas</li>
+<li>Uso de habilidades especiales</li>
+<li>Comportamiento de la IA enemiga</li>
+<li>Gestión de recursos</li>
+</ul>
+<h3>6. Fin de Ronda</h3>
+<ul>
+<li>Evaluar estado de la flota:</li>
+<li>Evaluación de salud y daño de los barcos</li>
+<li>Cálculo de consumo de recursos</li>
+<li>Cumplimiento de objetivos de la ronda</li>
+<li>Actualizar progreso de la misión</li>
+</ul>
+<h3>7. Secuencia de Bucle</h3>
+<ul>
+<li>Volver al paso 3 (Preparación del Modo Combate)</li>
+<li>Continuar el bucle hasta que se cumplan las condiciones de finalización</li>
+<li>Seguimiento del progreso general de la misión</li>
+</ul>
+<h3>8. Resolución de Misión</h3>
+<ul>
+<li>Evaluar condiciones de victoria/derrota</li>
+<li>Mostrar resultados de la misión</li>
+<li>Otorgar recompensas/penalizaciones</li>
+<li>Actualizar progresión del jugador</li>
+</ul>
+<h2>Diagrama de Flujo de Estados</h2>
+<pre><code>stateDiagram-v2
+    [*] --&gt; CargaMision
+    CargaMision --&gt; DespliegueFlota
+    DespliegueFlota --&gt; PrepCombate
+    PrepCombate --&gt; InicioRonda
+    InicioRonda --&gt; FaseJuego
+    FaseJuego --&gt; FinRonda
+    FinRonda --&gt; RevisionMision
+    RevisionMision --&gt; PrepCombate: Misión Continúa
+    RevisionMision --&gt; ResolucionMision: Misión Completa
+    ResolucionMision --&gt; [*]</code></pre>
+<h2>Consideraciones de Implementación</h2>
+<ul>
+<li>Cada fase debe estar claramente separada para mantener la modularidad del código</li>
+<li>Las transiciones de estado deben gestionarse mediante una máquina de estados robusta</li>
+<li>Se deben utilizar eventos y callbacks para manejar las transiciones de fase</li>
+<li>La persistencia de datos entre rondas debe gestionarse cuidadosamente</li>
+<li>Los estados de la UI deben reflejar la fase actual del juego</li>
+<li>Manejo de errores para transiciones de estado inesperadas</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

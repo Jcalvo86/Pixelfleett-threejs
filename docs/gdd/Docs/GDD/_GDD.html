@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> GDD — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../../index.html">GDD</a> <span class="sep">/</span> <a href="../../index.html#docs">Docs</a> <span class="sep">/</span> <span>GDD</span> <span class="sep">/</span> <span class="current"> GDD</span></nav>
+    <div>
+      <h1>⚓  GDD</h1>
+    </div>
+    <nav>
+      <a href="../../index.html">← Índice GDD</a>
+      <a href="../../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Game Design Document (GDD): Estrategia Naval Modular Dieselpunk</h1>
+<h2>1. Información General</h2>
+<p><strong>Nombre del juego (tentativo):</strong> <em>Fleet Under Fire: Modular Command</em></p>
+<p><strong>Género:</strong> Estrategia en tiempo real / Tower Defense naval</p>
+<p><strong>Ambientación:</strong> Guerra naval dieselpunk ficticia, con influencias tecnológicas de la Segunda Guerra Mundial y estética retrofuturista.</p>
+<p><strong>Plataformas:</strong> PC (inicial), posible port a consola y móvil</p>
+<p><strong>Público objetivo:</strong> Jugadores de estrategia, historia alternativa y fanáticos del diseño táctico militar.</p>
+<hr />
+<h2>📚 Referencias Cruzadas</h2>
+<ul>
+<li>Para la arquitectura técnica, buenas prácticas y sistemas, consulta:</li>
+<li><a href="./ARCHITECTURE_AND_PRACTICES.html"><code>ARCHITECTURE_AND_PRACTICES.md</code></a></li>
+<li><a href="./ROADMAP.html"><code>ROADMAP.md</code></a></li>
+<li><a href="./SYSTEMS_AND_FLOWS.html"><code>SYSTEMS_AND_FLOWS.md</code></a></li>
+</ul>
+<p>El GDD se mantiene como documento de visión y diseño de juego. La documentación técnica está centralizada en los archivos anteriores.</p>
+<hr />
+<h2>2. Concepto Principal</h2>
+<p>El jugador asume el rol de un almirante que debe configurar y desplegar una flota de barcos modulares para resistir oleadas de ataques aéreos y navales. Cada barco puede ser personalizado en base a su casco, superestructuras y artillería, permitiendo estrategias tácticas diversas.</p>
+<hr />
+<h2>3. Mecánicas de Juego</h2>
+<h3>3.1 Construcción de Barcos</h3>
+<ul>
+<li><strong>Cascos (<code>Hull Resource</code>):</strong> Definen la base del barco. Cada casco tiene:</li>
+<li>PV (vida), velocidad, espacios de superestructura y espacios de artillería</li>
+<li>Bonificaciones pasivas según clase</li>
+<li>Sistema de slots para módulos (<code>SlotData</code>)</li>
+</ul>
+<ul>
+<li><strong>Superestructuras (<code>Superstructure Resource</code>):</strong> Módulos colocados en posiciones fijas</li>
+<li>Slots específicos (<code>SuperstructureSlotData</code>)</li>
+<li>Bonificaciones pasivas</li>
+<li>Compatibilidad con tipos de armas</li>
+</ul>
+<ul>
+<li><strong>Artillería (<code>Weapon Resource</code>):</strong> Módulos de ataque</li>
+<li>Slots específicos (<code>WeaponSlotData</code>)</li>
+<li>Sistema de daño y efectos</li>
+<li>Clasificación por tipo y tamaño</li>
+</ul>
+<h3>3.2 Oleadas de Ataque</h3>
+<ul>
+<li><strong>Sistema de Oleadas:</strong></li>
+<li>Configuración por misión (<code>MissionData</code>)</li>
+<li>Patrones de spawn dinámicos</li>
+<li>Dificultad progresiva</li>
+</ul>
+<ul>
+<li><strong>Tipos de Enemigos:</strong></li>
+<li>Aéreos: bombarderos, cazas, kamikazes</li>
+<li>Navales: torpederas, destructores, submarinos</li>
+<li>Comportamientos específicos por tipo</li>
+</ul>
+<h3>3.3 Recursos y Gestión</h3>
+<ul>
+<li><strong>Sistema de Energía:</strong></li>
+<li>Generación por módulos</li>
+<li>Consumo en habilidades</li>
+<li>Balance dinámico</li>
+</ul>
+<ul>
+<li><strong>Gestión de Tripulación:</strong></li>
+<li>Asignación en tiempo real</li>
+<li>Especialización por áreas</li>
+<li>Sistema de moral y eficiencia</li>
+</ul>
+<h3>3.4 Personalización y Progreso</h3>
+<ul>
+<li><strong>Sistema de Progresión:</strong></li>
+<li>Desbloqueo de módulos</li>
+<li>Mejoras de barcos</li>
+<li>Logros y recompensas</li>
+</ul>
+<ul>
+<li><strong>Guardado de Configuraciones:</strong></li>
+<li>Templates de barcos</li>
+<li>Configuraciones de flota</li>
+<li>Perfiles de jugador</li>
+</ul>
+<hr />
+<h2>4. Sistema Modular Jerárquico</h2>
+<h3>4.1 Cascos disponibles</h3>
+<p>A definir</p>
+<h3>4.2 Superestructuras</h3>
+<p>Cada superestructura tiene:</p>
+<ul>
+<li>Tamaño requerido (Pequeño, Mediano, Grande)</li>
+<li>Posición en el barco (Proa, Centro, Popa)</li>
+<li>Espacios para artillería (0-2)</li>
+<li>Bonificación</li>
+</ul>
+<p>Ejemplos implementados:</p>
+<ul>
+<li><strong>Puente Mikura</strong> (Proa, Pequeño): +10% precisión cargas ASW</li>
+<li><strong>Radar Tipo 22</strong> (Centro, Mediano): +15% detección aérea</li>
+<li><strong>Dirección de tiro Yamato</strong> (Centro, Grande): Daño sincronizado</li>
+</ul>
+<h3>4.3 Artillería</h3>
+<p>Cada arma tiene:</p>
+<ul>
+<li>Tipo (AA, superficie, ASW, torpedo)</li>
+<li>Daño, alcance, tiempo de recarga</li>
+<li>Eficiencia (DPS)</li>
+<li>Tamaño (Pequeño, Mediano, Grande, Muy grande)</li>
+</ul>
+<hr />
+<h2>5. Implementación Técnica</h2>
+<h3>5.1 Estructura de Escenas</h3>
+<pre><code>📂 Systems/
+ ├── Main/             # Menú principal y punto de entrada
+ ├── AssetEditor/      # Sistema de construcción modular
+ ├── MissionSelect/    # Selección de misiones
+ ├── FleetBuilder/     # Organización de flota
+ └── Combat/           # Sistema de oleadas y combate</code></pre>
+<h3>5.2 Arquitectura Core</h3>
+<pre><code>📂 Systems/
+ ├── AssetEditor/      # Sistema de construcción
+ │   ├── ShipEditor/
+ │   ├── HullEditor/
+ │   └── ...
+ ├── Combat/           # Sistema de combate
+ │   ├── WaveManager.gd
+ │   └── CombatController.gd
+ ├── Shared/           # Servicios compartidos
+ │   ├── HexGridService.gd
+ │   └── FleetPlacementService.gd</code></pre>
+<h3>5.3 Sistemas de Datos</h3>
+<ul>
+<li><strong>Resources (.tres):</strong></li>
+<li><code>HullData</code>: Configuración de cascos</li>
+<li><code>WeaponResource</code>: Datos de módulos</li>
+<li><code>MissionResource</code>: Configuración de misiones</li>
+</ul>
+<ul>
+<li><strong>Runtime Data:</strong></li>
+<li><code>GameStateManager</code>: Estado global (Autoload)</li>
+<li><code>InventorySystem</code>: Gestión de recursos</li>
+</ul>
+<h3>5.4 Sistemas de UI</h3>
+<ul>
+<li><strong>Menús Principales:</strong></li>
+<li>Navegación modular</li>
+<li>Sistema de tooltips</li>
+<li>Feedback visual</li>
+</ul>
+<ul>
+<li><strong>Editor de Barcos:</strong></li>
+<li>Grid de construcción</li>
+<li>Validación en tiempo real</li>
+<li>Preview de cambios</li>
+</ul>
+<ul>
+<li><strong>HUD de Combate:</strong></li>
+<li>Información táctica</li>
+<li>Estado de unidades</li>
+<li>Alertas y notificaciones</li>
+</ul>
+<hr />
+<h2>6. Progresión y Rejugabilidad</h2>
+<ul>
+<li><strong>Sistema de Campaña:</strong></li>
+<li>Misiones progresivas</li>
+<li>Eventos especiales</li>
+<li>Desbloqueos graduales</li>
+</ul>
+<ul>
+<li><strong>Modo Infinito:</strong></li>
+<li>Oleadas procedurales</li>
+<li>Sistema de puntuación</li>
+<li>Rankings globales</li>
+</ul>
+<ul>
+<li><strong>Contenido Desbloqueable:</strong></li>
+<li>Módulos especiales</li>
+<li>Variantes de barcos</li>
+<li>Logros y títulos</li>
+</ul>
+<hr />
+<h2>7. Monetización (si aplica)</h2>
+<ul>
+<li>Skins de barcos</li>
+<li>Emblemas y banderas</li>
+<li>Pase de batalla cosmético</li>
+</ul>
+<hr />
+<hr />
+<h2>9. Notas Técnicas</h2>
+<h3>9.1 Convenciones de Código (GDScript)</h3>
+<ul>
+<li>PascalCase para nombres de clases (<code>class_name</code>)</li>
+<li>snake_case para variables y métodos</li>
+<li>Uso de tipado estático siempre que sea posible (<code>var speed: float = 10.0</code>)</li>
+</ul>
+<h3>9.2 Optimización</h3>
+<ul>
+<li>Object pooling para proyectiles</li>
+<li>Gestión de recursos asíncrona</li>
+<li>LOD para modelos</li>
+</ul>
+<h3>9.3 Debugging</h3>
+<ul>
+<li>Sistema de logs centralizado</li>
+<li>Herramientas de desarrollo</li>
+<li>Modo debug</li>
+</ul>
+<hr />
+<p>Este GDD establece una base sólida para la dirección técnica y creativa del proyecto. Podemos desarrollar a partir de aquí cualquier documento técnico específico: datos de balance, estructura de UI, flujo de personalización, o narrativa del universo dieselpunk.</p>
+    </article>
+  </main>
+</body>
+</html>

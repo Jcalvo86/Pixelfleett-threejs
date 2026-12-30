@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVENTORY SYSTEM — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">INVENTORY SYSTEM</span></nav>
+    <div>
+      <h1>⚓ INVENTORY SYSTEM</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Sistema de Inventario</h1>
+<h2>Estructura General</h2>
+<p>El sistema de inventario está compuesto por cuatro componentes principales:</p>
+<ol>
+<li><strong>InventorySystem</strong>: Sistema base que maneja la lógica de slots y operaciones básicas</li>
+<li><strong>InventoryManager</strong>: Coordina las operaciones y maneja eventos del sistema</li>
+<li><strong>InventoryItem</strong>: Representa un item individual en el inventario</li>
+<li><strong>InventoryInitializer</strong>: Inicializa el inventario con datos de prueba</li>
+</ol>
+<h2>Componentes</h2>
+<h3>InventorySystem</h3>
+<ul>
+<li><strong>Responsabilidad</strong>: Maneja la lógica base del inventario</li>
+<li><strong>Características</strong>:</li>
+<li>Sistema de slots con límite configurable</li>
+<li>Operaciones básicas (agregar, remover, verificar items)</li>
+<li>No depende de MonoBehaviour para la lógica de slots</li>
+<li><strong>Clases Relacionadas</strong>:</li>
+<li><code>InventorySlot</code>: Clase interna que representa un slot individual</li>
+</ul>
+<h3>InventoryManager</h3>
+<ul>
+<li><strong>Responsabilidad</strong>: Coordina operaciones y maneja eventos</li>
+<li><strong>Características</strong>:</li>
+<li>Singleton para acceso global</li>
+<li>Sistema de eventos para notificar cambios</li>
+<li>Interfaz simplificada para el resto del sistema</li>
+<li><strong>Eventos</strong>:</li>
+<li><code>OnItemAdded</code>: Se dispara cuando se agrega un item</li>
+<li><code>OnItemRemoved</code>: Se dispara cuando se remueve un item</li>
+<li><code>OnItemUpdated</code>: Se dispara cuando se actualiza el estado de un item</li>
+</ul>
+<h3>InventoryItem</h3>
+<ul>
+<li><strong>Responsabilidad</strong>: Representa un item en el inventario</li>
+<li><strong>Características</strong>:</li>
+<li>Componente MonoBehaviour para representación visual</li>
+<li>Referencia al ScriptableObject del item</li>
+<li>Manejo de cantidad</li>
+</ul>
+<h3>InventoryInitializer</h3>
+<ul>
+<li><strong>Responsabilidad</strong>: Inicializa el inventario con datos de prueba</li>
+<li><strong>Características</strong>:</li>
+<li>Configuración de items iniciales</li>
+<li>Inicialización automática al inicio</li>
+</ul>
+<h2>Flujo de Datos</h2>
+<ol>
+<li><strong>Inicialización</strong>:</li>
+</ol>
+<pre><code>   InventoryInitializer -&gt; InventoryManager -&gt; InventorySystem</code></pre>
+<ol>
+<li><strong>Agregar Item</strong>:</li>
+</ol>
+<pre><code>   InventoryManager.AddItem() -&gt; InventorySystem.AddItem() -&gt; InventorySlot.SetItem()</code></pre>
+<ol>
+<li><strong>Remover Item</strong>:</li>
+</ol>
+<pre><code>   InventoryManager.RemoveItem() -&gt; InventorySystem.RemoveItem() -&gt; InventorySlot.RemoveQuantity()</code></pre>
+<h2>Uso del Sistema</h2>
+<h3>Configuración Inicial</h3>
+<ol>
+<li>Crear un GameObject con <code>InventorySystem</code></li>
+<li>Crear un GameObject con <code>InventoryManager</code> y asignar el <code>InventorySystem</code></li>
+<li>Crear un GameObject con <code>InventoryInitializer</code> y asignar el <code>InventoryManager</code></li>
+<li>Configurar los items iniciales en el <code>InventoryInitializer</code></li>
+</ol>
+<h3>Operaciones Básicas</h3>
+<pre><code>// Agregar un item
+inventoryManager.AddItem(moduleInstance, quantity);
+
+// Remover un item
+inventoryManager.RemoveItem(moduleId, quantity);
+
+// Verificar si existe un item
+bool hasItem = inventoryManager.HasItem(moduleId, quantity);
+
+// Obtener cantidad de un item
+int quantity = inventoryManager.GetItemQuantity(moduleId);</code></pre>
+<h3>Suscripción a Eventos</h3>
+<pre><code>// Suscribirse a eventos
+inventoryManager.OnItemAdded += HandleItemAdded;
+inventoryManager.OnItemRemoved += HandleItemRemoved;
+inventoryManager.OnItemUpdated += HandleItemUpdated;
+
+// Desuscribirse
+inventoryManager.OnItemAdded -= HandleItemAdded;</code></pre>
+<h2>Consideraciones de Diseño</h2>
+<ol>
+<li><strong>Separación de Responsabilidades</strong>:</li>
+</ol>
+<ul>
+<li><code>InventorySystem</code>: Lógica pura de inventario</li>
+<li><code>InventoryManager</code>: Coordinación y eventos</li>
+<li><code>InventoryItem</code>: Representación visual</li>
+<li><code>InventoryInitializer</code>: Configuración inicial</li>
+</ul>
+<ol>
+<li><strong>Patrones Utilizados</strong>:</li>
+</ol>
+<ul>
+<li>Singleton (InventoryManager)</li>
+<li>Observer (Sistema de eventos)</li>
+<li>Command (Operaciones de inventario)</li>
+</ul>
+<ol>
+<li><strong>Extensibilidad</strong>:</li>
+</ol>
+<ul>
+<li>Fácil de agregar nuevos tipos de items</li>
+<li>Sistema de eventos para integración con otros sistemas</li>
+<li>Estructura modular para agregar nuevas funcionalidades</li>
+</ul>
+<h2>Próximos Pasos</h2>
+<ol>
+<li><strong>UI del Inventario</strong>:</li>
+</ol>
+<ul>
+<li>Implementar sistema de drag &amp; drop</li>
+<li>Crear prefabs para slots y items</li>
+<li>Diseñar interfaz de usuario</li>
+</ul>
+<ol>
+<li><strong>Integración con Construcción</strong>:</li>
+</ol>
+<ul>
+<li>Conectar con sistema de construcción de barcos</li>
+<li>Implementar validaciones de instalación</li>
+<li>Manejar estados de módulos instalados</li>
+</ul>
+<ol>
+<li><strong>Persistencia</strong>:</li>
+</ol>
+<ul>
+<li>Implementar sistema de guardado/carga</li>
+<li>Manejar estados entre sesiones</li>
+<li>Validar integridad de datos</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

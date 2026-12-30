@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tora   Acorazado EK — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#barcos">Barcos</a> <span class="sep">/</span> <span class="current">Tora   Acorazado EK</span></nav>
+    <div>
+      <h1>⚓ Tora   Acorazado EK</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p><strong><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdoQlRWgaLDagsAJK8ELGbqZU5bbG9Q8A6aU1miOZH5FKxweLXrrlvaV3Bo7LX1YO8HprkPGY_bhWMgLia6-E3ix82n5ychNP45LtLryHAv62DP_9Xg4D1hVmQ0CPmUT6WN35r6aH0Nu8q_RqVPK1UqmV0?key=RsRErarsiYTaLAOngyGhlw" alt="IJN_Yamato.jpg" loading="lazy" /></strong></p>
+<p>El heraldo supremo de la flota, una mole de acero diseñada para dominar el océano mediante la fuerza bruta. Posee el blindaje más espeso y el calibre más grande jamás desplegado, siendo capaz de aniquilar flotas enteras desde el horizonte.</p>
+<table><thead><tr><th>Basado en</th><th>Yamato</th></tr></thead><tbody>
+<tr><td>Referencia</td><td><strong><a href="http://www.modelshipgallery.com/gallery/bb/ijn/Yamato-350-htj/index.htm">http://www.modelshipgallery.com/gallery/bb/ijn/Yamato-350-htj/index.htm</a></strong></td></tr>
+<tr><td>Wikipedia</td><td>https://es.wikipedia.org/wiki/Clase_Yamato</td></tr>
+</tbody></table>
+<hr />
+<hr />
+<h3><strong>Info</strong></h3>
+<table><thead><tr><th>Categoria</th><th>H</th></tr></thead><tbody>
+<tr><td>Tipo</td><td>Acorazado</td></tr>
+<tr><td>Eslora</td><td>263 mts</td></tr>
+<tr><td>Velocidad</td><td>50 km/h</td></tr>
+<tr><td>Resistencia</td><td>75000</td><td></td></tr>
+<tr><td>Armadura</td><td>410</td><td></td></tr>
+<tr><td>Peso</td><td>72000t</td><td></td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Casco: Fortaleza Tora</strong></h3>
+<p>Estructura de desplazamiento masivo con un cinturón de blindaje triple. Su anchura excepcional le otorga una estabilidad de tiro perfecta, permitiéndole absorber impactos de torpedos y artillería pesada sin comprometer su integridad estructural o su flotabilidad.</p>
+<hr />
+<h3><strong>Módulo de Mando: Torre Pagoda Tora</strong></h3>
+<p>Estructura de mando monumental y blindada que aloja los telémetros más potentes de la flota. Centraliza una red de datos masiva, permitiendo que sus baterías principales fijen objetivos con precisión quirúrgica a distancias donde otros barcos están ciegos.</p>
+<hr />
+<h3><strong>Sala de Máquinas: Turbina de Gran Escala</strong></h3>
+<p>Planta de energía colosal que impulsa el inmenso peso del buque. Aunque su agilidad es reducida, genera un excedente de potencia que alimenta sistemas de reparación automatizados y permite que las torres de artillería más pesadas roten con fluidez.</p>
+<hr />
+<h3><strong>Área de Soporte: Ciudadela de Comunicaciones</strong></h3>
+<p>Sección central reforzada que coordina la defensa antiaérea y secundaria. Actúa como el corazón logístico del buque, gestionando el flujo de municiones masivas y el control de daños, asegurando que el <strong>Tora</strong> permanezca operativo bajo cualquier circunstancia.</p>
+<hr />
+<h3><strong>Plataforma de Aviación: Rampa de Reconocimiento</strong></h3>
+<p>Extensa cubierta en la popa con capacidad para múltiples catapultas pesadas. Permite un despliegue constante de aviones de observación, garantizando una visión total del tablero enemigo y maximizando el alcance de sus piezas de artillería.</p>
+<hr />
+<h3><strong>Artillería: Gran Batería Tora</strong></h3>
+<p>Cañones de calibre supremo capaces de perforar cualquier blindaje conocido. Cada salva genera una onda de choque destructiva que puede dañar casillas adyacentes al objetivo, representando la voluntad absoluta de victoria del <strong>Kaigun Eterno</strong>.</p>
+<hr />
+<h3>==<strong>Mecánica sugerida para el Tora:</strong>==</h3>
+<p>==Debido a su tamaño, el <strong>Tora</strong> podría ocupar más de una casilla en tu tablero (o ser un &quot;Boss&quot; que ocupa una fila entera). Su habilidad especial podría ser <strong>&quot;Supremacía&quot;</strong>: una descarga que no solo quita HP, sino que aturde a la tripulación enemiga en el tablero contrario por el impacto sísmico del proyectil.==</p>
+<hr />
+<h3><strong>Slots</strong></h3>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>M</td><td>M</td><td></td></tr>
+<tr><td>S</td><td>S</td><td></td></tr>
+<tr><td>AAL</td><td>AAL</td><td></td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td></td></tr>
+</tbody></table>
+<p>[[Eternal Kaigun]]</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+[
+  { "id": "radar_type22", "name": "Radar Tipo 22", "modelUrl": "/assets/models/objects/Ob_radar_Type22Surface.glb" },
+  { "id": "searchlight", "name": "Foco de Búsqueda", "modelUrl": "/assets/models/objects/Ob_searchlight.glb" },
+  { "id": "small_crane", "name": "Grúa Pequeña", "modelUrl": "/assets/models/objects/ob_crane_smallCrane.glb" }
+]

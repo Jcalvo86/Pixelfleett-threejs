@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlanDesarrollo — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">PlanDesarrollo</span></nav>
+    <div>
+      <h1>⚓ PlanDesarrollo</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Plan de Desarrollo - Implementación de Secuencia de Batalla</h1>
+<h2>Filosofía de Desarrollo</h2>
+<ul>
+<li>Cada incremento debe entregar una característica jugable</li>
+<li>Enfocarse primero en las mecánicas principales, pulir después</li>
+<li>Mantener flexibilidad para adiciones futuras</li>
+<li>Desarrollo guiado por pruebas cuando sea posible</li>
+<li>Pruebas de juego regulares después de cada incremento</li>
+</ul>
+<h2>Plan de Desarrollo Incremental</h2>
+<h3>Fase 1: Marco Básico de Batalla</h3>
+<p><strong>Objetivo</strong>: Crear una batalla básica jugable con características mínimas</p>
+<ul>
+<li>Implementar LevelManager básico</li>
+<li>Crear sistema simple de carga de misiones</li>
+<li>Despliegue básico de flota (posiciones estáticas)</li>
+<li>Implementar UI mínima necesaria</li>
+<li>Una ronda con condición básica de victoria/derrota</li>
+</ul>
+<p><strong>Entregable</strong>: Batalla simple donde la flota del jugador enfrenta una oleada de enemigos</p>
+<h3>Fase 2: Gestión de Rondas</h3>
+<p><strong>Objetivo</strong>: Implementar el sistema de rondas</p>
+<ul>
+<li>Agregar gestión de estados de ronda</li>
+<li>UI básica del modo combate</li>
+<li>Lógica de inicio/fin de ronda</li>
+<li>Sistema simple de generación de oleadas</li>
+<li>Condiciones básicas de victoria/derrota</li>
+</ul>
+<p><strong>Entregable</strong>: Batalla multi-ronda con progresión básica de oleadas</p>
+<h3>Fase 3: Configuración de Naves</h3>
+<p><strong>Objetivo</strong>: Agregar configuración de naves entre rondas</p>
+<ul>
+<li>Implementar UI de configuración simplificada</li>
+<li>Agregar opciones básicas de configuración</li>
+<li>Guardar/cargar configuraciones</li>
+<li>Validación de configuraciones</li>
+</ul>
+<p><strong>Entregable</strong>: Jugadores pueden ajustar naves entre rondas</p>
+<h3>Fase 4: Mecánicas de Batalla Mejoradas</h3>
+<p><strong>Objetivo</strong>: Mejorar el gameplay principal</p>
+<ul>
+<li>Patrones avanzados de generación de oleadas</li>
+<li>Mecánicas de combate mejoradas</li>
+<li>Seguimiento del estado de las naves</li>
+<li>Sistema de gestión de recursos</li>
+</ul>
+<p><strong>Entregable</strong>: Gameplay de batalla más envolvente</p>
+<h3>Fase 5: Sistema de Misiones</h3>
+<p><strong>Objetivo</strong>: Estructura completa de misiones</p>
+<ul>
+<li>Sistema de objetivos de misión</li>
+<li>Múltiples tipos de misión</li>
+<li>Seguimiento de progreso</li>
+<li>Sistema de recompensas</li>
+</ul>
+<p><strong>Entregable</strong>: Gameplay basado en misiones completo</p>
+<h3>Fase 6: Pulido y Balance</h3>
+<p><strong>Objetivo</strong>: Refinar la experiencia</p>
+<ul>
+<li>Pulido de UI</li>
+<li>Efectos de sonido y feedback</li>
+<li>Balance del juego</li>
+<li>Optimización de rendimiento</li>
+</ul>
+<p><strong>Entregable</strong>: Sistema de batalla pulido</p>
+<h2>Enfoque de Implementación Técnica</h2>
+<h3>Sistemas Principales (Orden de Prioridad)</h3>
+<ol>
+<li><strong>Gestión de Estados</strong></li>
+</ol>
+<pre><code>   public enum EstadoBatalla
+   {
+       CargaMision,
+       DespliegueFlota,
+       PreparacionCombate,
+       InicioRonda,
+       Gameplay,
+       FinRonda,
+       ResolucionMision
+   }</code></pre>
+<ol>
+<li><strong>Clases Gestoras</strong></li>
+</ol>
+<ul>
+<li><code>GestorBatalla</code>: Flujo general de batalla</li>
+<li><code>GestorRondas</code>: Lógica específica de rondas</li>
+<li><code>GestorFlota</code>: Gestión de naves</li>
+<li><code>GestorOleadas</code>: Generación de enemigos</li>
+</ul>
+<ol>
+<li><strong>Sistema de Eventos</strong></li>
+</ol>
+<ul>
+<li>Eventos de cambio de estado</li>
+<li>Eventos de progresión de ronda</li>
+<li>Eventos de estado de naves</li>
+<li>Eventos de objetivos de misión</li>
+</ul>
+<h3>Estrategia de Pruebas</h3>
+<ul>
+<li>Pruebas unitarias para lógica principal</li>
+<li>Pruebas de integración para transiciones de estado</li>
+<li>Escenarios de prueba de juego para cada incremento</li>
+<li>Pruebas de rendimiento</li>
+</ul>
+<h3>Estructura de Archivos Sugerida</h3>
+<pre><code>Assets/
+├── Scripts/
+│   ├── Batalla/
+│   │   ├── Core/
+│   │   │   ├── GestorBatalla.cs
+│   │   │   ├── GestorRondas.cs
+│   │   │   └── GestorEstados.cs
+│   │   ├── Flota/
+│   │   │   ├── GestorFlota.cs
+│   │   │   └── ConfiguracionNave.cs
+│   │   ├── Mision/
+│   │   │   ├── CargadorMision.cs
+│   │   │   └── SistemaObjetivos.cs
+│   │   └── UI/
+│   │       ├── HUDBatalla.cs
+│   │       └── PanelConfiguracion.cs
+│   └── Comun/
+│       ├── Eventos/
+│       └── Utilidades/
+└── Resources/
+    ├── Misiones/
+    └── Oleadas/</code></pre>
+<h2>Gestión de Riesgos</h2>
+<ul>
+<li>Identificar dependencias técnicas temprano</li>
+<li>Crear soluciones alternativas para características complejas</li>
+<li>Pruebas regulares para detectar problemas de integración</li>
+<li>Documentar deuda técnica para resolución futura</li>
+</ul>
+<h2>Métricas de Éxito</h2>
+<ul>
+<li>Completitud de características por fase</li>
+<li>Mediciones de rendimiento</li>
+<li>Retroalimentación de jugadores</li>
+<li>Cantidad y severidad de bugs</li>
+<li>Métricas de mantenibilidad del código</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

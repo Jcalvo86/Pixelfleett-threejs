@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DATA ARCHITECTURE — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">DATA ARCHITECTURE</span></nav>
+    <div>
+      <h1>⚓ DATA ARCHITECTURE</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Diagrama de Clases - ScriptableObjects de PixelFleet TD</h1>
+<h2>Diagrama Mermaid</h2>
+<pre><code>classDiagram
+    %% ScriptableObjects Principales
+    class Mission_DataSO {
+        +string missionId
+        +string missionName
+        +string missionDescription
+        +MissionDifficulty difficulty
+        +float timeLimit
+        +int victoryPointsRequired
+        +int minFleetSize
+        +int maxFleetSize
+        +List~ShipType~ allowedShipTypes
+        +List~ShipClass~ allowedShipClasses
+        +int requiredLevel
+        +int maxFleetCost
+        +Vector2Int playerGridSize
+        +int deploymentGridSize
+        +int maxShips
+        +MissionVictoryType victoryType
+        +List~Wave_DataSO~ enemyWaves
+        +List~EnemyFleet_DataSO~ enemyFleetBlueprints
+        +EnemyFleet_DataSO enemyFleetBlueprint
+        +EnemyAIConfigSO enemyAIConfig
+        +int experienceReward
+        +int currencyReward
+        +List~string~ unlockedItems
+        +int creditReward
+    }
+
+    class EnemyFleet_DataSO {
+        +string fleetId
+        +string fleetName
+        +string fleetDescription
+        +Vector2Int gridSize
+        +float hexRadius
+        +Vector3 gridCenter
+        +List~EnemyShipPosition_Data~ initialEnemyPositions
+        +EnemyFormationType formationType
+        +float rotation
+        +EnemyBehaviorType behaviorType
+        +int difficultyLevel
+        +int experienceReward
+        +int creditReward
+        +GetAllEnemyPositions() List~EnemyShipPosition_Data~
+        +IsPositionValid(Vector2Int) bool
+    }
+
+    class Wave_DataSO {
+        +string waveId
+        +string waveName
+        +int waveNumber
+        +float spawnDelay
+        +List~EnemySpawnData~ enemySpawns
+        +List~AircraftPositionData~ aircraftPositions
+        +EnemyFormationType formationType
+        +float waveDuration
+        +bool isBossWave
+    }
+
+    class Ship_DataSO {
+        +string shipId
+        +string shipName
+        +ShipType shipType
+        +ShipClass shipClass
+        +string description
+        +int baseHealth
+        +int baseArmor
+        +int baseSpeed
+        +int crewCapacity
+        +int maxCrew
+        +Hull_DataSO hullData
+        +List~InstalledSlot_DataSO~ installedSlots
+        +List~WeaponModuleData~ installedWeapons
+        +List~SuperstructureModuleData~ installedSuperstructures
+    }
+
+
+    class PlayerFleet_DataSO {
+        +List~PlayerShipData~ playerShips
+        +string fleetName
+        +bool isTestData
+        +DateTime lastModified
+    }
+
+    %% Módulos y Componentes
+    class Hull_DataSO {
+        +string hullId
+        +string hullName
+        +string description
+        +int baseHealth
+        +int baseArmor
+        +int baseSpeed
+        +int crewCapacity
+        +List~Slot_DataSO~ availableSlots
+        +Vector2Int hullSize
+    }
+
+    class BaseModule_DataSO {
+        +string moduleId
+        +string moduleName
+        +string description
+        +ModuleType moduleType
+        +int cost
+        +int weight
+        +List~SlotType~ compatibleSlots
+    }
+
+    class WeaponModuleData {
+        +string weaponName
+        +string weaponDescription
+        +WeaponType weaponType
+        +float maxHealth
+        +float maxAmmo
+        +float baseDamage
+        +float fireRate
+        +float range
+        +float accuracy
+    }
+
+    class SuperstructureModuleData {
+        +List~SuperstructureType~ superstructureTypes
+        +string superstructureName
+        +string superstructureDescription
+        +int additionalHealth
+        +int additionalArmor
+        +int superstructureSize
+        +List~Slot_DataSO~ weaponSlots
+    }
+
+    class Slot_DataSO {
+        +string slotId
+        +SlotType slotType
+        +Vector2Int position
+        +bool isOccupied
+        +BaseModule_DataSO installedModule
+    }
+
+    class InstalledSlot_DataSO {
+        +Slot_DataSO slotData
+        +BaseModule_DataSO installedModule
+        +bool isActive
+    }
+
+    %% Clases de Datos
+    class EnemyShipPosition_Data {
+        +Vector2Int gridPosition
+        +Ship_DataSO enemyShip
+        +int shipCount
+    }
+
+    class AircraftPositionData {
+        +Plane_DataSO aircraft
+        +int aircraftCount
+        +Vector2Int relativePosition
+        +EnemyFormationType formationType
+    }
+
+    class PlayerShipPosition_Data {
+        +Ship_DataSO shipData
+        +Vector2Int gridPosition
+        +List~CrewAllocation~ crewAllocations
+        +bool isActive
+    }
+
+    %% Enums
+    class MissionDifficulty {
+        &lt;&lt;enumeration&gt;&gt;
+        Easy
+        Medium
+        Hard
+        Expert
+    }
+
+    class ShipType {
+        &lt;&lt;enumeration&gt;&gt;
+        Corvette
+        Destroyer
+        Cruiser
+        Battleship
+    }
+
+    class EnemyFormationType {
+        &lt;&lt;enumeration&gt;&gt;
+        Standard
+        Line
+        VFormation
+        Circle
+    }
+
+    class WeaponType {
+        &lt;&lt;enumeration&gt;&gt;
+        Cannon
+        Missile
+        Laser
+        Torpedo
+    }
+
+    %% Relaciones de Herencia
+    WeaponModuleData --|&gt; BaseModule_DataSO
+    SuperstructureModuleData --|&gt; BaseModule_DataSO
+
+    %% Relaciones de Composición
+    Mission_DataSO --&gt; Wave_DataSO : contains
+    Mission_DataSO --&gt; EnemyFleet_DataSO : contains
+    Mission_DataSO --&gt; EnemyAIConfigSO : contains
+    
+    EnemyFleet_DataSO --&gt; EnemyShipPosition_Data : contains
+    Wave_DataSO --&gt; AircraftPositionData : contains
+    
+    Ship_DataSO --&gt; Hull_DataSO : uses
+    Ship_DataSO --&gt; InstalledSlot_DataSO : contains
+    Ship_DataSO --&gt; WeaponModuleData : contains
+    Ship_DataSO --&gt; SuperstructureModuleData : contains
+    
+    PlayerFleet_DataSO --&gt; PlayerShipPosition_Data : contains
+    PlayerShipPosition_Data --&gt; Ship_DataSO : references
+    
+    Hull_DataSO --&gt; Slot_DataSO : contains
+    SuperstructureModuleData --&gt; Slot_DataSO : contains
+    
+    InstalledSlot_DataSO --&gt; Slot_DataSO : references
+    InstalledSlot_DataSO --&gt; BaseModule_DataSO : references
+    
+    EnemyShipPosition_Data --&gt; Ship_DataSO : references
+    AircraftPositionData --&gt; Plane_DataSO : references</code></pre>
+<h2>Descripción de las Clases Principales</h2>
+<h3>Mission_DataSO</h3>
+<ul>
+<li><strong>Propósito</strong>: Define una misión completa con todos sus parámetros</li>
+<li><strong>Características</strong>: Contiene oleadas de enemigos, blueprints de flotas, configuración de IA, recompensas</li>
+<li><strong>Relaciones</strong>: Agrega Wave_DataSO y EnemyFleet_DataSO</li>
+</ul>
+<h3>EnemyFleet_DataSO (antes EnemyGridLayout_DataSO)</h3>
+<ul>
+<li><strong>Propósito</strong>: Blueprint de una flota enemiga con posicionamiento</li>
+<li><strong>Características</strong>: Define grid, posiciones iniciales, formación, comportamiento y recompensas</li>
+<li><strong>Relaciones</strong>: Contiene EnemyShipPosition_Data</li>
+<li><strong>Nota</strong>: Ahora incluye behaviorType, difficultyLevel, experienceReward y creditReward (antes en EnemyShip_DataSO)</li>
+</ul>
+<h3>Ship_DataSO</h3>
+<ul>
+<li><strong>Propósito</strong>: Definición base de cualquier barco</li>
+<li><strong>Características</strong>: Estadísticas base, módulos instalados, casco</li>
+<li><strong>Relaciones</strong>: Usa Hull_DataSO, contiene módulos</li>
+</ul>
+<h3>Módulos (BaseModule_DataSO)</h3>
+<ul>
+<li><strong>WeaponModuleData</strong>: Armas con estadísticas de combate</li>
+<li><strong>SuperstructureModuleData</strong>: Superestructuras con slots adicionales</li>
+<li><strong>Hull_DataSO</strong>: Cascos con slots disponibles</li>
+</ul>
+<h3>Clases de Datos</h3>
+<ul>
+<li><strong>EnemyShipPosition_Data</strong>: Posición de barco enemigo en el grid</li>
+<li><strong>AircraftPositionData</strong>: Posición de avión en oleada</li>
+<li><strong>PlayerShipPosition_Data</strong>: Barco del jugador con posición y tripulación</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

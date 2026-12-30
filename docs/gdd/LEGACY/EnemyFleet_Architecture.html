@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnemyFleet Architecture — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">EnemyFleet Architecture</span></nav>
+    <div>
+      <h1>⚓ EnemyFleet Architecture</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Arquitectura de Flotas Enemigas - EnemyFleet</h1>
+<h2>Resumen</h2>
+<p>El sistema de flotas enemigas utiliza dos clases principales que trabajan juntas para separar la configuración estática (blueprint) del estado dinámico (instancia).</p>
+<h2>Cambios Recientes (Refactorización)</h2>
+<ul>
+<li><strong>Eliminado <code>EnemyShip_DataSO</code></strong>: Era redundante con <code>Ship_DataSO</code></li>
+<li><strong>Propiedades movidas a <code>EnemyFleet_DataSO</code></strong>: <code>behaviorType</code>, <code>difficultyLevel</code>, <code>experienceReward</code>, <code>creditReward</code></li>
+<li><strong>Barcos enemigos ahora usan <code>Ship_DataSO</code></strong>: Reutilización de la clase base</li>
+<li><strong>Comportamiento a nivel de flota</strong>: Más lógico y escalable</li>
+</ul>
+<h2>Clases Principales</h2>
+<h3>EnemyFleet_DataSO (ScriptableObject - Blueprint)</h3>
+<p><strong>Propósito</strong>: Plantilla/blueprint para crear flotas enemigas</p>
+<p><strong>Características</strong>:</p>
+<ul>
+<li>Se crea en el editor de Unity</li>
+<li>Almacenado como archivo .asset</li>
+<li>Contiene configuración estática e inmutable</li>
+<li>Define la estructura base de la flota</li>
+</ul>
+<p><strong>Contenido</strong>:</p>
+<pre><code>public class EnemyFleet_DataSO : ScriptableObject
+{
+    // Información de la flota
+    public string fleetId;           // ID único de la flota
+    public string fleetName;         // Nombre descriptivo
+    public string fleetDescription;  // Descripción del propósito
+    
+    // Configuración del grid
+    public Vector2Int gridSize;
+    public float hexRadius;
+    public Vector3 gridCenter;
+    
+    // Posiciones iniciales de barcos
+    public List&lt;EnemyShipPosition_Data&gt; initialEnemyPositions;
+    
+    // Configuración de formación
+    public EnemyFormationType formationType;
+    public float rotation;
+    
+    // Propiedades específicas de enemigos (antes en EnemyShip_DataSO)
+    public EnemyBehaviorType behaviorType;
+    public int difficultyLevel;
+    public int experienceReward;
+    public int creditReward;
+}</code></pre>
+<p><strong>Uso</strong>:</p>
+<ul>
+<li>Se asigna en <code>Mission_DataSO.enemyFleetBlueprints</code></li>
+<li>Se usa para crear instancias reales en runtime</li>
+<li>No se modifica durante la batalla</li>
+</ul>
+<h3>EnemyFleetData (Clase de Datos - Instancia)</h3>
+<p><strong>Propósito</strong>: Instancia real de una flota en la batalla</p>
+<p><strong>Características</strong>:</p>
+<ul>
+<li>Se crea en runtime desde el blueprint</li>
+<li>Almacenado en memoria durante la batalla</li>
+<li>Contiene estado dinámico y mutable</li>
+<li>Representa la flota real en combate</li>
+</ul>
+<p><strong>Contenido</strong>:</p>
+<pre><code>public class EnemyFleetData
+{
+    // Identificación
+    public string FleetId;
+    public string FleetName;
+    public int FleetIndex;
+    
+    // Configuración (copiada del blueprint)
+    public Vector3 FleetPosition;
+    public EnemyFormationType FormationType;
+    public float Rotation;
+    
+    // Estado dinámico
+    public List&lt;string&gt; ShipIds; // IDs de barcos activos
+    public bool IsActive;
+    public bool IsDestroyed;
+    public int ShipsDestroyed;
+    
+    // Referencia al blueprint original
+    public EnemyFleet_DataSO LayoutTemplate;
+}</code></pre>
+<p><strong>Uso</strong>:</p>
+<ul>
+<li>Se crea en <code>InitializationPhase.CreateEnemyFleetFromBlueprint()</code></li>
+<li>Se almacena en <code>BattleDataStore.deployedEnemyFleets</code></li>
+<li>Se modifica durante la batalla (barcos destruidos, etc.)</li>
+</ul>
+<h2>Flujo de Trabajo</h2>
+<h3>1. Configuración (Editor)</h3>
+<pre><code>Mission_DataSO
+├── enemyFleetBlueprints: List&lt;EnemyFleet_DataSO&gt;
+│   ├── &quot;Flota Ataque Nivel 1&quot;
+│   ├── &quot;Flota Defensa Nivel 2&quot;
+│   └── &quot;Flota Boss Nivel 3&quot;</code></pre>
+<h3>2. Inicialización (Runtime)</h3>
+<pre><code>EnemyFleet_DataSO (Blueprint)
+    ↓ CreateEnemyFleetFromBlueprint()
+EnemyFleetData (Instancia)
+    ↓ Se almacena en BattleDataStore
+BattleDataStore.deployedEnemyFleets</code></pre>
+<h3>3. Batalla (Runtime)</h3>
+<pre><code>EnemyFleetData (Instancia)
+├── ShipIds: [&quot;ship1&quot;, &quot;ship2&quot;, &quot;ship3&quot;]
+├── IsActive: true
+├── ShipsDestroyed: 0
+└── LayoutTemplate: EnemyFleet_DataSO (referencia)</code></pre>
+<h2>Cuándo Usar Cada Uno</h2>
+<h3>Usa EnemyFleet_DataSO cuando:</h3>
+<ul>
+<li>✅ Crear configuraciones de flotas en el editor</li>
+<li>✅ Definir posiciones iniciales de barcos</li>
+<li>✅ Configurar formaciones y layouts</li>
+<li>✅ Asignar a misiones</li>
+</ul>
+<h3>Usa EnemyFleetData cuando:</h3>
+<ul>
+<li>✅ Gestionar flotas durante la batalla</li>
+<li>✅ Rastrear estado de barcos (activos/destruidos)</li>
+<li>✅ Modificar composición de la flota</li>
+<li>✅ Almacenar en BattleDataStore</li>
+</ul>
+<h2>Ejemplo Práctico</h2>
+<h3>Crear Blueprint (Editor)</h3>
+<pre><code>// En el editor, creas EnemyFleet_DataSO
+var blueprint = ScriptableObject.CreateInstance&lt;EnemyFleet_DataSO&gt;();
+blueprint.fleetId = &quot;attack_fleet_001&quot;;
+blueprint.fleetName = &quot;Flota de Ataque Nivel 1&quot;;
+blueprint.fleetDescription = &quot;Formación de ataque con destructores y cruceros&quot;;
+blueprint.gridSize = new Vector2Int(9, 7);
+blueprint.initialEnemyPositions = new List&lt;EnemyPositionData&gt;();
+// ... configurar posiciones</code></pre>
+<h3>Crear Instancia (Runtime)</h3>
+<pre><code>// En InitializationPhase
+var fleetData = new EnemyFleetData(
+    &quot;EnemyFleet_Blueprint_1&quot;,
+    blueprint.name,
+    0,
+    blueprint  // Referencia al blueprint
+);
+
+// Procesar barcos del blueprint
+foreach (var pos in blueprint.initialEnemyPositions)
+{
+    var shipInstance = new EnemyShipBattleInstance(pos.enemyShip);
+    shipInstance.instanceId = $&quot;{fleetData.FleetId}_{pos.enemyShip.shipId}_{positionIndex:00}&quot;;
+    
+    // Asignar propiedades desde la flota
+    shipInstance.SetBehaviorFromFleet(blueprint.behaviorType);
+    shipInstance.SetRewardsFromFleet(blueprint.experienceReward, blueprint.creditReward);
+    
+    dataStore.AddEnemyShip(shipInstance);
+    fleetData.AddShip(shipInstance);
+}</code></pre>
+<h3>Modificar Estado (Batalla)</h3>
+<pre><code>// Durante la batalla
+var fleet = dataStore.GetEnemyFleet(&quot;EnemyFleet_Blueprint_1&quot;);
+fleet.RemoveShip(&quot;ship1&quot;); // Barco destruido
+fleet.ShipsDestroyed++;
+
+if (fleet.IsFleetDestroyed())
+{
+    // Flota completamente destruida
+}</code></pre>
+<h2>Nomenclatura de IDs</h2>
+<h3>FleetID (EnemyFleet_DataSO)</h3>
+<ul>
+<li><strong>Formato</strong>: <code>attack_fleet_001</code>, <code>defense_fleet_002</code>, <code>boss_fleet_003</code></li>
+<li><strong>Uso</strong>: Identificador único del blueprint de flota</li>
+<li><strong>Ejemplo</strong>: <code>&quot;attack_fleet_001&quot;</code></li>
+</ul>
+<h3>ShipID (EnemyShipBattleInstance)</h3>
+<ul>
+<li><strong>Formato</strong>: <code>{FleetID}_{ShipTemplateID}_{PositionIndex}</code></li>
+<li><strong>Uso</strong>: Identificador único de cada barco en la batalla</li>
+<li><strong>Ejemplo</strong>: <code>&quot;attack_fleet_001_destroyer_01&quot;</code>, <code>&quot;attack_fleet_001_cruiser_02&quot;</code></li>
+</ul>
+<h3>Ejemplos de IDs Generados</h3>
+<pre><code>Blueprint: attack_fleet_001
+├── Barco 1: attack_fleet_001_destroyer_01
+├── Barco 2: attack_fleet_001_destroyer_02
+├── Barco 3: attack_fleet_001_cruiser_01
+└── Barco 4: attack_fleet_001_battleship_01</code></pre>
+<h2>Ventajas de esta Arquitectura</h2>
+<ol>
+<li><strong>Separación de Responsabilidades</strong>: Blueprint vs Instancia</li>
+<li><strong>Reutilización</strong>: Un blueprint puede crear múltiples instancias</li>
+<li><strong>Estado Dinámico</strong>: Las instancias pueden cambiar durante la batalla</li>
+<li><strong>Configuración Estática</strong>: Los blueprints permanecen inmutables</li>
+<li><strong>Trazabilidad</strong>: Cada instancia mantiene referencia a su blueprint</li>
+<li><strong>IDs Descriptivos</strong>: Fácil identificación y debugging</li>
+</ol>
+<h2>Patrón de Diseño</h2>
+<p>Este es un ejemplo del patrón <strong>Template-Instance</strong> o <strong>Blueprint-Instance</strong>, donde:</p>
+<ul>
+<li><strong>Template/Blueprint</strong>: Define la estructura base</li>
+<li><strong>Instance</strong>: Representa la implementación real con estado mutable</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

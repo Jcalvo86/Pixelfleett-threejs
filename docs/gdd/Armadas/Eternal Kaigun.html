@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eternal Kaigun — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#armadas">Armadas</a> <span class="sep">/</span> <span class="current">Eternal Kaigun</span></nav>
+    <div>
+      <h1>⚓ Eternal Kaigun</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p>Armada Eterna</p>
+<p><strong>“El océano recuerda a los que respetan sus ciclos.”</strong></p>
+<p>Los descendientes del archipiélago ahora convertido en un gran santuario marino, la Eternal Empire Fleet ve el nuevo mundo como una oportunidad para restaurar el equilibrio espiritual entre humanidad y naturaleza. Sus embarcaciones combinan tecnología con filosofía ancestral: turbinas ocultas bajo mascarones felinos, mástiles que respiran como bambú. Navegan en silencio, como monjes del mar, eliminando la corrupción con precisión quirúrgica.</p>
+<blockquote>Viven por el honor, mueren por el legado. Y en cada acto de guerra, buscan restaurar el alma del mundo ahogado.</blockquote>
+<table><thead><tr><th><strong>Filosofía</strong></th><th>Honor, sacrificio y conexión espiritual con la guerra como acto trascendental.</th></tr></thead><tbody>
+<tr><td>Estrategia</td><td>Ataques sorpresa, velocidad letal, uso de recursos limitados con gran eficiencia.</td></tr>
+<tr><td>Actitud</td><td>Silenciosa, ritualista, enfocada en el deber y la tradición.</td></tr>
+<tr><td>Estética</td><td>Simbolismo felino, templos flotantes, decoraciones que evocan samuráis y kami.</td></tr>
+</tbody></table>
+<h2>_El Silencio del Gigante_</h2>
+<p>Cuando el mar avanzó sobre Japón, lo hizo lentamente, como pidiendo permiso. Tokio desapareció con el murmullo de una ola infinita. Pero nadie gritó. Nadie corrió. Solo observaron. Porque los japoneses han vivido toda su historia entre la montaña y el mar. Y saben que resistir no siempre se ve como atacar. A veces, resistir se parece mucho a <strong>esperar</strong>.</p>
+<p>La familia imperial se refugió en lo alto del Fuji. El acero comenzó a trabajar en silencio, como una ceremonia de té donde cada movimiento tiene propósito. Desde las fundaciones antiguas de Kure, entre los valles que el agua no alcanzó, se empezó a forjar algo más que barcos.</p>
+<p>No muchas cosas, pero sí una sola. Gigante. Precisa. Imposible.</p>
+<blockquote>El <strong>SuperYamato</strong>.</blockquote>
+<p>No era solo una nave. Era la respuesta del país a un mundo que había olvidado la belleza del deber. Mientras los demás improvisaban, ellos <strong>afilaron una única espada</strong>. Y cuando su silueta cruzó el horizonte, con su proa como templo y sus motores como tambores de guerra, el mundo entero contuvo la respiración.</p>
+<p>Los japoneses no lloraron por sus ciudades.</p>
+<p><strong>Construyeron su fantasma, y lo hicieron flotar.</strong></p>
+<h3><strong>Barcos – Felinos:</strong></h3>
+<p>Evocan sigilo, fuerza y elegancia. Representan la mezcla de tradición samurái con agilidad marina.</p>
+<p>→ Tora (tigre), Hyou, Kurohyou (pantera negra), Neko (gato), Kuro (negro/gatito), Tora (tigre), Kuroneko (gato negro), Yamaneko (gato montés), Raion (león), Yagaa (ligre mítico), Shishi (león mitológico), Byakko (tigre blanco celestial), Raikou (tigre del trueno)</p>
+<h3><strong>Armas - Técnicas de espada japonesa</strong></h3>
+<p>Reflejan el honor y la precisión del bushido. Estas armas están diseñadas con la misma mentalidad que un katana: limpias, letales, refinadas.</p>
+<p>→ _Iaido, Shinden, Tsubame, Hien-43, Kōzō-17_, Seppa-8, Tsuba Type-3, Hamon-99, Shinkage-5, Iaido MkII, Kajiya-14, Kōtetsu 92, Tenshin-21, Yari-11, Katana Type-88</p>
+<table><thead><tr><th>Tipo de arma</th><th>Basado en arma real</th><th>Nombre Eternal Kaigun</th><th>Class</th></tr></thead><tbody>
+<tr><td>Antiaéreo ligero</td><td>25 mm Type 96 AA gun</td><td><strong>[[Kesa 89 (Type 96 25mm AT AA) AAH_EK]]</strong></td><td>AAH</td></tr>
+<tr><td></td><td>80mm/40 10th Year</td><td>[[Seppa 8 (80mm - 40 10th Year) AAH EK]]</td><td>AAH</td></tr>
+<tr><td></td><td>13 mm Type 93 AA gun</td><td>[[Kesa 93 (13mm Type 93) AAL EK]]</td><td>AAL</td></tr>
+<tr><td>Antiaéreo medio/DP</td><td>127 mm Type 89 DP gun</td><td>[[AL EK - Do Type 91 (127mm Type 89)]]</td><td>AL</td></tr>
+<tr><td></td><td>100 mm Type 1 DP gun (Akizuki-class)</td><td>[[AL EK - Do Type 94 (100mm Type 98)]]</td><td>AL</td></tr>
+<tr><td></td><td>120 mm Type 10 DP Gun</td><td><strong>[[AL EK - Do Type 98 (120mm 4.7&#x27; 50cal mark I)]]</strong></td><td>AL</td></tr>
+<tr><td>Cañones de crucero</td><td>152 mm / 50 cal</td><td><strong>[[AS EK - Makko Type 89 (152mm  50 cal 41st year)]]</strong></td><td>AS</td></tr>
+<tr><td></td><td>203mm / 50 cal</td><td><strong>[[AS EK - Makko Type 91 (203mm  50 cal 3rd year)]]</strong></td><td>AS</td></tr>
+<tr><td>Cañones de acorazado</td><td>356 mm</td><td>[[Iai Type 94 (356mm) AH EK]]</td><td>AH</td></tr>
+<tr><td></td><td>460 mm (Yamato)</td><td>[[Iai Type 98 (460mm Yamato) AC EK]]</td><td>AC</td></tr>
+<tr><td>Torpedos navales</td><td>Type 93 Long Lance / Type 91 aerial</td><td>[[TRP EK - Tsuki 93 (Type 93 Long Lance)]], [[TRP EK - Tsuki 95 (Type 95)]]</td><td></td></tr>
+<tr><td>Cargas de profundidad</td><td>Profundidad y Hedgehog rocket</td><td><strong>Oroshi-91</strong>, <strong>Oroshi-97</strong></td><td></td></tr>
+<tr><td>Artillería secundaria</td><td>5&quot;/25, 6&quot; guns</td><td><strong>Shomen Type 90</strong>, <strong>Shomen Type 92</strong></td><td></td></tr>
+</tbody></table>
+<h3><strong>Aviones – Fenómenos climáticos</strong></h3>
+<p>Agilidad y majestuosidad. Como el viento o las tormentas, estos aviones llegan con fuerza, rapidez y desaparecen antes de que se puedan enfrentar.</p>
+<p>→ _Kamikaze, Arashi, Yōfū, Raijin, Kazekiri, Tsubame, Kaze, Shimo, Kiri, Kaminari, Arashi, Seiryū, Raijin, Byakko, Tenrai</p>
+<table><thead><tr><th>Avión real (nombre / designación)</th><th>Rol principal</th><th>Nombre Eternal Kaigun (significado)</th></tr></thead><tbody>
+<tr><td>Nakajima C6n</td><td>Explorador</td><td>Kagerō (Espejismo)</td></tr>
+<tr><td><strong>Mitsubishi A6M Zero</strong></td><td>Caza naval ligero</td><td><strong>Kaze</strong> (風 – Viento)</td></tr>
+<tr><td><strong>Nakajima Ki-43 Hayabusa</strong></td><td>Caza terrestre ligero y ágil</td><td><strong>Kiri</strong> (霧 – Niebla)</td></tr>
+<tr><td><strong>Nakajima Ki-44 Shoki</strong></td><td>Interceptor rápido</td><td><strong>Hayate</strong> (疾風 – Vendaval)</td></tr>
+<tr><td><strong>Kawasaki Ki-61 Hien</strong></td><td>Caza medio versátil</td><td><strong>Ame</strong> (雨 – Lluvia)</td></tr>
+<tr><td><strong>Mitsubishi J2M Raiden</strong></td><td>Interceptor pesado</td><td><strong>Ikazuchi</strong> (雷電 – Relámpago)</td></tr>
+<tr><td><strong>Kawanishi N1K Shiden</strong></td><td>Caza pesado naval</td><td><strong>Kumo</strong> (雲 – Nube)</td></tr>
+<tr><td><strong>Yokosuka D4Y Suisei</strong></td><td>Bombardero en picado rápido</td><td><strong>Arashi</strong> (嵐 – Tormenta)</td></tr>
+<tr><td><strong>Aichi D3A &quot;Val&quot;</strong></td><td>Bombardero en picado naval</td><td><strong>Shōfū</strong> (松風 – Viento de pino / tormenta suave)</td></tr>
+<tr><td><strong>Nakajima B5N &quot;Kate&quot;</strong></td><td>Bombardero torpedero</td><td><strong>Kaminari</strong> (雷 – Trueno)</td></tr>
+<tr><td><strong>Mitsubishi G4M &quot;Betty&quot;</strong></td><td>Bombardero pesado</td><td><strong>Tōrō</strong> (暴風 – Tormenta violenta)</td></tr>
+<tr><td><strong>Nakajima G8N Renzan (no producido)</strong></td><td>Superbombardero estratégico</td><td><strong>Taifū</strong> (台風 – Tifón)</td></tr>
+</tbody></table>
+<h3><strong>Esquema de colores</strong></h3>
+<h4>Kure</h4>
+<table><thead><tr><th><strong>Sección del Buque</strong></th><th><strong>Color / Nombre</strong></th><th><strong>Descripción</strong></th><th><strong>Código HEX</strong></th></tr></thead><tbody>
+<tr><td><strong>Casco</strong></td><td>Kure Gray</td><td>Gris neutro de tono medio.</td><td><code>#6D7171</code></td></tr>
+<tr><td><strong>Línea de Flotación</strong></td><td>No aplicada</td><td>El gris suele morir directamente en el rojo.</td><td>N/A</td></tr>
+<tr><td><strong>Obra Viva</strong></td><td>Rojo Óxido (IJN)</td><td>Rojo ladrillo oscuro muy característico.</td><td><code>#7B3F31</code></td></tr>
+<tr><td><strong>Cubierta Principal</strong></td><td>Madera de Ciprés</td><td>Madera natural muy clara (casi crema).</td><td><code>#C2B280</code></td></tr>
+<tr><td><strong>Superestructura</strong></td><td>Kure Gray</td><td>Continuidad total con el casco.</td><td><code>#6D7171</code></td></tr>
+<tr><td><strong>Armas (Torres)</strong></td><td>Kure Gray</td><td>Las torres y cañones seguían el gris oficial.</td><td><code>#6D7171</code></td></tr>
+</tbody></table>
+<h4>Sasebo</h4>
+<table><thead><tr><th><strong>Sección del Buque</strong></th><th><strong>Color / Nombre</strong></th><th><strong>Descripción</strong></th><th><strong>Código HEX</strong></th></tr></thead><tbody>
+<tr><td><strong>Casco</strong></td><td>Sasebo Gray</td><td>Un gris notablemente más profundo y frío.</td><td><code>#505558</code></td></tr>
+<tr><td><strong>Línea de Flotación</strong></td><td>No aplicada</td><td>Transición directa al rojo de fondo.</td><td>N/A</td></tr>
+<tr><td><strong>Obra Viva</strong></td><td>Rojo Óxido (IJN)</td><td>Rojo ladrillo oscuro.</td><td><code>#7B3F31</code></td></tr>
+<tr><td><strong>Cubierta (Destructores)</strong></td><td>Linóleo</td><td>Resina marrón rojiza (típica en escoltas).</td><td><code>#795548</code></td></tr>
+<tr><td><strong>Superestructura</strong></td><td>Sasebo Gray</td><td>Todo el bloque central en gris oscuro.</td><td><code>#505558</code></td></tr>
+<tr><td><strong>Armas (Torres)</strong></td><td>Sasebo Gray</td><td>Unificado con el resto del buque.</td><td><code>#505558</code></td></tr>
+</tbody></table>
+<h4>Yokosuka</h4>
+<table><thead><tr><th><strong>Sección del Buque</strong></th><th><strong>Color / Nombre</strong></th><th><strong>Descripción</strong></th><th><strong>Código HEX</strong></th></tr></thead><tbody>
+<tr><td><strong>Casco</strong></td><td>Yokosuka Gray</td><td>Gris medio con matiz azulado.</td><td><code>#5A5E62</code></td></tr>
+<tr><td><strong>Línea de Flotación</strong></td><td>No aplicada</td><td>Sin franja negra decorativa.</td><td>N/A</td></tr>
+<tr><td><strong>Obra Viva</strong></td><td>Rojo Óxido (IJN)</td><td>Rojo ladrillo oscuro.</td><td><code>#7B3F31</code></td></tr>
+<tr><td><strong>Cubierta Principal</strong></td><td>Madera / Linóleo</td><td>Dependía del tipo de barco (madera en grandes).</td><td><code>#C2B280</code></td></tr>
+<tr><td><strong>Superestructura</strong></td><td>Yokosuka Gray</td><td>Tono uniforme en puentes y mástiles.</td><td><code>#5A5E62</code></td></tr>
+<tr><td><strong>Armas (Torres)</strong></td><td>Yokosuka Gray</td><td>Las torres AA también usaban este tono.</td><td><code>#5A5E62</code></td></tr>
+</tbody></table>
+    </article>
+  </main>
+</body>
+</html>

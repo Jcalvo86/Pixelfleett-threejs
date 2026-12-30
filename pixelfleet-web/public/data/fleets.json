@@ -1,0 +1,22 @@
+[
+  {
+    "id": "fleet_player_alpha",
+    "fleetName": "Flota Aliada Alpha",
+    "faction": "Player",
+    "gridSize": { "cols": 7, "rows": 5 },
+    "ships": [
+      { "shipId": "ship_uss_ward", "deployPosition": { "x": 3, "y": 1 }, "facingYawDeg": 90 },
+      { "shipId": "ship_uss_ward", "deployPosition": { "x": 3, "y": 3 }, "facingYawDeg": 90 }
+    ]
+  },
+  {
+    "id": "fleet_enemy_kaigun",
+    "fleetName": "Flota Enemiga Kaigun",
+    "faction": "Enemy",
+    "gridSize": { "cols": 7, "rows": 5 },
+    "ships": [
+      { "shipId": "ship_ek_neko", "deployPosition": { "x": 3, "y": 1 }, "facingYawDeg": -90 },
+      { "shipId": "ship_ek_neko", "deployPosition": { "x": 3, "y": 3 }, "facingYawDeg": -90 }
+    ]
+  }
+]

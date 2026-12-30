@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hatchet   Crucero Liviano LAC — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#barcos">Barcos</a> <span class="sep">/</span> <span class="current">Hatchet   Crucero Liviano LAC</span></nav>
+    <div>
+      <h1>⚓ Hatchet   Crucero Liviano LAC</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p>![[Hatchet.png]]</p>
+<p>Especialista en defensa de zona y saturación de fuego rápido. Su silueta, erizada de torretas, actúa como un escudo de metralla para la flota, siendo capaz de generar una cortina defensiva que anula cualquier amenaza aérea o ligera en el tablero.</p>
+<table><thead><tr><th>Basado en</th><th>USS Atlanta</th></tr></thead><tbody>
+<tr><td>Referencia</td><td><strong><a href="http://www.modelshipgallery.com/gallery/cl/cl-51/350-rs1/rs-index.html">http://www.modelshipgallery.com/gallery/cl/cl-51/350-rs1/rs-index.html</a></strong></td></tr>
+<tr><td>WIkipedia</td><td>https://en.wikipedia.org/wiki/USS_Atlanta_(CL-51)</td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Info</strong></h3>
+<table><thead><tr><th>Categoria</th><th>4</th><th>Atlanta</th></tr></thead><tbody>
+<tr><td>Tipo</td><td>Crucero Liviano</td><td></td></tr>
+<tr><td>Eslora</td><td>165 mts</td><td></td></tr>
+<tr><td>Velocidad</td><td>60 km/h</td><td></td></tr>
+<tr><td>Resistencia</td><td>7500</td><td></td></tr>
+<tr><td>Armadura</td><td>95</td><td></td></tr>
+<tr><td>Peso</td><td>7400t</td><td></td></tr>
+</tbody></table>
+<h3><strong>Casco: Chasis Ágil Hatchet</strong></h3>
+<p>Estructura delgada y ligera diseñada para la alta velocidad y giros cerrados. Sacrifica blindaje pesado por una maniobrabilidad excepcional, permitiendo que el buque se posicione rápidamente como escolta frontal ante ataques inminentes.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Casco Hatchet</strong></td><td>Hull</td><td>16</td><td>4</td><td>4000</td><td>4000</td><td>95</td><td>hull_x16_LAC_Hatchet.glb</td></tr>
+</tbody></table>
+<h3><strong>Módulo de Mando:</strong> [[Puente Táctico Sky-Clearer]]</h3>
+<h3><strong>Sala de Máquinas:</strong> [[Turbina Hatchet-Torque]]</h3>
+<h3><strong>Área de Soporte:</strong> [[Plataforma de munición Rapid-Feed]]</h3>
+<h3><strong>Lanzador de Torpedos: Montaje Lateral</strong></h3>
+<p>Tubos lanzadores situados en las bandas del buque para defensa cercana. Aunque no es su arma principal, proporcionan una sorpresa letal contra enemigos que intenten aprovechar el ligero blindaje del <strong>Hatchet</strong> para acercarse demasiado.</p>
+<h3><strong>Artillería: Batería Dual de 5 Pulgadas</strong></h3>
+<p>Ocho torretas dobles distribuidas de proa a popa. Su increíble cadencia de fuego permite saturar el tablero con proyectiles de doble propósito, siendo la pesadilla de cualquier escuadrón aéreo y de los destructores enemigos.</p>
+<table><thead><tr><th>Arma (Real)</th><th>Nombre Juego</th><th>Tipo (Asignación)</th><th>Daño</th><th>Pen.</th><th>Recarga (s)</th><th>Peso (t)</th><th>Crew (Min/Opt)</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>5&quot;/38 cal</strong></td><td>[[AL LAC - 5&#x27; Ripshot (5&#x27; 38cal)]]</td><td>AL (Artillería Ligera)</td><td>45</td><td>25</td><td>3.5</td><td>18</td><td>5 / 8</td><td>WIP</td></tr>
+<tr><td><strong>1.1&quot;/75 cal</strong></td><td>[[75mm Stormfire (1.1&#x27; 75cal) AAH LAC]]</td><td>AAH (Anti Aéreo Pesado)</td><td>12</td><td>8</td><td>0.8</td><td>4</td><td>3 / 5</td><td>WIP</td></tr>
+<tr><td><strong>Oerlikon</strong></td><td>[[20mm Ashcannon (Oerlikon) AAL LAC]]</td><td>AAH (Anti Aéreo Pesado)</td><td>8</td><td>5</td><td>0.3</td><td>2</td><td>1 / 3</td><td>WIP</td></tr>
+</tbody></table>
+<hr />
+<h3>==<strong>Sugerencia Táctica para el Hatchet:</strong>==</h3>
+<p>==Debido a su rol, podrías darle la habilidad pasiva <strong>&quot;Muro de Fuego&quot;</strong>: Cada vez que el Hatchet dispara a un objetivo, genera un área de interferencia a su alrededor que reduce la precisión de los ataques enemigos cercanos en un 15%.==</p>
+<p>Slots</p>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>AL</td><td>AL, AAH, AAL</td><td>8</td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td>4</td></tr>
+<tr><td>AAL</td><td>AAL</td><td>8</td></tr>
+<tr><td>TRP</td><td>TRP</td><td>2</td></tr>
+</tbody></table>
+<p>[[Liberty Army Corps]]</p>
+    </article>
+  </main>
+</body>
+</html>

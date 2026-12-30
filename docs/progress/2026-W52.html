@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Avance 2026-W52 (Migración Web Three.js)</title>
+  <style>
+    :root {
+      --bg: #0d131a;
+      --surface: #141e29;
+      --surface-2: #1a2735;
+      --border: #26384b;
+      --text: #e6eef7;
+      --muted: #93a7bd;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
+    code {
+      background: var(--surface-2);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #cfe8ff;
+    }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav style="font-size:0.85rem;color:var(--muted);margin-bottom:0.4rem;">
+      <a href="../../index.html">Inicio</a> /
+      <a href="../project-status.html">Project Status</a> /
+      <a href="../web-migration/index.html">Migración Web</a> /
+      <span style="color:var(--text);">2026-W52</span>
+    </nav>
+    <h1>📅 Avance Semanal — 2026-W52 (2026-12-29)</h1>
+    <div class="meta">Creación completa de <code>pixelfleet-web/</code> (Vite + TypeScript + Three.js + PWA/Capacitor)</div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Hitos 0–5 Completados en <code>pixelfleet-web/</code></h2>
+      <ul>
+        <li><strong>Core & Pipeline Pixel Art:</strong> <code>GameApp</code>, <code>EventBus</code> tipado, <code>ScreenRouter</code>, <code>ObjectPool</code>, <code>AssetManager</code> con <code>THREE.NearestFilter</code>, <code>generateMipmaps = false</code> y shaders <code>ToonPixelMaterial</code> + <code>PixelSeaMaterial</code>.</li>
+        <li><strong>Grilla Hexagonal y Ensamblaje Modular:</strong> <code>HexMath</code> + <code>HexGridMesh</code> (<code>InstancedMesh</code>), catálogos JSON en <code>public/data/</code>, <code>ShipAssembler</code> jerárquico y <code>ShipAppearanceApplier</code> multi-atlas.</li>
+        <li><strong>Sistema de Batalla (<code>BATTLE_SYSTEM_SPEC.md</code>):</strong> Dual-Arena <code>(0,0,0)</code> y <code>(1200,0,0)</code>, cámaras isométricas ortográficas (<code>orthoSize = 8.5</code>), split diagonal <code>1/3</code> en Acción, fin de ronda a <code>150 PTS</code>, incursiones aéreas en Ronda 2, balística de 2 tramos, rumbo 3D fijo, ráfagas AA de 5 disparos, selección en 2 clics y barra jefe enemiga con 3 mini-barras.</li>
+        <li><strong>Partículas Pixel Art (estilo Commandos):</strong> <code>PixelParticleSystem</code> con un único <code>THREE.InstancedMesh</code> (640 partículas 3D con gravedad, fricción y paleta escalonada sin difuminado) + VFX progresivo por sección (<code>&gt;70%</code>, <code>40–70%</code>, <code>1–40%</code>, <code>0%</code>).</li>
+        <li><strong>Pantallas, Persistencia y Móvil:</strong> Menú Principal (con enlace directo a documentación), Selector de Misiones, Editor de Flota, Astillero 3D, Diálogos con retratos pixel-art, persistencia en <code>localStorage</code>, PWA offline (<code>vite-plugin-pwa</code>) y configuración Android (<code>capacitor.config.ts</code>).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Verificación Técnica</h2>
+      <ul>
+        <li><code>npm run typecheck</code>: 0 errores.</li>
+        <li><code>npm test</code>: 6 archivos, 18 pruebas unitarias pasando en Vitest.</li>
+        <li><code>npm run build</code>: Bundle optimizado (<code>index</code> ~135 kB + <code>three-vendor</code> ~523 kB) + Service Worker PWA (43 archivos precacheados).</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

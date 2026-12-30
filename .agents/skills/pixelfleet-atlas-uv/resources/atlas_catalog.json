@@ -1,0 +1,837 @@
+{
+  "global_settings": {
+    "pixels_per_meter": 16,
+    "modular_units_per_meter": 2,
+    "pixel_inset_margin": 0.25,
+    "texture_interpolation": "Closest"
+  },
+  "faction_palettes": {
+    "LAC": {
+      "Measure_1": {
+        "hull_upper": "#3C4146",
+        "hull_lower": "#3C4146",
+        "waterline": "#1A1A1A",
+        "antifouling_red": "#8B3E2F",
+        "deck": "#30373E",
+        "superstructure": "#B7BABC",
+        "weapons": "#3C4146"
+      },
+      "Measure_21": {
+        "hull_upper": "#373E4D",
+        "hull_lower": "#373E4D",
+        "waterline": "#1A1A1A",
+        "antifouling_red": "#8B3E2F",
+        "deck": "#30373E",
+        "superstructure": "#373E4D",
+        "weapons": "#373E4D"
+      },
+      "Measure_22": {
+        "hull_upper": "#959DA5",
+        "hull_lower": "#373E4D",
+        "waterline": "#1A1A1A",
+        "antifouling_red": "#8B3E2F",
+        "deck": "#30373E",
+        "superstructure": "#959DA5",
+        "weapons": "#959DA5"
+      }
+    },
+    "EK": {
+      "Kure": {
+        "hull": "#6D7171",
+        "waterline": null,
+        "antifouling_red": "#7B3F31",
+        "deck": "#C2B280",
+        "superstructure": "#6D7171",
+        "weapons": "#6D7171"
+      },
+      "Sasebo": {
+        "hull": "#505558",
+        "waterline": null,
+        "antifouling_red": "#7B3F31",
+        "deck": "#795548",
+        "superstructure": "#505558",
+        "weapons": "#505558"
+      },
+      "Yokosuka": {
+        "hull": "#5A5E62",
+        "waterline": null,
+        "antifouling_red": "#7B3F31",
+        "deck": "#C2B280",
+        "superstructure": "#5A5E62",
+        "weapons": "#5A5E62"
+      }
+    }
+  },
+  "atlases": {
+    "hull": {
+      "material_name": "M_Atlas_Hull",
+      "surface_index": 0,
+      "godot_guide_tres": "res://Assets/Material/Hull/Hull.tres",
+      "image_path": "Assets/Material/Hull/Textures/Hull_texture_REFERENCE.png",
+      "variants": {
+        "EK_Kure": "Assets/Material/Hull/Textures/Hull_texture_EK_Kure.png"
+      },
+      "resolution": [
+        512,
+        256
+      ],
+      "regions": {
+        "hull_steel_base": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "mode": "TEXEL_CROP",
+          "description": "Planchas de acero naval para francobordo"
+        },
+        "hull_red_lower": {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "mode": "TEXEL_CROP",
+          "description": "Obra viva roja anti-incrustante bajo línea de flotación"
+        },
+        "hull_waterline_boot": {
+          "x": 0,
+          "y": 64,
+          "w": 64,
+          "h": 16,
+          "mode": "FIT_REGION",
+          "description": "Franja negra de línea de flotación (LAC)"
+        },
+        "hull_portholes_strip": {
+          "x": 0,
+          "y": 80,
+          "w": 128,
+          "h": 16,
+          "mode": "TEXEL_CROP",
+          "description": "Franja de ojos de buey (portillos)"
+        }
+      }
+    },
+    "deck": {
+      "material_name": "M_Atlas_Deck",
+      "surface_index": 1,
+      "godot_guide_tres": "res://Assets/Material/Decks/Deck.tres",
+      "image_path": "Assets/Material/Decks/Textures/Deck_texture_REFERENCE.png",
+      "variants": {
+        "EK_Kure": "Assets/Material/Decks/Textures/Deck_texture_EK_Kure.png",
+        "EK_Sasebo": "Assets/Material/Decks/Textures/Deck_texture_EK_Sasebo.png",
+        "LAC_Measure1": "Assets/Material/Decks/Textures/Deck_texture_LAC_Measure1.png"
+      },
+      "resolution": [
+        256,
+        512
+      ],
+      "regions": {
+        "deck_metal_plain": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 192,
+          "mode": "MODULAR_CHUNKS",
+          "category": "deck_metal",
+          "description": "Zona de cubierta metálica azul lisa (4 columnas de 8px x 32 filas)"
+        },
+        "deck_wood_plain": {
+          "x": 0,
+          "y": 192,
+          "w": 64,
+          "h": 192,
+          "mode": "MODULAR_CHUNKS",
+          "category": "deck_wood",
+          "description": "Zona de cubierta de madera/tablones amarilla (4 columnas de 8px x 32 filas)"
+        },
+        "deck_metal_barbette_XL": {
+          "x": 96,
+          "y": 0,
+          "w": 32,
+          "h": 64,
+          "mode": "FIT_REGION",
+          "category": "turret_ring_XL",
+          "description": "Asiento de barbeta circular Extra Grande (Acorazados 14\" a 18\")"
+        },
+        "deck_metal_barbette_L": {
+          "x": 128,
+          "y": 0,
+          "w": 32,
+          "h": 64,
+          "mode": "FIT_REGION",
+          "category": "turret_ring_L",
+          "description": "Asiento de barbeta circular Grande (Cruceros pesados 8\")"
+        },
+        "deck_metal_barbette_M": {
+          "x": 160,
+          "y": 0,
+          "w": 32,
+          "h": 64,
+          "mode": "FIT_REGION",
+          "category": "turret_ring_M",
+          "description": "Asiento de barbeta circular Mediana (Cruceros ligeros y destructores 5\"-6\")"
+        },
+        "deck_metal_barbette_S": {
+          "x": 192,
+          "y": 0,
+          "w": 32,
+          "h": 64,
+          "mode": "FIT_REGION",
+          "category": "turret_ring_S",
+          "description": "Asiento de barbeta circular Pequeña (Montajes menores 3\", 40mm, 20mm)"
+        },
+        "deck_metal_footprint_superstructure": {
+          "x": 96,
+          "y": 64,
+          "w": 32,
+          "h": 64,
+          "mode": "FIT_REGION",
+          "category": "superstructure_footprint",
+          "description": "Huella negra zócalo para puente de mando o casetas"
+        },
+        "grating_walkway": {
+          "x": 64,
+          "y": 128,
+          "w": 32,
+          "h": 64,
+          "mode": "FIT_REGION",
+          "category": "grating",
+          "description": "Rejilla / pasarela metálica de ventilación (Grating strip)"
+        }
+      }
+    },
+    "superstructure": {
+      "material_name": "M_Atlas_Superstructure",
+      "surface_index": 0,
+      "godot_guide_tres": "res://Assets/Material/Superstructure/Structure_texture_GUIDE.tres",
+      "image_path": "Assets/Material/Superstructure/Textures/Structure_texture_REFERENCE.png",
+      "variants": {
+        "EK_Kure": "res://Assets/Material/Superstructure/Structure_texture_EK_Kure.tres",
+        "EK_Sasebo": "res://Assets/Material/Superstructure/Structure_texture_EK_Sasebo.tres"
+      },
+      "resolution": [
+        512,
+        256
+      ],
+      "regions": {
+        "super_steel_wall": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "mode": "TEXEL_CROP",
+          "description": "Mamparo de acero para puente, soporte y casamatas"
+        },
+        "bridge_windows_strip": {
+          "x": 0,
+          "y": 64,
+          "w": 64,
+          "h": 16,
+          "mode": "FIT_REGION",
+          "description": "Ventanas frontales del puente de mando"
+        },
+        "funnel_body_steel": {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "mode": "TEXEL_CROP",
+          "description": "Cuerpo metálico de chimenea / turbina"
+        },
+        "funnel_cap_black": {
+          "x": 64,
+          "y": 64,
+          "w": 32,
+          "h": 32,
+          "mode": "SOLID_PIXEL",
+          "description": "Capuchón negro superior de chimenea"
+        },
+        "funnel_grille_top": {
+          "x": 352,
+          "y": 96,
+          "w": 32,
+          "h": 32,
+          "category": "grating",
+          "description": "Rejilla superior oscura de salida de humo para chimenea"
+        },
+        "super_wall_main_strip": {
+          "x": 0,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "category": "hull_upper",
+          "description": "Tira corrida de mamparos modulares de superestructura con sub-bloques",
+          "tile_size": {
+            "w": 32,
+            "h": 32
+          },
+          "slicing_rule": "MODULAR_CHUNKS",
+          "sub_blocks": [
+            {
+              "index": 0,
+              "offset_x": 0,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "door",
+              "description": "Puerta estanca con escotilla y volante rojo",
+              "allow_random": true
+            },
+            {
+              "index": 1,
+              "offset_x": 32,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "ladder",
+              "description": "Ventana / portillo azul con costura",
+              "allow_random": true
+            },
+            {
+              "index": 2,
+              "offset_x": 64,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "windows",
+              "description": "Pared lisa de acero naval",
+              "allow_random": true
+            },
+            {
+              "index": 3,
+              "offset_x": 96,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Pared lisa de acero naval",
+              "allow_random": true
+            },
+            {
+              "index": 4,
+              "offset_x": 128,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 0, Col 4]",
+              "allow_random": true
+            },
+            {
+              "index": 5,
+              "offset_x": 0,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 1, Col 0]",
+              "allow_random": true
+            },
+            {
+              "index": 6,
+              "offset_x": 32,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 1, Col 1]",
+              "allow_random": true
+            },
+            {
+              "index": 7,
+              "offset_x": 64,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 1, Col 2]",
+              "allow_random": true
+            },
+            {
+              "index": 8,
+              "offset_x": 96,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 1, Col 3]",
+              "allow_random": true
+            },
+            {
+              "index": 9,
+              "offset_x": 128,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 1, Col 4]",
+              "allow_random": true
+            },
+            {
+              "index": 10,
+              "offset_x": 0,
+              "offset_y": 64,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 2, Col 0]",
+              "allow_random": true
+            },
+            {
+              "index": 11,
+              "offset_x": 32,
+              "offset_y": 64,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 2, Col 1]",
+              "allow_random": true
+            },
+            {
+              "index": 12,
+              "offset_x": 64,
+              "offset_y": 64,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 2, Col 2]",
+              "allow_random": true
+            },
+            {
+              "index": 13,
+              "offset_x": 96,
+              "offset_y": 64,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 2, Col 3]",
+              "allow_random": true
+            },
+            {
+              "index": 14,
+              "offset_x": 128,
+              "offset_y": 64,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 2, Col 4]",
+              "allow_random": true
+            },
+            {
+              "index": 15,
+              "offset_x": 0,
+              "offset_y": 96,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 3, Col 0]",
+              "allow_random": true
+            },
+            {
+              "index": 16,
+              "offset_x": 32,
+              "offset_y": 96,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 3, Col 1]",
+              "allow_random": true
+            },
+            {
+              "index": 17,
+              "offset_x": 64,
+              "offset_y": 96,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 3, Col 2]",
+              "allow_random": true
+            },
+            {
+              "index": 18,
+              "offset_x": 96,
+              "offset_y": 96,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 3, Col 3]",
+              "allow_random": true
+            },
+            {
+              "index": 19,
+              "offset_x": 128,
+              "offset_y": 96,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 3, Col 4]",
+              "allow_random": true
+            },
+            {
+              "index": 20,
+              "offset_x": 0,
+              "offset_y": 128,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 4, Col 0]",
+              "allow_random": true
+            },
+            {
+              "index": 21,
+              "offset_x": 32,
+              "offset_y": 128,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 4, Col 1]",
+              "allow_random": true
+            },
+            {
+              "index": 22,
+              "offset_x": 64,
+              "offset_y": 128,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 4, Col 2]",
+              "allow_random": true
+            },
+            {
+              "index": 23,
+              "offset_x": 96,
+              "offset_y": 128,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 4, Col 3]",
+              "allow_random": true
+            },
+            {
+              "index": 24,
+              "offset_x": 128,
+              "offset_y": 128,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 4, Col 4]",
+              "allow_random": true
+            }
+          ]
+        },
+        "bridge_windows_front": {
+          "x": 160,
+          "y": 0,
+          "w": 128,
+          "h": 96,
+          "category": "windows",
+          "description": "Franja frontal de ventanas acristaladas de puente",
+          "tile_size": {
+            "w": 32,
+            "h": 32
+          },
+          "slicing_rule": "MODULAR_CHUNKS",
+          "sub_blocks": [
+            {
+              "index": 0,
+              "offset_x": 0,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "window_front",
+              "description": "Bloque [Fila 0, Col 0]",
+              "allow_random": true
+            },
+            {
+              "index": 1,
+              "offset_x": 32,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "window_end",
+              "description": "Bloque [Fila 0, Col 1]",
+              "allow_random": true
+            },
+            {
+              "index": 2,
+              "offset_x": 64,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "small_windows",
+              "description": "Bloque [Fila 0, Col 2]",
+              "allow_random": true
+            },
+            {
+              "index": 3,
+              "offset_x": 96,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 0, Col 3]",
+              "allow_random": true
+            },
+            {
+              "index": 4,
+              "offset_x": 0,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 1, Col 0]",
+              "allow_random": true
+            },
+            {
+              "index": 5,
+              "offset_x": 32,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 1, Col 1]",
+              "allow_random": true
+            },
+            {
+              "index": 6,
+              "offset_x": 64,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 1, Col 2]",
+              "allow_random": true
+            },
+            {
+              "index": 7,
+              "offset_x": 96,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 1, Col 3]",
+              "allow_random": true
+            },
+            {
+              "index": 8,
+              "offset_x": 0,
+              "offset_y": 64,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 2, Col 0]",
+              "allow_random": true
+            },
+            {
+              "index": 9,
+              "offset_x": 32,
+              "offset_y": 64,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 2, Col 1]",
+              "allow_random": true
+            },
+            {
+              "index": 10,
+              "offset_x": 64,
+              "offset_y": 64,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 2, Col 2]",
+              "allow_random": true
+            },
+            {
+              "index": 11,
+              "offset_x": 96,
+              "offset_y": 64,
+              "w": 32,
+              "h": 32,
+              "tag": "plain",
+              "description": "Bloque [Fila 2, Col 3]",
+              "allow_random": true
+            }
+          ]
+        },
+        "bridge_funnel": {
+          "x": 288,
+          "y": 96,
+          "w": 96,
+          "h": 64,
+          "category": "grating",
+          "description": "Rejilla superior oscura de salida de humo para chimenea",
+          "tile_size": {
+            "w": 32,
+            "h": 32
+          },
+          "slicing_rule": "MODULAR_CHUNKS",
+          "sub_blocks": [
+            {
+              "index": 0,
+              "offset_x": 0,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "funnel_top",
+              "description": "Bloque [Fila 0, Col 0]",
+              "allow_random": true
+            },
+            {
+              "index": 1,
+              "offset_x": 32,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "funnel_top",
+              "description": "Bloque [Fila 0, Col 1]",
+              "allow_random": true
+            },
+            {
+              "index": 2,
+              "offset_x": 64,
+              "offset_y": 0,
+              "w": 32,
+              "h": 32,
+              "tag": "funnel_cover",
+              "description": "Bloque [Fila 0, Col 2]",
+              "allow_random": true
+            },
+            {
+              "index": 3,
+              "offset_x": 0,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "funnel_bottom",
+              "description": "Bloque [Fila 1, Col 0]",
+              "allow_random": true
+            },
+            {
+              "index": 4,
+              "offset_x": 32,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "funnel_bottom",
+              "description": "Bloque [Fila 1, Col 1]",
+              "allow_random": true
+            },
+            {
+              "index": 5,
+              "offset_x": 64,
+              "offset_y": 32,
+              "w": 32,
+              "h": 32,
+              "tag": "funnel_bottom",
+              "description": "Bloque [Fila 1, Col 2]",
+              "allow_random": true
+            }
+          ]
+        },
+        "bridge_deck": {
+          "x": 384,
+          "y": 0,
+          "w": 96,
+          "h": 96,
+          "category": "deck_metal",
+          "description": "Región de 96x96 px"
+        },
+        "bridge_roof": {
+          "x": 288,
+          "y": 0,
+          "w": 96,
+          "h": 96,
+          "category": "deck_metal",
+          "description": "Región de 96x96 px"
+        },
+        "bridge_catwalk": {
+          "x": 160,
+          "y": 96,
+          "w": 128,
+          "h": 64,
+          "category": "deck_metal",
+          "description": "Región de 104x56 px"
+        },
+        "bridge_railing": {
+          "x": 384,
+          "y": 112,
+          "w": 96,
+          "h": 16,
+          "category": "deck_metal",
+          "description": "Región de 96x16 px"
+        },
+        "bridge_mast": {
+          "x": 480,
+          "y": 0,
+          "w": 16,
+          "h": 128,
+          "category": "deck_metal",
+          "description": "Región de 16x96 px"
+        }
+      }
+    },
+    "rails": {
+      "material_name": "M_Atlas_Rails",
+      "surface_index": 1,
+      "godot_guide_tres": "res://Assets/Material/Rails/Ship_rail_GUIDE.tres",
+      "image_path": "Assets/Material/Rails/Textures/Ship_rail_REFERENCE.png",
+      "resolution": [
+        128,
+        128
+      ],
+      "regions": {
+        "rail_standard": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 16,
+          "mode": "TEXEL_CROP",
+          "description": "Barandilla naval con transparencia"
+        }
+      }
+    },
+    "weapons": {
+      "material_name": "M_Atlas_Weapons",
+      "surface_index": 0,
+      "image_path": "Assets/Material/Weapons/Textures/Weapons_texture_REFERENCE.png",
+      "resolution": [
+        512,
+        256
+      ],
+      "regions": {
+        "turret_armor_plate": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "mode": "TEXEL_CROP",
+          "description": "Planchas blindadas de cúpula de torreta"
+        },
+        "barbette_ribbed": {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "mode": "TEXEL_CROP",
+          "description": "Acero cilíndrico de barbeta"
+        },
+        "gun_barrel_dark": {
+          "x": 0,
+          "y": 64,
+          "w": 32,
+          "h": 32,
+          "mode": "SOLID_PIXEL",
+          "description": "Metal pavonado oscuro para cañones"
+        },
+        "blast_bag_canvas": {
+          "x": 32,
+          "y": 64,
+          "w": 32,
+          "h": 32,
+          "mode": "FIT_REGION",
+          "description": "Lona/fuelle de unión del cañón con la torreta"
+        }
+      }
+    }
+  }
+}

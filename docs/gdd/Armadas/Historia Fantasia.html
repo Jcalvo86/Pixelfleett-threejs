@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historia Fantasia — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#armadas">Armadas</a> <span class="sep">/</span> <span class="current">Historia Fantasia</span></nav>
+    <div>
+      <h1>⚓ Historia Fantasia</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h3>I. <strong>El deshielo acelerado (1918–1940)</strong></h3>
+<p>Tras el armisticio de la Primera Guerra Mundial, las naciones comienzan a <strong>reindustrializar sin tregua</strong>, anticipando nuevos conflictos. La quema masiva de combustibles fósiles, ignorando advertencias científicas, acelera el derretimiento de Groenlandia y la Antártida. La comunidad científica es silenciada o ignorada.</p>
+<blockquote>Entre 1925 y 1940, el nivel del mar sube 10 metros. Las grandes potencias se preparan, pero en secreto.</blockquote>
+<hr />
+<h3>II. <strong>El Gran Alzamiento del Mar (1940–1955)</strong></h3>
+<p>El proceso se vuelve imparable. El <strong>nivel del mar sube 200 metros en 15 años</strong>, cubriendo puertos históricos, llanuras agrícolas y zonas densamente pobladas. Millones mueren o migran. La Tierra cambia:</p>
+<ul>
+<li><strong>Europa</strong> se rompe en archipiélagos.</li>
+</ul>
+<ul>
+<li><strong>América del Norte</strong> queda dividida en un cinturón montañoso al oeste (Rocosas) y restos aislados al este.</li>
+</ul>
+<ul>
+<li><strong>Sudamérica</strong> pierde la cuenca del Amazonas; los Andes son la nueva columna vertebral.</li>
+</ul>
+<ul>
+<li><strong>Asia</strong> ve sumergidas casi todas sus costas, pero Siberia y el Tíbet sobreviven.</li>
+</ul>
+<ul>
+<li><strong>África Central y el Cuerno</strong> se convierten en los nuevos altos bastiones.</li>
+</ul>
+<hr />
+<h3>III. <strong>El Reajuste Global (1955–1970)</strong></h3>
+<p>Cinco facciones emergen:</p>
+<ul>
+<li><strong>🔴 Eternal Empire Fleet</strong>: sobrevivientes del Japón montañoso, navegantes entre templos sumergidos y tecnología ancestral.</li>
+</ul>
+<ul>
+<li><strong>⚫ Kaisermarine</strong>: reconstrucción desde los Alpes y fiordos blindados, impulsando la ingeniería extrema como dogma.</li>
+</ul>
+<ul>
+<li><strong>🔵 Liberty Army Corps</strong>: unificación de ciudades flotantes alrededor de las Rocosas, con modularidad y democracia blindada.</li>
+</ul>
+<ul>
+<li><strong>⚪ Royal Dominion Navy</strong>: refugio en Escocia y plataformas aéreas sobre un nuevo imperio extendido por rutas aéreas y marítimas.</li>
+</ul>
+<ul>
+<li><strong>🔴 Red Star Armada</strong>: con vastas extensiones de tierra aún disponibles, controla el agua dulce y los recursos más codiciados.</li>
+</ul>
+<hr />
+<h3>IV. <strong>El Presente: Guerra Fría Naval (1970–)</strong></h3>
+<p>El mapa global ya no se mide en continentes, sino en rutas marítimas, archipiélagos artificiales, <strong>ciudades flotantes</strong> y <strong>fortalezas aéreas</strong>. La tierra se ha vuelto privilegio; el mar, campo de batalla.</p>
+<p>Los conflictos ya no son por ideología, sino por control de recursos, conocimiento hundido y acceso a zonas elevadas.</p>
+<blockquote>Una nueva guerra parece inevitable. Y esta vez, el mundo ya no se hundirá… porque ya lo ha hecho.</blockquote>
+    </article>
+  </main>
+</body>
+</html>

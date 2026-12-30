@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claymore   Acorazado LAC — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#barcos">Barcos</a> <span class="sep">/</span> <span class="current">Claymore   Acorazado LAC</span></nav>
+    <div>
+      <h1>⚓ Claymore   Acorazado LAC</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p><strong><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdaj8AjBhLya4U5DcP5_MaSsBK7H5DiL8dECv3CRSm7xXd9fAOPQ15KgLpNn0nh3vh81dEwzrSgBk9MLqnm4-AKaZE1UjGg3_IThhqy7Bjukq6F3RKEKfkjjRa5D_okicE8puY4QKMndF6jP7Ac_ManNAq0?key=RsRErarsiYTaLAOngyGhlw" alt="USN_Montana.jpg" loading="lazy" /></strong></p>
+<p>El coloso definitivo del arsenal, diseñado para la supremacía absoluta mediante la fuerza bruta. Es más lento que el Tomahawk, pero compensa con una andanada de doce cañones y un blindaje que redefine la resistencia en el tablero.</p>
+<table><thead><tr><th>Basado en</th><th>USS Montana</th></tr></thead><tbody>
+<tr><td>Referencia</td><td><strong><a href="http://www.modelshipgallery.com/gallery/bb/bb-67/350-em/em-index.html">http://www.modelshipgallery.com/gallery/bb/bb-67/350-em/em-index.html</a></strong></td></tr>
+<tr><td>Wikipedia</td><td>https://es.wikipedia.org/wiki/Clase_Montana</td></tr>
+<tr><td></td><td></td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Info</strong></h3>
+<table><thead><tr><th>Categoria</th><th>I</th><th>Uss Montana</th></tr></thead><tbody>
+<tr><td>Tipo</td><td>Acorazado</td><td>Acorazado</td></tr>
+<tr><td>Eslora</td><td>280mts</td><td>280mts</td></tr>
+<tr><td>Velocidad</td><td>52 km/h</td><td></td></tr>
+<tr><td>Resistencia</td><td>75000</td><td></td></tr>
+<tr><td>Armadura</td><td>409</td><td></td></tr>
+<tr><td>Peso</td><td>71000t</td><td></td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Base de Mando: Bastión de Acero</strong></h3>
+<p><strong>Ubicación:</strong> Sobre la cubierta, en el corazón de la superestructura frontal. Cimiento blindado de dimensiones masivas que protege el centro de cómputo y comunicaciones. Su espesor es tal que puede resistir impactos directos de gran calibre sin interrumpir el flujo de datos hacia las baterías.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Casco Claymore</strong></td><td>Hull</td><td>36</td><td>9</td><td>40000</td><td>40000</td><td>409</td><td>hull_x36_LAC_Claymore.glb</td></tr>
+</tbody></table>
+<h3><strong>Torre de Mando: Cresta de Observación</strong></h3>
+<p><strong>Ubicación:</strong> Montada sobre el Bastión de Acero, en la cima frontal. Plataforma de sensores de alta fidelidad que sincroniza las cuatro torres de artillería. Su altura y radares de vanguardia permiten fijar múltiples objetivos simultáneamente con una estabilidad de tiro perfecta.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Puente Claymore</strong></td><td>Bridge</td><td>5</td><td>1.25</td><td>4000</td><td>5000</td><td>200</td><td>WIP</td></tr>
+</tbody></table>
+<h3><strong>Sala de Máquinas A: Núcleo de Energía Primario</strong></h3>
+<p><strong>Ubicación:</strong> Detrás del bloque de mando, bajo la primera chimenea. Planta motriz de alto torque diseñada para mover las 70,000 toneladas del buque. Proporciona la energía necesaria para los sistemas de carga automatizada de las dos primeras torres de artillería.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Motor A Claymore</strong></td><td>Engine</td><td>5</td><td>1.25</td><td>12000</td><td>13000</td><td>250</td><td>WIP</td></tr>
+</tbody></table>
+<h3><strong>Área de Soporte: Ciudadela de Reparaciones</strong></h3>
+<p><strong>Ubicación:</strong> Espacio masivo entre las dos chimeneas. Un hub logístico fuertemente protegido que aloja talleres de ingeniería y control de daños. Permite al <strong>Claymore</strong> regenerar integridad de módulos menores durante el combate, extendiendo su vida útil en oleadas largas.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Soporte Claymore</strong></td><td>Support</td><td>5</td><td>1.25</td><td>3000</td><td>4000</td><td>150</td><td>WIP</td></tr>
+</tbody></table>
+<h3><strong>Sala de Máquinas B: Núcleo de Energía Secundario</strong></h3>
+<p><strong>Ubicación:</strong> Detrás del área de soporte, bajo la segunda chimenea. Segundo sistema de propulsión independiente. Su separación garantiza que, aunque el buque pierda velocidad, nunca pierda la energía eléctrica necesaria para mantener operativas las defensas antiaéreas y las torres traseras.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Motor B Claymore</strong></td><td>Engine</td><td>5</td><td>1.25</td><td>12000</td><td>13000</td><td>250</td><td>WIP</td></tr>
+</tbody></table>
+<h3><strong>Torre de Control Posterior: Vigía de Popa</strong></h3>
+<p><strong>Ubicación:</strong> Detrás de la segunda chimenea, escoltada por las torres de artillería traseras. Estructura de respaldo que coordina el fuego de la mitad posterior del buque. Actúa como un segundo cerebro, permitiendo que el <strong>Claymore</strong> luche en dos direcciones distintas si es rodeado en el tablero.</p>
+<h3><strong>Artillería: Cuádruple Batería de 16 Pulgadas</strong></h3>
+<p><strong>Ubicación:</strong> Dos torres en proa y dos torres en popa (12 cañones en total). La mayor concentración de fuego pesado de la flota. Capaz de lanzar salvas que cubren una superficie extensa del tablero enemigo, garantizando destrucción masiva por saturación y peso de metralla.</p>
+<table><thead><tr><th>Arma (Real)</th><th>Nombre Juego</th><th>Tipo (Asignación)</th><th>Daño</th><th>Pen.</th><th>Recarga (s)</th><th>Peso (t)</th><th>Crew (Min/Opt)</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>16&quot;/50 cal</strong></td><td>[[16&#x27; Hellbore (16&#x27; 50cal) AC LAC]]</td><td>AH (Artillería Pesada)</td><td>200</td><td>120</td><td>15.0</td><td>70</td><td>20 / 30</td><td>WIP</td></tr>
+<tr><td><strong>5&#x27;/54 cal</strong></td><td>[[AL LAC - 5&#x27; WaveBreaker mk2 (5&#x27; 54cal)]]</td><td>AL (Artillería Ligera)</td><td>50</td><td>30</td><td>3.5</td><td>20</td><td>6 / 9</td><td>WIP</td></tr>
+<tr><td><strong>40 mm Bofors</strong></td><td>[[40mm Ironrain (Bofor) AAH LAC]]</td><td>AntiAereoMedio</td><td>20</td><td>10</td><td>1.0</td><td>5</td><td>3 / 6</td><td>WIP</td></tr>
+<tr><td><strong>Oerlikon</strong></td><td>[[20mm Ashcannon (Oerlikon) AAL LAC]]</td><td>AAH (Anti Aéreo Pesado)</td><td>8</td><td>5</td><td>0.3</td><td>2</td><td>1 / 3</td><td>WIP</td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Mecánica sugerida</strong></h3>
+<p>Al tener 4 torres de artillería, podrías permitir que el jugador asigne 2 torres a un objetivo y las otras 2 a otro diferente, algo que los barcos más pequeños no pueden hacer de forma eficiente.</p>
+<p>Slots</p>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>XL</td><td>XL</td><td>4</td></tr>
+<tr><td>L</td><td>L</td><td></td></tr>
+<tr><td>M</td><td>M</td><td></td></tr>
+<tr><td>S</td><td>S</td><td>10</td></tr>
+<tr><td>AAL</td><td>AAL</td><td>25</td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td>36</td></tr>
+</tbody></table>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>XL</td><td>XL</td><td>4</td></tr>
+<tr><td>L</td><td>L</td><td></td></tr>
+<tr><td>M</td><td>M</td><td></td></tr>
+<tr><td>S</td><td>S</td><td>10</td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td>32</td></tr>
+<tr><td>AAL</td><td>AAL</td><td>20</td></tr>
+</tbody></table>
+<p>[[Liberty Army Corps]]</p>
+    </article>
+  </main>
+</body>
+</html>

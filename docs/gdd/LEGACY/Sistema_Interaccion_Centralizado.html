@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Interaccion Centralizado — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">Sistema Interaccion Centralizado</span></nav>
+    <div>
+      <h1>⚓ Sistema Interaccion Centralizado</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Sistema de Interacción Centralizado</h1>
+<h2>📋 <strong>Resumen</strong></h2>
+<p>Este documento describe el sistema de interacción centralizado implementado para optimizar el rendimiento y mejorar la gestión de objetos interactivos en el editor de barcos.</p>
+<h2>🎯 <strong>Objetivo</strong></h2>
+<p><strong>Problema identificado</strong>: El sistema anterior creaba múltiples <code>SlotIndicatorController</code> y <code>InstalledSuperstructureController</code>, cada uno con su propio raycast, causando problemas de rendimiento.</p>
+<p><strong>Solución</strong>: Implementar un sistema centralizado con <code>InteractionManager</code> que maneja todos los raycasts desde un solo punto.</p>
+<hr />
+<h2>🏗️ <strong>Arquitectura del Sistema</strong></h2>
+<h3><strong>Componentes Principales</strong></h3>
+<h4><strong>IInteractable</strong> ✅ <em>IMPLEMENTADO</em></h4>
+<p><strong>Propósito</strong>: Define el contrato que deben implementar todos los objetos interactivos.</p>
+<p><strong>Métodos</strong>:</p>
+<ul>
+<li><code>IsInteractable()</code>: Verifica si el objeto puede ser interactuado</li>
+<li><code>GetInteractionName()</code>: Obtiene el nombre de la interacción</li>
+<li><code>GetControllerId()</code>: Obtiene el ID único del controlador</li>
+<li><code>GetDebugInfo()</code>: Obtiene información de debug</li>
+</ul>
+<h4><strong>BaseInteractableController</strong> ✅ <em>IMPLEMENTADO</em></h4>
+<p><strong>Propósito</strong>: Clase base para todos los controladores de interacción 3D.</p>
+<p><strong>Características</strong>:</p>
+<ul>
+<li>Herencia de <code>MonoBehaviour</code></li>
+<li>Implementación de <code>IInteractable</code></li>
+<li>Gestión de estados visuales</li>
+<li>Sistema de eventos</li>
+</ul>
+<p><strong>Métodos Principales</strong>:</p>
+<ul>
+<li><code>UpdateVisualState()</code>: Actualiza el estado visual</li>
+<li><code>HandleClick()</code>: Maneja el click (virtual)</li>
+<li><code>IsInteractable()</code>: Verifica si es interactuable</li>
+<li><code>GetInteractionName()</code>: Obtiene nombre de interacción</li>
+</ul>
+<h4><strong>InteractionManager</strong> ✅ <em>IMPLEMENTADO</em></h4>
+<p><strong>Propósito</strong>: Sistema centralizado que maneja todos los raycasts y detecta interacciones.</p>
+<p><strong>Características</strong>:</p>
+<ul>
+<li>Raycast único optimizado</li>
+<li>Registro de objetos interactivos</li>
+<li>Sistema de eventos centralizado</li>
+<li>Debug info integrado</li>
+</ul>
+<p><strong>Métodos Principales</strong>:</p>
+<ul>
+<li><code>RegisterInteractable(IInteractable)</code>: Registra un objeto interactivo</li>
+<li><code>UnregisterInteractable(IInteractable)</code>: Desregistra un objeto</li>
+<li><code>ClearAllInteractables()</code>: Limpia todos los objetos registrados</li>
+<li><code>GetRegisteredObjectCount()</code>: Obtiene cantidad de objetos registrados</li>
+</ul>
+<hr />
+<h2>🔄 <strong>Flujo de Interacción</strong></h2>
+<h3><strong>1. Registro de Objetos</strong></h3>
+<pre><code>// Los controladores se registran automáticamente al inicializarse
+interactionManager.RegisterInteractable(this);</code></pre>
+<h3><strong>2. Detección de Click</strong></h3>
+<pre><code>// InteractionManager detecta click y encuentra el objeto más cercano
+IInteractable clickedObject = FindClosestInteractable(raycastHit);</code></pre>
+<h3><strong>3. Ejecución de Acción</strong></h3>
+<pre><code>// Se ejecuta la acción específica del objeto
+clickedObject.HandleClick();</code></pre>
+<h3><strong>4. Actualización Visual</strong></h3>
+<pre><code>// El objeto actualiza su estado visual
+clickedObject.UpdateVisualState();</code></pre>
+<hr />
+<h2>📊 <strong>Optimizaciones Implementadas</strong></h2>
+<h3><strong>Rendimiento</strong></h3>
+<ul>
+<li>✅ <strong>Raycast único</strong>: Un solo raycast por frame</li>
+<li>✅ <strong>LayerMask optimizado</strong>: Solo objetos interactivos</li>
+<li>✅ <strong>Registro centralizado</strong>: Lista única de objetos</li>
+<li>✅ <strong>Eventos eficientes</strong>: Comunicación sin polling</li>
+</ul>
+<h3><strong>Memoria</strong></h3>
+<ul>
+<li>✅ <strong>Cleanup automático</strong>: Objetos se desregistran al destruirse</li>
+<li>✅ <strong>Referencias débiles</strong>: No hay memory leaks</li>
+<li>✅ <strong>Pool de objetos</strong>: Reutilización de componentes</li>
+</ul>
+<h3><strong>Debugging</strong></h3>
+<ul>
+<li>✅ <strong>Información detallada</strong>: Debug info en cada objeto</li>
+<li>✅ <strong>Estados visuales</strong>: Estados claros y visibles</li>
+<li>✅ <strong>Logs centralizados</strong>: Todos los logs en InteractionManager</li>
+</ul>
+<hr />
+<h2>🎮 <strong>Casos de Uso</strong></h2>
+<h3><strong>Slot Indicators</strong></h3>
+<pre><code>// Slot vacío - Mostrar opciones de instalación
+public void OnSlotIndicatorClicked(SlotData slot)
+{
+    // Abrir panel de instalación
+    ShowInstallationPanel(slot);
+}</code></pre>
+<h3><strong>Installed Modules</strong></h3>
+<pre><code>// Módulo instalado - Mostrar opciones de gestión
+public void OnInstalledModuleClicked(InstalledModule module)
+{
+    // Abrir panel de módulo
+    ShowModulePanel(module);
+}</code></pre>
+<h3><strong>Floating Icons</strong></h3>
+<pre><code>// Icono flotante - Interacción genérica
+public void OnFloatingIconClicked(FloatingIconController icon)
+{
+    // Manejar según tipo de slot
+    switch (icon.GetSlotCategory())
+    {
+        case SlotCategory.Superstructure:
+            HandleSuperstructureInteraction(icon);
+            break;
+        case SlotCategory.Weapon:
+            HandleWeaponInteraction(icon);
+            break;
+    }
+}</code></pre>
+<hr />
+<h2>🔧 <strong>Configuración</strong></h2>
+<h3><strong>InteractionManager Setup</strong></h3>
+<pre><code>// En el prefab o GameObject
+[SerializeField] private LayerMask interactableLayer = 8;
+[SerializeField] private float maxInteractionDistance = 100f;
+[SerializeField] private bool showDebugLogs = true;</code></pre>
+<h3><strong>BaseInteractableController Setup</strong></h3>
+<pre><code>// En cada controlador
+[SerializeField] private ControllerMode mode = ControllerMode.ShipBuilding;
+[SerializeField] private InteractionType interactionType = InteractionType.SlotSelection;
+[SerializeField] private VisualState currentVisualState = VisualState.Normal;</code></pre>
+<hr />
+<h2>📈 <strong>Métricas de Rendimiento</strong></h2>
+<h3><strong>Antes (Sistema Anterior)</strong></h3>
+<ul>
+<li>❌ <strong>Múltiples raycasts</strong>: 10-20 raycasts por frame</li>
+<li>❌ <strong>FPS bajo</strong>: 30-40 FPS con muchos indicadores</li>
+<li>❌ <strong>Memory leaks</strong>: Objetos no se limpiaban correctamente</li>
+<li>❌ <strong>Debug difícil</strong>: Información dispersa</li>
+</ul>
+<h3><strong>Después (Sistema Centralizado)</strong></h3>
+<ul>
+<li>✅ <strong>Raycast único</strong>: 1 raycast por frame</li>
+<li>✅ <strong>FPS alto</strong>: 60 FPS constante</li>
+<li>✅ <strong>Memoria limpia</strong>: Cleanup automático</li>
+<li>✅ <strong>Debug fácil</strong>: Información centralizada</li>
+</ul>
+<hr />
+<h2>🚀 <strong>Preparación para Modo Juego</strong></h2>
+<h3><strong>Información de Salud/Estado</strong></h3>
+<pre><code>// Los controladores pueden mostrar información de juego
+public string GetGameplayInfo()
+{
+    return $&quot;Health: {currentHealth}/{maxHealth} | Status: {currentStatus}&quot;;
+}</code></pre>
+<h3><strong>Estados de Combate</strong></h3>
+<pre><code>// Estados específicos para batalla
+public enum CombatState
+{
+    Operational,    // Funcionando normalmente
+    Damaged,        // Dañado
+    Destroyed,      // Destruido
+    Repairing       // En reparación
+}</code></pre>
+<hr />
+<h2>🔍 <strong>Debugging y Testing</strong></h2>
+<h3><strong>Comandos de Debug</strong></h3>
+<pre><code>// Verificar estado del sistema
+[ContextMenu(&quot;Verificar Estado del Sistema&quot;)]
+public void CheckSystemState()
+{
+    Debug.Log($&quot;Objetos registrados: {GetRegisteredObjectCount()}&quot;);
+    Debug.Log($&quot;Último objeto clickeado: {GetLastClickedObject()}&quot;);
+}</code></pre>
+<h3><strong>Información de Debug</strong></h3>
+<pre><code>// Información detallada de cada objeto
+public string GetDebugInfo()
+{
+    return $&quot;ID: {GetControllerId()} | Estado: {currentVisualState} | Interactuable: {IsInteractable()}&quot;;
+}</code></pre>
+<hr />
+<h2>📝 <strong>Notas de Implementación</strong></h2>
+<h3><strong>Compatibilidad</strong></h3>
+<ul>
+<li>✅ <strong>Sistema anterior</strong>: Funciona en paralelo durante transición</li>
+<li>✅ <strong>Migración gradual</strong>: Objetos se migran uno por uno</li>
+<li>✅ <strong>Fallbacks</strong>: Sistema anterior como respaldo</li>
+</ul>
+<h3><strong>Extensibilidad</strong></h3>
+<ul>
+<li>✅ <strong>Nuevos tipos</strong>: Fácil agregar nuevos controladores</li>
+<li>✅ <strong>Nuevas interacciones</strong>: Sistema de eventos flexible</li>
+<li>✅ <strong>Nuevos estados</strong>: Estados visuales extensibles</li>
+</ul>
+<hr />
+<h2>🎯 <strong>Próximos Pasos</strong></h2>
+<h3><strong>Implementaciones Pendientes</strong></h3>
+<ul>
+<li>[ ] <strong>Sistema genérico de FloatingIcons</strong>: Soporte para diferentes tipos de slots</li>
+<li>[ ] <strong>Estados de combate</strong>: Información de salud y estado en modo juego</li>
+<li>[ ] <strong>Animaciones</strong>: Transiciones suaves entre estados</li>
+<li>[ ] <strong>Sonidos</strong>: Feedback auditivo para interacciones</li>
+</ul>
+<h3><strong>Optimizaciones Futuras</strong></h3>
+<ul>
+<li>[ ] <strong>Spatial partitioning</strong>: Para escenas con muchos objetos</li>
+<li>[ ] <strong>LOD system</strong>: Diferentes niveles de detalle</li>
+<li>[ ] <strong>Culling optimizado</strong>: Solo renderizar objetos visibles</li>
+<li>[ ] <strong>Multithreading</strong>: Procesamiento paralelo de interacciones</li>
+</ul>
+<hr />
+<h2>📚 <strong>Referencias</strong></h2>
+<h3><strong>Archivos Relacionados</strong></h3>
+<ul>
+<li><code>Assets/Scripts/Interaction/InteractionManager.cs</code></li>
+<li><code>Assets/Scripts/Interactable/BaseInteractableController.cs</code></li>
+<li><code>Assets/Scripts/Interactable/FloatingIconController.cs</code></li>
+<li><code>Assets/Scripts/ShipEditor/ShipBuilding_Manager.cs</code></li>
+</ul>
+<h3><strong>Documentación Adicional</strong></h3>
+<ul>
+<li><code>docs/FlujoInteraccionEdicion.puml</code>: Diagrama de flujo</li>
+<li><code>docs/ArquitecturaActual.puml</code>: Arquitectura del sistema</li>
+</ul>
+<hr />
+<p><strong>Última actualización</strong>: Diciembre 2024</p>
+<p><strong>Versión</strong>: 1.0</p>
+<p><strong>Estado</strong>: Sistema implementado y funcional</p>
+<hr />
+<h2>🔄 <strong>Sistema Genérico de FloatingIcons</strong></h2>
+<h3><strong>Diferencias entre ModuleCategory y SlotCategory</strong></h3>
+<h4><strong>ModuleCategory</strong> (¿Qué estoy editando?)</h4>
+<ul>
+<li><strong>Propósito</strong>: Define qué tipo de módulo se está editando/seleccionando actualmente</li>
+<li><strong>Uso</strong>: Controla qué paneles de UI mostrar, qué inventario cargar, etc.</li>
+<li><strong>Ejemplo</strong>: Cuando el usuario selecciona &quot;Armas&quot; en el editor, <code>currentModuleCategory = ModuleCategory.Weapon</code></li>
+</ul>
+<pre><code>public enum ModuleCategory
+{
+    Hull,           // Editando cascos
+    Superstructure, // Editando superestructuras  
+    Weapon,         // Editando armas
+    Object          // Editando objetos
+}</code></pre>
+<h4><strong>SlotCategory</strong> (¿Qué tipo de slot es este?)</h4>
+<ul>
+<li><strong>Propósito</strong>: Define qué tipo de slot es (independientemente del módulo que se esté editando)</li>
+<li><strong>Uso</strong>: Determinar qué icono mostrar, qué lógica de interacción aplicar</li>
+<li><strong>Ejemplo</strong>: Un slot de arma siempre es <code>SlotCategory.Weapon</code>, aunque estés editando superestructuras</li>
+</ul>
+<pre><code>public enum SlotCategory
+{
+    Superstructure, // Slots para superestructuras
+    Weapon,         // Slots para armas  
+    Object,         // Slots para objetos
+    Hull            // Slots del casco
+}</code></pre>
+<h3><strong>Ejemplo Práctico de Diferencias</strong></h3>
+<pre><code>// El usuario está editando armas
+currentModuleCategory = ModuleCategory.Weapon;
+
+// Pero los slots que ve pueden ser de diferentes tipos:
+slot1.slotCategory = SlotCategory.Superstructure; // Slot en una superestructura
+slot2.slotCategory = SlotCategory.Weapon;         // Slot directo en el casco</code></pre>
+<h3><strong>SlotInteractionType</strong> (¿Qué tipo de interacción tiene este slot?)</h3>
+<pre><code>public enum SlotInteractionType
+{
+    EmptySlot,      // Slot vacío - &quot;Instalar módulo aquí&quot;
+    InstalledModule, // Módulo instalado - &quot;Seleccionar/Remover módulo&quot;
+    Placeholder      // Modo placeholder - &quot;No disponible&quot;
+}</code></pre>
+<h3><strong>Flujo de Interacción Genérico</strong></h3>
+<pre><code>// 1. Usuario selecciona categoría de módulo
+SetModuleCategory(ModuleCategory.Superstructure);
+
+// 2. Se muestran iconos según tipo de slot
+ShowEmptySlotIndicators(ModuleCategory.Superstructure); // Muestra iconos en slots vacíos
+
+// 3. Cuando instala una superestructura
+InstallModule(module, slot);
+ShowInstalledModuleIndicators(); // Muestra iconos en módulos instalados
+
+// 4. Cuando hace click en un icono
+// - Si es slot vacío: Abre panel de instalación
+// - Si es módulo instalado: Abre panel de módulo</code></pre>
+<h3><strong>Ventajas del Sistema Genérico</strong></h3>
+<ol>
+<li><strong>Flexibilidad</strong>: Maneja tanto slots vacíos como módulos instalados</li>
+<li><strong>Reutilización</strong>: Un solo controlador para todos los tipos</li>
+<li><strong>Escalabilidad</strong>: Fácil agregar nuevos tipos de slots</li>
+<li><strong>Claridad</strong>: Separación clara entre tipos de interacción</li>
+</ol>
+<h3><strong>Arquitectura Propuesta</strong></h3>
+<pre><code>// FloatingIconController genérico
+public class FloatingIconController : BaseInteractableController
+{
+    [SerializeField] private SlotData slotData;           // Tipo genérico
+    [SerializeField] private SlotCategory slotCategory;   // Categoría del slot
+    [SerializeField] private SlotInteractionType interactionType; // Tipo de interacción
+    [SerializeField] private InstalledModule installedModule; // Módulo instalado (si existe)
+    
+    // Métodos de inicialización
+    public void InitializeForEmptySlot(SlotData slot, ShipBuilding_Manager manager, SlotCategory category);
+    public void InitializeForInstalledModule(InstalledModule module, ShipBuilding_Manager manager);
+    
+    // Manejo de clicks según tipo
+    protected override void HandleClick()
+    {
+        switch (interactionType)
+        {
+            case SlotInteractionType.EmptySlot:
+                buildingManager.OnSlotIndicatorClicked(slotData);
+                break;
+            case SlotInteractionType.InstalledModule:
+                buildingManager.OnInstalledModuleClicked(installedModule);
+                break;
+        }
+    }
+}</code></pre>
+<h3><strong>Integración con InteractionManager</strong></h3>
+<pre><code>// Métodos genéricos en InteractionManager
+public FloatingIconController CreateFloatingIconForEmptySlot(SlotData slot, ShipBuilding_Manager buildingManager, SlotCategory category);
+public FloatingIconController CreateFloatingIconForInstalledModule(InstalledModule module, ShipBuilding_Manager buildingManager);</code></pre>
+<h3><strong>Beneficios de esta Arquitectura</strong></h3>
+<ul>
+<li><strong>Reutilización</strong>: Un solo <code>FloatingIconController</code> para todos los tipos</li>
+<li><strong>Flexibilidad</strong>: Maneja tanto slots vacíos como módulos instalados</li>
+<li><strong>Escalabilidad</strong>: Fácil agregar nuevos tipos de slots</li>
+<li><strong>Consistencia</strong>: Mismo comportamiento visual para todos los iconos</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ship_ek_neko",
+    "shipName": "EK Neko",
+    "hullId": "ek_neko",
+    "installations": [
+      { "slotPath": "Puente", "superstructureId": "neko_bridge_senri" },
+      { "slotPath": "Soporte", "superstructureId": "neko_support_hojo" },
+      { "slotPath": "Sala de maquinas", "superstructureId": "neko_engine_tatsumaki" },
+      { "slotPath": "Artilleria de proa", "weaponId": "ek_al_do98" },
+      { "slotPath": "Artilleria de popa", "weaponId": "ek_al_do98" },
+      { "slotPath": "Puente/Antiaereo frontal", "weaponId": "aal_generic" },
+      { "slotPath": "Puente/Radar de techo", "objectId": "radar_type22" },
+      { "slotPath": "Soporte/Foco de busqueda", "objectId": "searchlight" },
+      { "slotPath": "Sala de maquinas/Antiaereo babor", "weaponId": "aal_generic" },
+      { "slotPath": "Sala de maquinas/Antiaereo estribor", "weaponId": "aal_generic" }
+    ],
+    "appearance": {
+      "hullTexture": "/assets/textures/Hull_texture_EK_Kure.png",
+      "deckTexture": "/assets/textures/Deck_texture_EK_Kure.png",
+      "hullMaterialSlotIndex": 1,
+      "deckMaterialSlotIndex": 0,
+      "superstructureTexture": "/assets/textures/Structure_texture_EK_Kure.png",
+      "weaponTexture": "/assets/textures/Weapon_texture_Kuro.png"
+    }
+  },
+  {
+    "id": "ship_uss_ward",
+    "shipName": "USS Ward",
+    "hullId": "lac_uss_ward",
+    "installations": [
+      { "slotPath": "Puente de mando", "superstructureId": "ward_bridge" },
+      { "slotPath": "Sala de máquinas", "superstructureId": "ward_engine" },
+      { "slotPath": "Soporte", "superstructureId": "ward_support" },
+      { "slotPath": "Cañon de proa", "weaponId": "lac_al_ripshot" },
+      { "slotPath": "Espacio posterior", "objectId": "small_crane" },
+      { "slotPath": "Cañon de popa", "weaponId": "aal_generic" }
+    ],
+    "appearance": {
+      "hullTexture": "/assets/textures/Hull_texture_LAC_Measure1.png",
+      "deckTexture": "/assets/textures/Deck_texture_EK_Kure.png",
+      "hullMaterialSlotIndex": 1,
+      "deckMaterialSlotIndex": 0,
+      "weaponTexture": "/assets/textures/Weapon_texture_Kuro.png"
+    }
+  }
+]

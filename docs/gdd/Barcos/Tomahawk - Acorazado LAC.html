@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomahawk   Acorazado LAC — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#barcos">Barcos</a> <span class="sep">/</span> <span class="current">Tomahawk   Acorazado LAC</span></nav>
+    <div>
+      <h1>⚓ Tomahawk   Acorazado LAC</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p><strong><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfib3QoLtBfKa2HJ9WUkOtvFs9hicMN4vxBE2fP44Uslxgq8w_uXxQI7vFzLdtDqlGDxwT09d4LoLdxqBnp6OrS-Lph3ejPQFjgOCe3keGpzqDEIwZcH6bG-zbENtjgpB0sA1Uu9NaHs5lIRd2VMemBR7o?key=RsRErarsiYTaLAOngyGhlw" alt="USN_Iowa.jpg" loading="lazy" /></strong></p>
+<p>La unión perfecta entre velocidad extrema y artillería pesada. Diseñado para perseguir y destruir cualquier unidad de la flota enemiga, el Tomahawk es una fortaleza móvil que dicta el ritmo de la batalla gracias a su capacidad de posicionamiento superior en el tablero.</p>
+<table><thead><tr><th>Basado en</th><th>USS Iowa</th></tr></thead><tbody>
+<tr><td>Referencia</td><td><strong><a href="http://www.modelshipgallery.com/gallery/bb/bb-60/350-em/em-index.html">http://www.modelshipgallery.com/gallery/bb/bb-60/350-em/em-index.html</a></strong></td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Info</strong></h3>
+<table><thead><tr><th>Tipo</th><th>H Acorazado</th></tr></thead><tbody>
+<tr><td>Eslora</td><td>270 mts</td></tr>
+<tr><td>Velocidad</td><td>61 km/h</td></tr>
+<tr><td>Resistencia</td><td>58000</td><td></td></tr>
+<tr><td>Armadura</td><td>307</td><td></td></tr>
+<tr><td>Peso</td><td>57000t</td><td></td></tr>
+</tbody></table>
+<h3><strong>Casco: Chasis de Proa de Bulbo</strong></h3>
+<p><strong>Ubicación:</strong> Base del buque. Estructura alargada con una proa afilada diseñada para cortar el agua a altas velocidades. Su diseño hidrodinámico le permite moverse tan rápido como un crucero, pero con el blindaje de un acorazado pesado para absorber impactos frontales.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Casco Tomahawk</strong></td><td>Hull</td><td>32</td><td>8</td><td>30000</td><td>30000</td><td>307</td><td>hull_x32_LAC_Tomahawk.glb</td></tr>
+</tbody></table>
+<h3><strong>Base de Mando: Ciudadela Blindada</strong></h3>
+<p><strong>Ubicación:</strong> Sobre la cubierta, justo delante de la primera chimenea. Cilindro masivo de acero reforzado que protege los sistemas de cómputo y el centro de información de combate. Es el corazón vital que mantiene la operatividad del buque incluso bajo fuego directo de grueso calibre.</p>
+<h3><strong>Torre de Mando: Director Táctico</strong></h3>
+<p><strong>Ubicación:</strong> Montado sobre la base de mando, en el punto más alto de la superestructura frontal. Estructura cargada de radares y telémetros que detecta enemigos a distancias virtuales extremas. Proporciona un bono masivo de precisión a las baterías principales mientras sus sensores permanezcan operativos.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Puente Tomahawk</strong></td><td>Bridge</td><td>4</td><td>1</td><td>3000</td><td>3000</td><td>150</td><td>WIP</td></tr>
+</tbody></table>
+<h3><strong>Sala de Máquinas A: Planta de Potencia Frontal</strong></h3>
+<p><strong>Ubicación:</strong> Justo detrás del puente de mando, coronada por la primera chimenea. Primer núcleo motriz independiente. Genera la energía necesaria para alimentar los radares de búsqueda y la rotación de las torretas delanteras, además de proporcionar el empuje inicial para la alta velocidad del buque.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Motor A Tomahawk</strong></td><td>Engine</td><td>4</td><td>1</td><td>10000</td><td>10000</td><td>200</td><td>WIP</td></tr>
+</tbody></table>
+<h3><strong>Área de Soporte: Ciudadela Logística</strong></h3>
+<p><strong>Ubicación:</strong> Espacio central entre las dos chimeneas. Sección que centraliza el control de daños y la red de defensa antiaérea secundaria. Al estar protegida en el centro del buque, actúa como el pulmón logístico que mantiene los sistemas críticos activos bajo fuego intenso.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Soporte Tomahawk</strong></td><td>Support</td><td>4</td><td>1</td><td>4000</td><td>5000</td><td>100</td><td>WIP</td></tr>
+</tbody></table>
+<h3><strong>Sala de Máquinas B: Planta de Potencia Posterior</strong></h3>
+<p><strong>Ubicación:</strong> Detrás del área de soporte, coronada por la segunda chimenea. Segundo núcleo motriz autónomo. Esta separación física de la Sala A asegura que el <strong>Tomahawk</strong> nunca quede a la deriva en el tablero, manteniendo su capacidad de maniobra incluso tras recibir daños catastróficos.</p>
+<table><thead><tr><th>Modulo</th><th>Tipo</th><th>Tamaño (u)</th><th>Hex</th><th>Peso (t)</th><th>Resistencia (HP)</th><th>Armadura</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>Motor B Tomahawk</strong></td><td>Engine</td><td>4</td><td>1</td><td>10000</td><td>10000</td><td>200</td><td>WIP</td></tr>
+</tbody></table>
+<h3><strong>Plataforma de Aviación: Rampa de Popa</strong></h3>
+<p><strong>Ubicación:</strong> Cubierta trasera, detrás de la última torreta de artillería. Espacio despejado con catapultas para aeronaves de exploración. Permite al buque extender su rango de visión, revelando la posición de los enemigos antes de que estos puedan detectar la silueta del <strong>Tomahawk</strong>.</p>
+<h3><strong>Módulo de Mando Secundario: Torre de Reserva</strong></h3>
+<p><strong>Ubicación:</strong> Justo detrás de la segunda chimenea y delante de la tercera torre de artillería. Esta estructura actúa como un duplicado del cerebro del buque. Aloja un segundo conjunto de telémetros y directores de tiro que permiten al <strong>Tomahawk</strong> seguir disparando con precisión si el puente principal es destruido. Además, sirve como soporte para los radares de vigilancia aérea trasera.</p>
+<h3><strong>Artillería: Batería Principal de 16 Pulgadas (Mk 7)</strong></h3>
+<p><strong>Ubicación:</strong> Dos torres en la sección delantera y una en la sección trasera. Cañones de largo alcance con una capacidad de perforación devastadora. Son capaces de disparar proyectiles &quot;super-pesados&quot; que ignoran los blindajes inclinados, convirtiendo cada impacto en un daño crítico casi asegurado.</p>
+<table><thead><tr><th>Arma (Real)</th><th>Nombre Juego</th><th>Tipo (Asignación)</th><th>Daño</th><th>Pen.</th><th>Recarga (s)</th><th>Peso (t)</th><th>Crew (Min/Opt)</th><th>Modelo 3D</th></tr></thead><tbody>
+<tr><td><strong>16&quot;/50 cal</strong></td><td>[[16&#x27; Hellbore (16&#x27; 50cal) AC LAC]]</td><td>AH (Artillería Pesada)</td><td>200</td><td>120</td><td>15.0</td><td>70</td><td>20 / 30</td><td>WIP</td></tr>
+<tr><td><strong>5&quot;/38cal</strong></td><td>[[AL LAC - 5&#x27; Ripshot (5&#x27; 38cal)]]</td><td>AL (Artillería Ligera)</td><td>45</td><td>25</td><td>3.5</td><td>18</td><td>5 / 8</td><td>WIP</td></tr>
+<tr><td><strong>40 mm Bofors</strong></td><td>[[40mm Ironrain (Bofor) AAH LAC]]</td><td>AntiAereoMedio</td><td>20</td><td>10</td><td>1.0</td><td>5</td><td>3 / 6</td><td>WIP</td></tr>
+<tr><td><strong>Oerlikon</strong></td><td>[[20mm Ashcannon (Oerlikon) AAL LAC]]</td><td>AAH (Anti Aéreo Pesado)</td><td>8</td><td>5</td><td>0.3</td><td>2</td><td>1 / 3</td><td>WIP</td></tr>
+</tbody></table>
+<p>Slots</p>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>XL</td><td>XL</td><td>3</td></tr>
+<tr><td>L</td><td>L</td><td></td></tr>
+<tr><td>M</td><td>M</td><td></td></tr>
+<tr><td>S</td><td>S</td><td>10</td></tr>
+<tr><td>AAL</td><td>AAL</td><td>18</td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td>50</td></tr>
+</tbody></table>
+<p>[[Liberty Army Corps]]</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raion   Acorazado EK — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#barcos">Barcos</a> <span class="sep">/</span> <span class="current">Raion   Acorazado EK</span></nav>
+    <div>
+      <h1>⚓ Raion   Acorazado EK</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p><strong><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdoQlRWgaLDagsAJK8ELGbqZU5bbG9Q8A6aU1miOZH5FKxweLXrrlvaV3Bo7LX1YO8HprkPGY_bhWMgLia6-E3ix82n5ychNP45LtLryHAv62DP_9Xg4D1hVmQ0CPmUT6WN35r6aH0Nu8q_RqVPK1UqmV0?key=RsRErarsiYTaLAOngyGhlw" alt="IJN_Yamato.jpg" loading="lazy" /></strong></p>
+<p>La culminación del poder naval del <strong>Kaigun Eterno</strong>. Un depredador absoluto diseñado con un único propósito: hundir cualquier buque enemigo de un solo impacto. Su mera presencia en el tablero anula la moral enemiga y dicta el ritmo de la batalla.</p>
+<table><thead><tr><th>Basado en</th><th><strong>Design A-150</strong></th></tr></thead><tbody>
+<tr><td>Referencia</td><td>https://en.wikipedia.org/wiki/Design_A-150_battleship</td></tr>
+</tbody></table>
+<hr />
+<hr />
+<h3><strong>Info</strong></h3>
+<table><thead><tr><th>Categoria</th><th>I</th><th></th></tr></thead><tbody>
+<tr><td>Tipo</td><td>Acorazado</td><td></td></tr>
+<tr><td>Eslora</td><td>280+ mts</td><td></td></tr>
+<tr><td>Velocidad</td><td>56 km/h</td><td></td></tr>
+<tr><td>Resistencia</td><td>85000</td><td></td></tr>
+<tr><td>Armadura</td><td>460</td><td></td></tr>
+<tr><td>Peso</td><td>80000t+</td><td></td></tr>
+<tr><td>Peso Casco</td><td>28500t</td><td></td></tr>
+</tbody></table>
+<hr />
+<h3><strong>Casco: Blindaje Soberano Raion</strong></h3>
+<p>Chasis de dimensiones titánicas con el cinturón de acero más denso jamás forjado. Su estructura está diseñada para absorber la energía de retroceso de cañones de calibre extremo, manteniendo una estabilidad de plataforma superior incluso en fuego sostenido.</p>
+<hr />
+<h3><strong>Módulo de Mando: Ciudadela de Observación</strong></h3>
+<p>Torre de mando reforzada que integra sistemas de cálculo balístico de vanguardia. Su altura y óptica avanzada permiten detectar las firmas de calor del tablero enemigo, garantizando que sus escasos pero letales disparos nunca fallen su objetivo.</p>
+<hr />
+<h3><strong>Sala de Máquinas: Núcleo de Energía Primordial</strong></h3>
+<p>Complejo sistema de propulsión de alta presión que genera la energía necesaria para mover este coloso. Su diseño prioriza el suministro eléctrico constante para los mecanismos de carga automatizada de las baterías principales y los sistemas de defensa activa.</p>
+<hr />
+<h3><strong>Área de Soporte: Centro de Control de Daños</strong></h3>
+<p>Sección interna altamente compartimentada que aloja equipos de reparación de emergencia. Permite al buque sellar brechas y extinguir incendios de forma casi instantánea, convirtiendo al <strong>Raion</strong> en una unidad virtualmente imposible de hundir por medios convencionales.</p>
+<hr />
+<h3><strong>Plataforma de Popa: Nodo de Vigilancia Total</strong></h3>
+<p>Zona de servicios situada detrás de la superestructura que coordina el reconocimiento aéreo y la defensa de retaguardia. Asegura que el buque mantenga una visión de 360 grados sobre el tablero, evitando emboscadas de unidades ligeras o submarinos.</p>
+<hr />
+<h3><strong>Artillería: Cañón Devastador de 510mm</strong></h3>
+<p>La pieza de artillería más potente de la historia. Aunque cuenta con menos cañones que el Tora, cada proyectil tiene un radio de explosión masivo que ignora el blindaje enemigo, destruyendo múltiples módulos con un solo impacto directo.</p>
+<hr />
+<h3>==<strong>Mecánica única para el Raion:</strong>==</h3>
+<p>==Dado que el diseño A-150 se centra en cañones de <strong>510mm (20 pulgadas)</strong>, el <strong>Raion</strong> podría tener la mecánica <strong>&quot;Overkill&quot;</strong>: si el daño infligido supera la salud del módulo enemigo, el daño restante se transfiere automáticamente al HP del casco o a un módulo adyacente en el tablero.==</p>
+<hr />
+<h3><strong>Slots</strong></h3>
+<table><thead><tr><th>Slot Base</th><th>Soporta (Equipamiento Posible)</th><th>Posiciones</th></tr></thead><tbody>
+<tr><td>M</td><td>M</td><td></td></tr>
+<tr><td>S</td><td>S</td><td></td></tr>
+<tr><td>AAL</td><td>AAL</td><td></td></tr>
+<tr><td>AAH</td><td>AAH, AAL</td><td></td></tr>
+</tbody></table>
+<p>[[Eternal Kaigun]]</p>
+    </article>
+  </main>
+</body>
+</html>

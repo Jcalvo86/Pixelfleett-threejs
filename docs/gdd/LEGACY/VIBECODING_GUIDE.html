@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIBECODING GUIDE — PixelFleet GDD</title>
+  <style>
+:root {
+  --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+  --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+  --accent: #38bdf8; --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+header nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; }
+header nav a:hover { text-decoration: underline; }
+.breadcrumbs {
+  width: 100%; font-size: 0.85rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+}
+.breadcrumbs a { color: var(--accent); text-decoration: none; margin: 0; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .sep { color: var(--muted); }
+.breadcrumbs .current { color: var(--text); font-weight: 500; }
+main { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+article, section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { color: var(--text); margin-top: 1.4rem; margin-bottom: 0.6rem; }
+article > h1:first-child { margin-top: 0; color: var(--accent); }
+h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+p { margin: 0.6rem 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.75rem 0; display: block; border: 1px solid var(--border); }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0.8rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface-2); color: var(--muted); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--surface-2); color: var(--accent); }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.card {
+  display: block; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text);
+  font-size: 0.92rem;
+}
+.card:hover { border-color: var(--accent); color: var(--accent); }
+.cat-title { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+.crumb { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html">Inicio</a> <span class="sep">/</span> <a href="../index.html">GDD</a> <span class="sep">/</span> <a href="../index.html#legacy">LEGACY</a> <span class="sep">/</span> <span class="current">VIBECODING GUIDE</span></nav>
+    <div>
+      <h1>⚓ VIBECODING GUIDE</h1>
+    </div>
+    <nav>
+      <a href="../index.html">← Índice GDD</a>
+      <a href="../../../index.html">Portal</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p>Playbook de Contexto para Vibe Coding en Unity</p>
+<p>1) Snapshot del Proyecto (máx. 10 líneas)</p>
+<p>Resume lo imprescindible para que el modelo “entienda el mundo”.</p>
+<p>Motor/versión: Unity 20xx.x URP/BIRP, .NET x.x.</p>
+<p>Plataforma(s) destino: PC/Android/iOS/WebGL/Consola.</p>
+<p>Patrón base: Arquitectura por Capas / ECS / MVVM / Handlers–Phases–UIControllers–System (el que uses).</p>
+<p>Input: New Input System / Legacy.</p>
+<p>Networking (si aplica): Mirror / Photon Fusion / Netcode… (modo host/cliente/autoridad).</p>
+<p>Persistencia: ScriptableObjects para config, JSON para runtime, PlayerPrefs solo prototipo.</p>
+<p>Escena raíz y bootstrap: Boot.unity, Game.unity, etc.</p>
+<p>Namespaces: Company.Product.Módulo.</p>
+<p>Estilo C#: PascalCase (tipos), camelCase (públicos), _snakeCase (privados serializados), SerializeField en campos privados que vayan a Inspector.</p>
+<p>Copia este snapshot al inicio de cada pedido y mantenlo actualizado.</p>
+<p>2) Ficha de Funcionalidad (Rellenable)</p>
+<p>Usa esta plantilla para cada feature. Entregarás esto antes de pedir código.</p>
+<p>2.1 Objetivo (una frase)</p>
+<p>“Permitir que el jugador recoja ítems del suelo y estos pasen al inventario.”</p>
+<p>2.2 Alcance (DoR – definición de listo para empezar)</p>
+<p>Entradas: (tecla, evento, trigger, RPC…)</p>
+<p>Salidas: (UI actualizada, evento de dominio, log, métrica)</p>
+<p>Límites: (qué NO hará esta versión)</p>
+<p>Éxito observable: (cómo sé que funciona sin mirar el código)</p>
+<p>2.3 Encaje Arquitectónico</p>
+<p>Capa: (Dominio / Infra / UI / Networking / Data)</p>
+<p>Rol dentro de tu marco: Handler / Phase / UIController / System / Service.</p>
+<p>Comunicación: (Eventos C# / ScriptableObject Events / Mensajería / Interfaces).</p>
+<p>Persistencia: (nada / SO config / JSON runtime).</p>
+<p>2.4 Colaboradores y Contratos</p>
+<p>Scripts existentes a coordinar (exactos):</p>
+<p>PlayerSync, InventorySystem, UI/InventoryPanel, Managers/NetworkGameManager</p>
+<p>Prefabs/Escenas: Player.prefab, PickupItem.prefab, Game.unity</p>
+<p>Data Contracts (clases/structs/enums):</p>
+<p>ItemId : enum, ItemStack { ItemId id; int amount; }</p>
+<p>Eventos (firma + quién los emite/escucha):</p>
+<p>event Action&lt;ItemStack&gt; OnItemPicked; // emite: PickupHandler, escucha: InventorySystem</p>
+<p>Errores/estados a contemplar: inventario lleno, ítem inválido, latencia.</p>
+<p>2.5 Reglas de Nomenclatura y Carpetas</p>
+<p>Carpetas:</p>
+<p>Scripts/Handlers/, Scripts/Systems/, Scripts/UI/, Scripts/Domain/, Prefabs/Items/</p>
+<p>Clases: PickupHandler, PickupValidator, PickupGizmosDrawer</p>
+<p>Assets: SO_Items.asset, VFX_Pickup.prefab</p>
+<p>Namespaces: Company.Project.Inventory</p>
+<p>2.6 Requisitos No Funcionales</p>
+<p>Rendimiento: sin GC spikes; Update() sin asignaciones.</p>
+<p>Multijugador (si aplica): autoridad del servidor / validación anti-trampas.</p>
+<p>Testeabilidad: mínimo 2 PlayMode tests y 1 EditMode test.</p>
+<p>Observabilidad: Debug.unityLogger + ILogSink (si tienes), contador de métricas.</p>
+<p>2.7 Definición de Hecho (DoD)</p>
+<p>✅ Código compila sin warnings (analyzer activo).</p>
+<p>✅ Funciona en Editor y build target (ej. Android).</p>
+<p>✅ Tests pasan (≥90% líneas del módulo si usas cobertura).</p>
+<p>✅ Sin NullReferenceException en flujo feliz.</p>
+<p>✅ Documentación breve en comentario de cabecera + README del módulo.</p>
+<p>✅ PR con checklist (abajo).</p>
+<p>3) Preguntas que el Modelo Debe Responder Antes de Codar</p>
+<p>Incluye siempre este bloque; obliga al modelo a confirmar supuestos:</p>
+<p>¿Con qué scripts existentes debo integrarme y en qué dirección fluye la info?</p>
+<p>¿Qué eventos voy a emitir/escuchar y cuál es su firma exacta?</p>
+<p>¿Qué contratos de datos se crean o reutilizan (clases/structs/enums) y dónde viven?</p>
+<p>¿Qué clases nuevas propone (nombres + responsabilidades SRP)?</p>
+<p>¿Qué escena/prefab debo modificar y qué componentes añado (lista exacta)?</p>
+<p>¿Qué nomenclatura y carpetas usaré para mantener consistencia?</p>
+<p>¿Qué errores y edge cases cubriré y cómo se reportan?</p>
+<p>¿Cómo se prueba (pasos manuales + tests automatizados) y cómo mido éxito?</p>
+<p>¿Hay consideraciones de red (autoridad, latencia, reconciliación) o rendimiento?</p>
+<p>¿Qué alternativa de diseño descarto y por qué?</p>
+<p>Pide al modelo que responda estas 10 en viñetas antes de entregar el código final.</p>
+<p>4) Prompt Base (cópialo y pégalo, y rellena lo que está en mayúsculas)</p>
+<p>Contexto del proyecto:</p>
+<ul>
+<li>Unity: VERSION_UNITY, Pipeline: RENDER_PIPELINE, Plataformas: PLAT1/PLAT2</li>
+<li>Arquitectura: PATRON (Handlers–Phases–UIControllers–System)</li>
+<li>Networking (si aplica): NET_STACK (modo AUTORIDAD)</li>
+<li>Input: INPUT_STACK</li>
+<li>Namespaces: Company.Project.Módulo</li>
+<li>Estructura de carpetas: Scripts/{Domain,Handlers,Systems,UI}, Prefabs/, SO/</li>
+</ul>
+<p>Funcionalidad a implementar (una frase):</p>
+<ul>
+<li>OBJETIVO: DESCRIBE_OBJ</li>
+</ul>
+<p>Alcance:</p>
+<ul>
+<li>Entradas: ENTRADAS</li>
+<li>Salidas: SALIDAS</li>
+<li>Límites: LIMITES</li>
+<li>Éxito observable: EXITO</li>
+</ul>
+<p>Colaboradores y contratos:</p>
+<ul>
+<li>Scripts a coordinar: LISTA_SCRIPTS</li>
+<li>Prefabs/Escenas: LISTA_PREFABS</li>
+<li>Data Contracts existentes/nuevos: LISTA_CONTRATOS</li>
+<li>Eventos: LISTA_EVENTOS (firma y ownership)</li>
+</ul>
+<p>Reglas de nomenclatura y carpetas:</p>
+<ul>
+<li>Clases: LISTA_CLASES</li>
+<li>Namespaces: Company.Project.Módulo</li>
+<li>Carpetas destino: LISTA_CARPETAS</li>
+</ul>
+<p>No funcionales:</p>
+<ul>
+<li>Rendimiento: REQ_PERF</li>
+<li>Networking: REQ_NET</li>
+<li>Tests y observabilidad: REQ_TESTS_LOG</li>
+</ul>
+<p>Entregables:</p>
+<ul>
+<li>Responde primero a las 10 PREGUNTAS DE CLARIDAD (sección 3).</li>
+<li>Luego entrega:</li>
+</ul>
+<p>1) diagrama textual de clases (nombres + responsabilidades + relaciones),</p>
+<p>2) contratos de datos (código C# completo),</p>
+<p>3) código de los componentes principales (clases separadas),</p>
+<p>4) instrucciones de wiring en escena/prefab paso a paso,</p>
+<p>5) pasos de prueba manual y tests automatizados (EditMode/PlayMode),</p>
+<p>6) notas de rendimiento/red y fallbacks.</p>
+<p>Convenciones de código:</p>
+<ul>
+<li>SRP, métodos &lt; 40 líneas, usa SerializeField en privados que deban verse en Inspector,</li>
+<li>evita trabajo en Update si puede ser event-driven,</li>
+<li>usa TryGetComponent y null-guards,</li>
+<li>comentarios en cabecera (/// &lt;summary&gt;),</li>
+<li>sin asignaciones por frame críticas (evitar LINQ en hot paths).</li>
+</ul>
+<p>5) Checklist de PR (pega esto en cada Merge Request)</p>
+<p>Cumple DoR y DoD.</p>
+<p>Se integró con scripts definidos y eventos correctos.</p>
+<p>No rompe escenas ni prefabs existentes (escena abre limpia).</p>
+<p>Cobertura de tests ≥ objetivo del módulo.</p>
+<p>Sin GC.Alloc relevante por frame; Profiler limpio en flujo feliz.</p>
+<p>Logs con contexto ([Pickup] Added 1x ItemId.HealthPotion to inventory).</p>
+<p>Documentado en README.md del módulo (2–5 min lectura).</p>
+<p>6) Ejemplo Lleno (Feature de referencia)</p>
+<p>Feature: “Sistema de Pickup de Ítems en SP/MP con UI”</p>
+<p>Snapshot (abreviado): Unity 2022.3 LTS, URP, PC+Android, Handlers–Phases–UIControllers–System, Mirror (servidor autoridad), New Input System.</p>
+<p>Ficha:</p>
+<p>Objetivo: Al acercarse y presionar E, el jugador toma el ítem y se agrega al inventario; en MP, solo el servidor valida.</p>
+<p>Alcance:</p>
+<p>Entradas: E / Interact action; trigger de PickupZone.</p>
+<p>Salidas: evento OnItemPicked(ItemStack), animación VFX, UI inventario refrescada.</p>
+<p>Límites: no crafting, no stacking avanzado.</p>
+<p>Éxito: el slot aparece en UI y desaparece el objeto en mundo.</p>
+<p>Encaje: Handler (PickupHandler) en capa de Interacción; System (InventorySystem) en Dominio; UIController (InventoryPanelController) escucha eventos.</p>
+<p>Colaboradores: PlayerSync (pos/ID red), InventorySystem (API pública), UI/InventoryPanelController.</p>
+<p>Prefabs: PickupItem.prefab con PickupItem (SO ref, amount), SphereCollider isTrigger.</p>
+<p>Contratos:</p>
+<p>enum ItemId { HealthPotion, ManaPotion, Coin }</p>
+<p>struct ItemStack { public ItemId id; public int amount; }</p>
+<p>Eventos:</p>
+<p>public static event Action&lt;ItemStack&gt; OnItemPicked; (emite Handler; escuchan Inventory/UI).</p>
+<p>Nomenclatura/Carpetas: Scripts/Handlers/PickupHandler.cs, Scripts/Domain/Inventory/, Prefabs/Items/.</p>
+<p>No Funcionales:</p>
+<p>Rendimiento sin alocaciones por frame; en red, CmdTryPickup(NetworkIdentity itemNetId) con validación servidor; tests:</p>
+<p>EditMode: ItemStack_Equals_Works()</p>
+<p>PlayMode: “Pickup añade al inventario” (escena temporal).</p>
+<p>Preguntas (resueltas por el modelo):</p>
+<p>Integro con InventorySystem.Add(ItemStack), UI/InventoryPanelController.Refresh(...), PlayerSync para autoridad.</p>
+<p>Eventos: OnItemPicked(ItemStack).</p>
+<p>Contratos: ItemId, ItemStack.</p>
+<p>Clases: PickupHandler (orquesta), PickupItem (datos), PickupValidator (reglas), PickupGizmosDrawer (edición).</p>
+<p>Wiring: PickupItem.prefab (collider trigger + script), Player.prefab agrega PickupHandler.</p>
+<p>Nomenclatura/Carpetas: como ficha.</p>
+<p>Errores: inventario lleno → feedback UI; item inválido → log warn; en red: doble pickup → servidor rechaza.</p>
+<p>Pruebas: pasos manuales + 2 tests.</p>
+<p>Red: autoridad en servidor; cliente envía intento; servidor remueve NetworkObject.</p>
+<p>Alternativa descartada: polling en Update; preferimos eventos por trigger.</p>
+<p>A partir de esta resolución, el modelo entrega código y pasos de wiring siguiendo tus convenciones.</p>
+<p>7) Mini-Guías para decisiones recurrentes</p>
+<p>Dónde va la lógica:</p>
+<p>Handler: orquesta interacciones entre sistemas existentes; minimal state.</p>
+<p>System (Dominio): reglas del juego, muta estado.</p>
+<p>UIController: solo presenta, suscrito a eventos; no hace traducciones complejas (recibe strings/listas ya listas).</p>
+<p>Phase: coordina ciclos (lobby, partida, fin); no contiene reglas de dominio.</p>
+<p>Eventos vs Update:</p>
+<p>Usa eventos (triggers, acciones de input, callbacks de red).</p>
+<p>Evita LINQ y new dentro de Update en hot paths.</p>
+<p>ScriptableObjects:</p>
+<p>Config inmutable por build (ItemDefinition, BalanceConfig).</p>
+<p>Nunca estado de partida (usa JSON/Runtime objects).</p>
+<p>Tests Rápidos útiles:</p>
+<p>EditMode: validaciones de contratos (ItemStack), servicios puros.</p>
+<p>PlayMode: flujo feliz end-to-end en escena temporal.</p>
+<p>8) Plantilla de README del Módulo (máx. 1 página)</p>
+<p>Qué resuelve (1 párrafo).</p>
+<p>Diagrama textual de clases (nombres + una línea por responsabilidad).</p>
+<p>Eventos expuestos (firma + quién emite/escucha).</p>
+<p>API pública (métodos con breve descripción).</p>
+<p>Wiring (pasos para escena/prefab).</p>
+<p>Pruebas (cómo correrlas / escena de test).</p>
+<p>Limitaciones &amp; futuros pasos.</p>
+    </article>
+  </main>
+</body>
+</html>
