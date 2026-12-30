@@ -58,12 +58,14 @@ export class MainMenuScreen implements GameScreen {
         <button type="button" class="nav-btn primary" id="menu-missions">Misiones</button>
         <button type="button" class="nav-btn" id="menu-shipyard">Astillero</button>
         <button type="button" class="nav-btn" id="menu-quick">Combate Rápido</button>
+        ${import.meta.env.DEV ? '<button type="button" class="nav-btn" id="menu-asset-editor">Editor Assets (Dev)</button>' : ''}
         <a class="nav-btn" href="/portal.html" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">Documentación</a>
       </div>
     `;
     overlay.querySelector('#menu-missions')?.addEventListener('click', () => this.ctx.navigate('missions'));
     overlay.querySelector('#menu-shipyard')?.addEventListener('click', () => this.ctx.navigate('shipyard'));
     overlay.querySelector('#menu-quick')?.addEventListener('click', () => this.ctx.navigate('combat'));
+    overlay.querySelector('#menu-asset-editor')?.addEventListener('click', () => this.ctx.navigate('asset-editor'));
     uiRoot.appendChild(overlay);
 
     const seaTex = await this.ctx.assets.loadTexture('/assets/textures/T_Sea_PixelArt.png', true, true);

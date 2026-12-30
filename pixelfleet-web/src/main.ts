@@ -13,6 +13,7 @@ import { FleetSelectScreen } from '@screens/FleetSelectScreen';
 import { MainMenuScreen, type ScreenContext } from '@screens/MainMenuScreen';
 import { MissionSelectScreen } from '@screens/MissionSelectScreen';
 import { ShipyardScreen } from '@screens/ShipyardScreen';
+import { AssetEditorScreen } from '@screens/AssetEditorScreen';
 
 const canvas = document.getElementById('game-canvas') as HTMLCanvasElement;
 const uiRoot = document.getElementById('ui-root') as HTMLDivElement;
@@ -55,6 +56,12 @@ router.register('combat', () => {
   activeCombat = new CombatScreen(ctx, session);
   return activeCombat;
 });
+if (import.meta.env.DEV) {
+  router.register('asset-editor', () => {
+    activeCombat = null;
+    return new AssetEditorScreen(ctx);
+  });
+}
 
 const app = new GameApp(canvas, {
   update: (dt, elapsed) => router.update(dt, elapsed),

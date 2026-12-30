@@ -98,6 +98,34 @@ export class CatalogRepository {
     return Array.from(this.weapons.values());
   }
 
+  getAllHulls(): HullData[] {
+    return Array.from(this.hulls.values());
+  }
+
+  getAllSuperstructures(): SuperstructureData[] {
+    return Array.from(this.superstructures.values());
+  }
+
+  getAllObjects(): ShipObjectData[] {
+    return Array.from(this.objects.values());
+  }
+
+  replaceHulls(items: HullData[]): void {
+    this.replace(this.hulls, toMap(items));
+  }
+
+  replaceSuperstructures(items: SuperstructureData[]): void {
+    this.replace(this.superstructures, toMap(items));
+  }
+
+  replaceWeapons(items: WeaponData[]): void {
+    this.replace(this.weapons, toMap(items));
+  }
+
+  replaceObjects(items: ShipObjectData[]): void {
+    this.replace(this.objects, toMap(items));
+  }
+
   setShipOverride(ship: ConfiguredShipData): void {
     this.ships.set(ship.id, ship);
   }

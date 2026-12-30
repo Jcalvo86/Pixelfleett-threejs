@@ -47,9 +47,79 @@ function serveWorkspaceDocsPlugin(): Plugin {
   };
 }
 
+const ALLOWED_DATA_FILES = new Set(['hulls', 'superstructures', 'weapons', 'objects', 'ships']);
+
+function walkFiles(dir: string, rootDir: string, exts: string[]): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkFiles(full, rootDir, exts));
+    } else if (exts.some((ext) => entry.name.toLowerCase().endsWith(ext))) {
+      results.push('/' + path.relative(rootDir, full).replace(/\\/g, '/'));
+    }
+  }
+  return results.sort();
+}
+
+function devAssetApiPlugin(): Plugin {
+  const publicDir = fileURLToPath(new URL('./public', import.meta.url));
+  const dataDir = path.join(publicDir, 'data');
+
+  return {
+    name: 'dev-asset-api',
+    configureServer(server) {
+      server.middlewares.use('/__dev/assets', (req, res, next) => {
+        if (req.method !== 'GET') {
+          next();
+          return;
+        }
+        const models = walkFiles(path.join(publicDir, 'assets', 'models'), publicDir, ['.glb', '.gltf']);
+        const textures = walkFiles(path.join(publicDir, 'assets', 'textures'), publicDir, ['.png', '.jpg', '.webp']);
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ models, textures }));
+      });
+
+      server.middlewares.use('/__dev/data/', (req, res, next) => {
+        if (req.method !== 'POST') {
+          next();
+          return;
+        }
+        const rawName = (req.url ?? '').replace(/^\/+/, '').split('?')[0].replace(/\.json$/, '');
+        if (!ALLOWED_DATA_FILES.has(rawName)) {
+          res.statusCode = 400;
+          res.end(JSON.stringify({ error: `Invalid data file '${rawName}'` }));
+          return;
+        }
+        const chunks: Buffer[] = [];
+        req.on('data', (c: Buffer) => chunks.push(c));
+        req.on('end', () => {
+          try {
+            const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+            if (!Array.isArray(parsed)) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ error: 'Payload must be a JSON array' }));
+              return;
+            }
+            const targetPath = path.join(dataDir, `${rawName}.json`);
+            fs.writeFileSync(targetPath, `${JSON.stringify(parsed, null, 2)}\n`, 'utf8');
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify({ ok: true, count: parsed.length }));
+          } catch (err) {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ error: String(err) }));
+          }
+        });
+      });
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     serveWorkspaceDocsPlugin(),
+    devAssetApiPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {

@@ -1,0 +1,256 @@
+.ae-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  padding: 12px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.ae-panel {
+  pointer-events: auto;
+  width: min(390px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  padding: 14px;
+  color: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.ae-panel * {
+  box-sizing: border-box;
+}
+
+.ae-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ae-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+.ae-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 10px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.ae-crumb-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: #60a5fa;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.ae-crumb-btn:hover {
+  background: rgba(96, 165, 250, 0.14);
+}
+
+.ae-crumb-current {
+  color: #f3f4f6;
+  font-weight: 600;
+}
+
+.ae-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #4b5563;
+  background: #1f2937;
+  color: #f3f4f6;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ae-btn:hover {
+  background: #374151;
+  border-color: #6b7280;
+}
+
+.ae-btn.primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.ae-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+.ae-btn.danger {
+  color: #fca5a5;
+  border-color: #7f1d1d;
+  background: #450a0a;
+}
+
+.ae-btn.danger:hover {
+  background: #7f1d1d;
+}
+
+.ae-cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ae-cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: #f9fafb;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ae-cat-card:hover {
+  border-color: #60a5fa;
+  background: #263244;
+}
+
+.ae-cat-card strong {
+  font-size: 0.9rem;
+}
+
+.ae-cat-card span {
+  font-size: 0.76rem;
+  color: #9ca3af;
+}
+
+.ae-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ae-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background: #1f2937;
+}
+
+.ae-list-item.active {
+  border-color: #3b82f6;
+  background: #1e3a5f;
+}
+
+.ae-list-main {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ae-list-main strong {
+  font-size: 0.84rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ae-list-main small {
+  font-size: 0.73rem;
+  color: #9ca3af;
+}
+
+.ae-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ae-field label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.ae-input,
+.ae-select {
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid #4b5563;
+  background: #0f172a;
+  color: #f3f4f6;
+  font-size: 0.82rem;
+}
+
+.ae-input:focus,
+.ae-select:focus {
+  outline: none;
+  border-color: #60a5fa;
+}
+
+.ae-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ae-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ae-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.ae-status {
+  font-size: 0.78rem;
+  min-height: 18px;
+  color: #9ca3af;
+}

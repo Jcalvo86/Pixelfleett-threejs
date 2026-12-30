@@ -1,6 +1,6 @@
 import type * as THREE from 'three';
 
-export type ScreenId = 'main-menu' | 'missions' | 'fleet' | 'shipyard' | 'combat';
+export type ScreenId = 'main-menu' | 'missions' | 'fleet' | 'shipyard' | 'combat' | 'asset-editor';
 
 export interface GameScreen {
   mount(uiRoot: HTMLElement, width: number, height: number): Promise<void> | void;
