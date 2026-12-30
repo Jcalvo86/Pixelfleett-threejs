@@ -4,6 +4,7 @@ import type { AssetManager } from '@assets/AssetManager';
 import type { GameScreen, ScreenId } from '@core/ScreenRouter';
 import type { CatalogRepository } from '@data/CatalogRepository';
 import type { ProfileStorage } from '@data/ProfileStorage';
+import { buildPortScene, type PortSceneResult } from '@render/PortSceneBuilder';
 import { createBaseScene } from '@render/SceneFactory';
 
 export interface ScreenContext {
@@ -14,32 +15,34 @@ export interface ScreenContext {
   navigate: (id: ScreenId) => void;
 }
 
+const ARRIVAL_DURATION_SEC = 3.2;
+const START_X = 28;
+const START_Z = 4.5;
+const START_YAW = Math.PI * 0.48;
+const DOCK_X = 2.2;
+const DOCK_Z = 0.6;
+const DOCK_YAW = Math.PI * 0.34;
+const WATERLINE_Y = 0.02;
+
 export class MainMenuScreen implements GameScreen {
   private readonly ctx: ScreenContext;
   private readonly bundle = createBaseScene();
-  private seaMaterial: THREE.ShaderMaterial | null = null;
+  private portScene: PortSceneResult | null = null;
   private heroShip: THREE.Group | null = null;
+  private arrivalElapsed = 0;
+  private arrivalDone = false;
+  private disposed = false;
 
   constructor(ctx: ScreenContext) {
     this.ctx = ctx;
   }
 
   async mount(uiRoot: HTMLElement, width: number, height: number): Promise<void> {
+    this.disposed = false;
     this.resize(width, height);
-    const seaTex = await this.ctx.assets.loadTexture('/assets/textures/T_Sea_PixelArt.png', true, true);
-    const sea = this.bundle.createSeaMesh(seaTex);
-    this.seaMaterial = sea.material;
-    this.bundle.scene.add(sea.mesh);
 
-    const assembler = new ShipAssembler(this.ctx.assets, this.ctx.catalog, this.bundle.sunDirection);
-    const assembled = await assembler.buildShip('ship_uss_ward');
-    assembled.root.position.set(3.5, 0.02, 0);
-    assembled.root.rotation.y = Math.PI * 0.22;
-    this.heroShip = assembled.root;
-    this.bundle.scene.add(assembled.root);
-
-    this.bundle.camera.position.set(11, 6.2, 13);
-    this.bundle.camera.lookAt(1.8, 0.8, 0);
+    this.bundle.camera.position.set(10.5, 5.8, 12.5);
+    this.bundle.camera.lookAt(0.8, 0.9, -1.0);
 
     const p = this.ctx.profile.profile;
     const overlay = document.createElement('div');
@@ -62,14 +65,63 @@ export class MainMenuScreen implements GameScreen {
     overlay.querySelector('#menu-shipyard')?.addEventListener('click', () => this.ctx.navigate('shipyard'));
     overlay.querySelector('#menu-quick')?.addEventListener('click', () => this.ctx.navigate('combat'));
     uiRoot.appendChild(overlay);
+
+    const seaTex = await this.ctx.assets.loadTexture('/assets/textures/T_Sea_PixelArt.png', true, true);
+    if (this.disposed) return;
+
+    this.portScene = await buildPortScene(this.ctx.assets, seaTex, this.bundle.sunDirection);
+    if (this.disposed) {
+      this.portScene.dispose();
+      this.portScene = null;
+      return;
+    }
+    this.bundle.scene.add(this.portScene.root);
+
+    const flagshipId = this.resolvePlayerFlagshipId();
+    const assembler = new ShipAssembler(this.ctx.assets, this.ctx.catalog, this.bundle.sunDirection);
+    const assembled = await assembler.buildShip(flagshipId);
+    if (this.disposed) return;
+
+    assembled.root.position.set(START_X, WATERLINE_Y, START_Z);
+    assembled.root.rotation.y = START_YAW;
+    this.arrivalElapsed = 0;
+    this.arrivalDone = false;
+    this.heroShip = assembled.root;
+    this.bundle.scene.add(assembled.root);
   }
 
-  update(_dt: number, elapsed: number): void {
-    if (this.seaMaterial) this.seaMaterial.uniforms.uTime.value = elapsed;
-    if (this.heroShip) {
-      this.heroShip.position.y = Math.sin(elapsed * 1.2) * 0.05 + 0.02;
-      this.heroShip.rotation.y = Math.PI * 0.22 + Math.sin(elapsed * 0.2) * 0.08;
+  private resolvePlayerFlagshipId(): string {
+    const candidate = this.ctx.profile.profile.playerFleetShips[0]?.shipId;
+    if (candidate && this.ctx.catalog.getShip(candidate)) {
+      return candidate;
     }
+    return 'ship_uss_ward';
+  }
+
+  update(dt: number, elapsed: number): void {
+    if (this.portScene) {
+      this.portScene.seaMaterial.uniforms.uTime.value = elapsed;
+    }
+    if (!this.heroShip || this.arrivalDone) return;
+
+    this.arrivalElapsed += dt;
+    const rawT = this.arrivalElapsed / ARRIVAL_DURATION_SEC;
+    if (rawT >= 1) {
+      this.heroShip.position.set(DOCK_X, WATERLINE_Y, DOCK_Z);
+      this.heroShip.rotation.y = DOCK_YAW;
+      this.arrivalDone = true;
+      return;
+    }
+
+    // Cubic ease-out for smooth deceleration into the berth
+    const inv = 1 - rawT;
+    const eased = 1 - inv * inv * inv;
+    this.heroShip.position.set(
+      START_X + (DOCK_X - START_X) * eased,
+      WATERLINE_Y,
+      START_Z + (DOCK_Z - START_Z) * eased,
+    );
+    this.heroShip.rotation.y = START_YAW + (DOCK_YAW - START_YAW) * eased;
   }
 
   render(renderer: THREE.WebGLRenderer): void {
@@ -83,6 +135,9 @@ export class MainMenuScreen implements GameScreen {
   }
 
   dispose(): void {
-    this.seaMaterial?.dispose();
+    this.disposed = true;
+    this.portScene?.dispose();
+    this.portScene = null;
+    this.heroShip = null;
   }
 }
