@@ -1,0 +1,60 @@
+{
+  "maxLines": 3,
+  "rules": [
+    {
+      "id": "hull_critical",
+      "priority": 100,
+      "speaker": "Marino",
+      "portrait": "sailor",
+      "condition": { "metric": "worstHpRatio", "op": "<", "value": 0.45 },
+      "template": "¡{worstShipName} está al {worstHpPct}% de vida! Necesitamos reparar o alejarnos para reagruparnos."
+    },
+    {
+      "id": "hull_damaged",
+      "priority": 80,
+      "speaker": "Oficial",
+      "portrait": "officer",
+      "condition": { "metric": "worstHpRatio", "op": "<", "value": 0.78 },
+      "template": "{worstShipName} sufrió daños ({worstHpPct}% HP). Conviene evaluar reparaciones o distancia."
+    },
+    {
+      "id": "turrets_lost",
+      "priority": 70,
+      "speaker": "Oficial",
+      "portrait": "officer",
+      "condition": { "metric": "destroyedWeapons", "op": ">", "value": 0 },
+      "template": "Perdimos {destroyedWeapons} torreta(s) en la ronda. Las baterías necesitan apoyo y tripulación."
+    },
+    {
+      "id": "low_accuracy",
+      "priority": 60,
+      "speaker": "Oficial",
+      "portrait": "officer",
+      "condition": { "metric": "lowAccuracyFlag", "op": "==", "value": 1 },
+      "template": "Nuestra precisión fue baja ({accuracyPct}%). Cambia la distancia para mejorar el alcance efectivo."
+    },
+    {
+      "id": "weapons_out_of_range",
+      "priority": 50,
+      "speaker": "Oficial",
+      "portrait": "officer",
+      "condition": { "metric": "outOfRangeWeapons", "op": ">", "value": 0 },
+      "template": "{outOfRangeWeapons} arma(s) quedaron fuera de alcance en R{range}. Acércate si quieres fuego completo."
+    }
+  ],
+  "fallback": {
+    "speaker": "Oficial",
+    "portrait": "officer",
+    "text": "Buena ronda, Almirante. La flota mantiene integridad. Puedes ajustar la distancia para la siguiente acción."
+  },
+  "actionFeedback": {
+    "range_close": "Esto nos pondrá más cerca y podremos usar nuestros cañones cortos.",
+    "range_hold": "Mantenemos la formación y el alcance actual.",
+    "range_open": "Esto nos dará espacio para que nos acierten menos y reagruparnos.",
+    "mode_antiair": "Esta batería priorizará aviones enemigos y dejará de atacar barcos.",
+    "mode_repair": "La dotación dejará de disparar para recuperar integridad de la torreta.",
+    "mode_holdfire": "El arma mantendrá el fuego y reservará posición.",
+    "card_equipped": "Carta táctica activada para la próxima ronda.",
+    "card_replaced": "Carta anterior reemplazada por la nueva configuración."
+  }
+}

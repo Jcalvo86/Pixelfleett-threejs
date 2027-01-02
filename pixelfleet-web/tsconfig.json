@@ -15,6 +15,8 @@
     "baseUrl": ".",
     "paths": {
       "@core/*": ["src/core/*"],
+      "@advisor/*": ["src/advisor/*"],
+      "@audio/*": ["src/audio/*"],
       "@assets/*": ["src/assets/*"],
       "@render/*": ["src/render/*"],
       "@hex/*": ["src/hex/*"],

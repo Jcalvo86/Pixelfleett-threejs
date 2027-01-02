@@ -115,7 +115,7 @@
     </nav>
     <div>
       <h1>⚓ PixelFleet — Project Status</h1>
-      <div class="meta">Proyecto activo: <code>pixelfleet-web</code> (Three.js + TypeScript + PWA/Capacitor) · Última actualización: 2026-12-29</div>
+      <div class="meta">Proyecto activo: <code>pixelfleet-web</code> (Three.js + TypeScript + PWA/Capacitor) · Última actualización: 2027-01-02</div>
     </div>
     <nav>
       <a href="../index.html">← Portal</a>
@@ -137,7 +137,7 @@
       </div>
       <div class="stat">
         <div class="label">Batalla</div>
-        <div class="value">Dual-Arena 1/3 · 150 PTS</div>
+        <div class="value">Dual-Arena 2/5–3/5 · 500 PTS</div>
       </div>
       <div class="stat">
         <div class="label">Unity / Godot</div>
@@ -152,7 +152,8 @@
     <section id="semanal" style="margin-top: 1.5rem;">
       <h2>Avances por Semana (Última Sesión)</h2>
       <ul>
-        <li><span class="badge badge-info">ÚLTIMA</span> <a href="progress/2026-W52.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W52 (corte 2026-12-29)</strong></a> — Migración completa a <code>pixelfleet-web/</code> (Three.js + TS, Dual-Arena <code>BATTLE_SYSTEM_SPEC</code>, partículas estilo Commandos y PWA/Capacitor).</li>
+        <li><span class="badge badge-info">ÚLTIMA</span> <a href="progress/2026-W53.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W53 (corte 2027-01-02)</strong></a> — Ciclo de 4 fases (<code>Inicio</code> → <code>Acción ⇄ Preparación</code> → <code>Resolución</code>), split 2/5–3/5, Audio procedural, <code>AdvisorEngine</code>, Cartas Tácticas, crosshairs y daño flotante.</li>
+        <li><span class="badge badge-info">HIST</span> <a href="progress/2026-W52.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W52 (corte 2026-12-29)</strong></a> — Migración completa a <code>pixelfleet-web/</code> (Three.js + TS, Dual-Arena <code>BATTLE_SYSTEM_SPEC</code>, partículas estilo Commandos, PWA/Capacitor y Editor de Assets 3D en modo <code>dev</code>).</li>
         <li><span class="badge badge-info">WEB</span> <a href="web-migration/index.html" style="color:var(--accent);text-decoration:none;"><strong>PixelFleet Web (Three.js + TypeScript)</strong></a> — Arquitectura, especificación de batalla, equivalencias y roadmap completado (Hitos 0–5).</li>
         <li><span class="badge badge-info">HIST</span> <a href="progress/2026-W48.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W48 (corte 2026-11-29)</strong></a> — UI Pixel Art 9-slice, Shader de Mar 3D, VFX PixelFX y migración de docs a HTML.</li>
       </ul>
@@ -161,9 +162,13 @@
     <section id="pendientes">
       <h2>Próximos Pasos (<code>pixelfleet-web/</code>)</h2>
       <ul>
+        <li><span class="badge badge-warn">EDITOR</span> Trabajar en el <strong>editor de texturas</strong> (personalización y edición de atlas/esquemas pixel art).</li>
+        <li><span class="badge badge-warn">SHADERS</span> Trabajar en los <strong>shaders de borde tipo cartoon</strong> (outline / silueta estilizada para barcos y módulos).</li>
+        <li><span class="badge badge-warn">SHADERS</span> Trabajar en las <strong>olas en el mar</strong> (oleaje, relieve y espuma en el shader del océano).</li>
+        <li><span class="badge badge-warn">AMBIENTE</span> Trabajar en los <strong>cambios de clima y hora del día</strong> (iluminación, niebla/lluvia y ciclos día/tarde/noche).</li>
         <li><span class="badge badge-warn">ANDROID</span> Ejecutar <code>npm run cap:init-android</code> y <code>npm run cap:sync</code> en <code>pixelfleet-web/</code> para generar y probar el APK/AAB en dispositivo físico.</li>
         <li><span class="badge badge-warn">CONTENIDO</span> Migrar el resto de cascos, armas y superestructuras de <code>pixelfleet-mobile/Assets/_Pixelfleet/Models/</code> hacia <code>public/data/*.json</code>.</li>
-        <li><span class="badge badge-warn">AUDIO</span> Integrar SFX navales y música en <code>public/assets/audio/</code> (disparos, explosiones, alarmas AA).</li>
+        <li><span class="badge badge-warn">AUDIO</span> Opcional: reemplazar los SFX procedurales de <code>SoundEngine.ts</code> por archivos grabados (<code>public/assets/audio/</code>) y agregar música de fondo.</li>
       </ul>
     </section>
 
@@ -172,9 +177,12 @@
       <ul>
         <li><span class="badge badge-ok">CORE</span> <strong>Motor Web Ligero:</strong> <code>GameApp</code>, <code>EventBus</code> tipado, <code>ScreenRouter</code> con <code>dispose()</code>, <code>ObjectPool</code> zero-GC y <code>AssetManager</code> con <code>NearestFilter</code>.</li>
         <li><span class="badge badge-ok">GRILLA &amp; MODULAR</span> <strong>HexGrid + Astillero:</strong> <code>HexMath</code> + <code>HexGridMesh</code> (<code>InstancedMesh</code>), <code>ShipAssembler</code> jerárquico y <code>ShipAppearanceApplier</code> multi-atlas.</li>
-        <li><span class="badge badge-ok">BATALLA</span> <strong>Dual-Arena (<code>BATTLE_SYSTEM_SPEC</code>):</strong> arenas <code>(0,0,0)</code> y <code>(1200,0,0)</code>, cámaras ortográficas (<code>orthoSize = 8.5</code>), split diagonal <code>1/3</code> en Acción, fin de ronda a <code>150 PTS</code>, incursiones aéreas en Ronda 2, balística de 2 tramos, rumbo fijo y ráfagas AA de 5 tiros.</li>
+        <li><span class="badge badge-ok">BATALLA</span> <strong>Dual-Arena 4 Fases:</strong> arenas <code>(0,0,0)</code> y <code>(1200,0,0)</code>, cámaras ortográficas (<code>azimuth = -35°</code>), split diagonal <code>2/5–3/5</code> en Acción, fin de ronda configurable (<code>500 PTS</code> en Combate Rápido), balística de 2 tramos en ambos bandos, rig articulado de armas, trazadoras AA, crosshairs SVG, daño flotante, barras por segmento y congelado táctico en <code>Inicio</code>/<code>Preparación</code>.</li>
+        <li><span class="badge badge-ok">AUDIO</span> <strong>SFX Procedural (Web Audio API):</strong> <code>SoundEngine.ts</code> (cañón, AA, impacto, explosión, splash y océano en loop) con mute en HUD.</li>
+        <li><span class="badge badge-ok">ADVISOR &amp; CARTAS</span> <strong>Oficiales + Cartas Tácticas:</strong> <code>src/advisor/AdvisorEngine.ts</code> (<code>advisor-rules.json</code>, hasta 3 oficiales apilados y feedback por acción) y <code>CardSystem.ts</code> (<code>cards.json</code>, 1 de 3 por ronda, máx. 3 activas).</li>
         <li><span class="badge badge-ok">UI 2-CLICS</span> <strong>HUD Táctico y Pantallas:</strong> Menú Principal (con enlace directo al portal de docs), Misiones, Flota, Astillero 3D, Diálogos con retratos pixel-art, Barra Jefe Enemiga con 3 mini-barras y marcadores <code>!</code> / retícula <code>⌖</code>.</li>
         <li><span class="badge badge-ok">VFX</span> <strong>Partículas estilo Commandos + Shaders:</strong> <code>PixelParticleSystem</code> (640 partículas 3D en 1 <code>InstancedMesh</code>), VFX progresivo por sección, <code>BowWakeFx</code>, <code>ToonPixelMaterial</code> y <code>PixelSeaMaterial</code>.</li>
+        <li><span class="badge badge-ok">EDITOR DEV</span> <strong>Editor de Assets 3D (solo <code>dev</code>):</strong> <code>AssetEditorScreen</code> con UI limpia en 3 pasos + breadcrumb, gizmos <code>TransformControls</code> para slots, selector de <code>.glb</code> filtrado por categoría con conteo de JSONs y guardado directo en <code>public/data/*.json</code> vía middleware Vite.</li>
         <li><span class="badge badge-ok">MÓVIL</span> <strong>PWA + Capacitor:</strong> manifiesto fullscreen landscape, Service Worker offline (<code>vite-plugin-pwa</code>) y <code>capacitor.config.ts</code>.</li>
       </ul>
     </section>

@@ -137,6 +137,8 @@
     <nav>
       <a href="../../index.html">← Portal</a>
       <a href="battle-spec.html">Batalla Spec</a>
+      <a href="battle-rounds.html">Fases y Rondas</a>
+      <a href="battle-messages.html">Mensajes</a>
       <a href="architecture.html">Arquitectura</a>
       <a href="roadmap.html">Roadmap</a>
     </nav>
@@ -165,7 +167,11 @@
     <div class="cards">
       <a class="card" href="battle-spec.html">
         <h3>Especificación de Batalla</h3>
-        <p>Dual-Arena, split diagonal 1/3, puntaje 150 PTS, balística de 2 tramos, ráfagas AA de 5 tiros y partículas estilo Commandos.</p>
+        <p>Dual-Arena, split diagonal 1/3, secciones por barco, balística de 2 tramos, ráfagas AA de 5 tiros y partículas estilo Commandos.</p>
+      </a>
+      <a class="card" href="battle-rounds.html">
+        <h3>Fases y Rondas de Batalla</h3>
+        <p>Ciclo de 4 fases (Inicio → Acción ⇄ Preparación → Resolución) y reglas de fin de ronda (<code>score</code>, <code>time</code>, <code>objective</code>).</p>
       </a>
       <a class="card" href="architecture.html">
         <h3>Arquitectura y Equivalencias</h3>
@@ -195,9 +201,9 @@
       <ul>
         <li><strong>Ensamblaje modular jerárquico:</strong> <code>Casco</code> (HP, blindaje, sockets base) → <code>Superestructuras</code> (exponen sub-sockets como <code>Puente/Radar</code>) → <code>Armas</code> y <code>Objetos</code>. Jerarquía de tamaños: <code>AC &gt; AH &gt; AS &gt; AL &gt; AAH &gt; AAL</code>, más slots dedicados <code>TRP</code> y <code>DC</code>.</li>
         <li><strong>Grilla hexagonal táctica:</strong> Coordenadas axiales/offset con <code>HexSpacingX = 3.4641016</code> (<code>2 * sqrt(3)</code>) y <code>HexSpacingY = 4.0</code>. Dos tableros independientes (aliado y enemigo).</li>
-        <li><strong>Combate por fases (<code>BATTLE_SYSTEM_SPEC.md</code>):</strong> <code>Preparation → Action → Resolution → MissionEnd</code>. Dual-Arena (<code>(0,0,0)</code> aliado y <code>(1200,0,0)</code> enemigo) con cámaras isométricas ortográficas (<code>orthoSize = 8.5</code>) y split-screen diagonal <code>1/3</code> en Acción.</li>
-        <li><strong>Distancia Relativa Abstracta (R1–R4) y Puntaje:</strong> Rango compartido (<code>500 / 1200 / 2500 / 4000 m</code>). Fin de ronda al alcanzar <code>150 PTS</code> (<code>1</code> daño = <code>+1 PT</code>, <code>1</code> avión = <code>+25 PTS</code>), sin temporizador.</li>
-        <li><strong>Secciones, Armas y Balística:</strong> 3 secciones por barco (<code>Proa</code>, <code>Centro</code>, <code>Popa</code>) con fórmula <code>effectiveArmor = max(0, armor - pen)</code>; balística de 2 tramos con rumbo fijo; ráfagas AA de 5 disparos; incursiones aéreas en Ronda 2 y flujo de selección en 2 clics.</li>
+        <li><strong>Combate por fases (<a href="battle-rounds.html" style="color:var(--accent);">Fases y Rondas</a>):</strong> <code>Inicio (Start)</code> → bucle <code>Acción (Action) ⇄ Preparación (Preparation)</code> → <code>Resolución (Resolution)</code>. Dual-Arena (<code>(0,0,0)</code> aliado y <code>(1200,0,0)</code> enemigo) con cámaras isométricas ortográficas (<code>orthoSize = 8.5</code>) y split-screen diagonal <code>1/3</code> en Acción.</li>
+        <li><strong>Distancia Relativa Abstracta (R1–R4) y Fin de Ronda:</strong> Rango compartido (<code>500 / 1200 / 2500 / 4000 m</code>). Cada misión define cómo termina la ronda (<code>score</code>, <code>time</code> u <code>objective</code>).</li>
+        <li><strong>Secciones, Armas y Balística:</strong> secciones destructibles definidas por cada barco con fórmula <code>effectiveArmor = max(0, armor - pen)</code>; balística de 2 tramos con rumbo fijo; ráfagas AA de 5 disparos y flujo de selección en 2 clics.</li>
         <li><strong>Partículas Pixel Art (estilo Commandos):</strong> <code>PixelParticleSystem</code> en 1 solo <code>InstancedMesh</code> (640 partículas 3D con gravedad, fricción y paleta escalonada) + VFX progresivo de humo/fuego por sección.</li>
         <li><strong>Flujo de pantallas:</strong> <code>MainMenu</code> → <code>MissionSelect</code> → <code>FleetSelect</code> → <code>Combat</code> + <code>Shipyard</code> (Astillero) + sistema de diálogos de asistente con retratos pixel-art.</li>
       </ul>

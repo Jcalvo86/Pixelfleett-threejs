@@ -15,12 +15,13 @@ const WAKE_FRAGMENT = /* glsl */ `
 
   void main() {
     vec2 p = floor(vUv * vec2(18.0, 40.0)) / vec2(18.0, 40.0);
-    float distFromStern = 1.0 - p.y;
+    // After PlaneGeometry.rotateX(-PI/2): p.y = 0 is bow (+Z), p.y = 1 is far stern wake (-Z).
+    float distFromBow = p.y;
     float center = abs(p.x - 0.5);
-    float arm = 0.08 + distFromStern * 0.36;
+    float arm = 0.08 + distFromBow * 0.36;
     float band = 1.0 - smoothstep(0.0, 0.085, abs(center - arm));
-    float ripple = step(0.38, sin(p.y * 38.0 + uTime * 5.2) * 0.5 + 0.5);
-    float fade = (1.0 - distFromStern) * smoothstep(0.0, 0.14, p.y);
+    float ripple = step(0.38, sin(p.y * 38.0 - uTime * 5.2) * 0.5 + 0.5);
+    float fade = (1.0 - distFromBow) * smoothstep(0.0, 0.14, distFromBow);
     float mask = band * ripple * fade * uAlpha;
     if (mask < 0.08) discard;
     vec3 color = mix(vec3(0.65, 0.88, 0.98), vec3(1.0), step(0.55, mask));

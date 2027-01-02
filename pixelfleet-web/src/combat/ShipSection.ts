@@ -24,6 +24,7 @@ export class ShipSection {
   readonly associatedWeapons: WeaponUnit[] = [];
 
   currentHealth: number;
+  armorBonus = 0;
   private vfxTimer = 0;
 
   constructor(
@@ -78,7 +79,7 @@ export class ShipSection {
     const result = resolveWeaponHit({
       baseDamage: rawDamage,
       penetration,
-      targetArmor: this.armor,
+      targetArmor: Math.max(0, this.armor + this.armorBonus),
       range,
       rangeEfficacy,
     });

@@ -7,6 +7,7 @@ export interface WeaponActionCallbacks {
   onSelectMode: (mode: WeaponMode) => void;
   onToggleGroupArtillery: () => boolean;
   isGroupArtilleryEnabled: () => boolean;
+  getModeFeedback?: (mode: WeaponMode) => string;
 }
 
 export class WeaponActionBar {
@@ -46,21 +47,26 @@ export class WeaponActionBar {
     this.titleEl.textContent = `${payload.name} (${payload.health}/${payload.maxHealth} HP)`;
     this.actionsContainer.innerHTML = '';
 
-    if (payload.phase === 'Preparation') {
-      let maxMeters = 0;
-      for (let i = 0; i < 4; i++) {
-        if (payload.rangeEfficacy[i] > 0) maxMeters = TACTICAL_RANGE_METERS[i];
-      }
-      const inRange = payload.rangeEfficacy[payload.currentRange - 1] > 0;
-      const status = inRange ? 'EN ALCANCE' : 'FUERA DE ALCANCE';
+    let maxMeters = 0;
+    for (let i = 0; i < 4; i++) {
+      if (payload.rangeEfficacy[i] > 0) maxMeters = TACTICAL_RANGE_METERS[i];
+    }
+    const efficacy = payload.rangeEfficacy[payload.currentRange - 1];
+    const inRange = efficacy > 0;
+    const statusClass = inRange ? 'in-range' : 'out-of-range';
+    const statusText = inRange ? `EN ALCANCE (${efficacy}%)` : 'FUERA DE ALCANCE';
+    const badgeHtml = `<div class="weapon-range-badge ${statusClass}">${statusText} · R${payload.currentRange} (${payload.currentDistanceMeters}m / máx ${maxMeters}m)</div>`;
+
+    if (payload.phase === 'Start' || payload.phase === 'Preparation') {
       this.prepStatsEl.innerHTML = `
-        <div><strong>${status}</strong> (${payload.currentDistanceMeters}m / máx ${maxMeters}m)</div>
+        ${badgeHtml}
         <div>Daño: ${payload.baseDamage} · Pen: ${payload.penetration} · Recarga: ${payload.cooldown}s</div>
         <div>R1–R4: ${payload.rangeEfficacy.join('% / ')}%</div>
       `;
       this.prepStatsEl.style.display = 'block';
     } else {
-      this.prepStatsEl.style.display = 'none';
+      this.prepStatsEl.innerHTML = badgeHtml;
+      this.prepStatsEl.style.display = 'block';
       const isAAHeavy = payload.groupType === 'AntiAirHeavy';
       const isAALight = payload.groupType === 'AntiAirLight';
 
@@ -83,6 +89,14 @@ export class WeaponActionBar {
 
       this.addBtn('✚ REPARAR', payload.mode === 'Repair', () => this.callbacks.onSelectMode('Repair'));
       this.addBtn('⏸ ESPERA', payload.mode === 'HoldFire', () => this.callbacks.onSelectMode('HoldFire'));
+
+      const modeHint = this.callbacks.getModeFeedback?.(payload.mode);
+      if (modeHint) {
+        const hintEl = document.createElement('div');
+        hintEl.className = 'weapon-mode-hint';
+        hintEl.textContent = modeHint;
+        this.actionsContainer.appendChild(hintEl);
+      }
     }
 
     this.el.classList.remove('hidden');

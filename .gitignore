@@ -3,6 +3,7 @@ node_modules/
 dist/
 dev-dist/
 .capacitor/
+inbox/
 
 # Proyectos legacy / referencia / herramientas externas
 pixelfleet-mobile/

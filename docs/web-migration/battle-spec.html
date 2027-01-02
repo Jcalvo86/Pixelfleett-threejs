@@ -55,6 +55,7 @@
     </div>
     <nav>
       <a href="index.html">← Resumen</a>
+      <a href="battle-rounds.html">Fases y Rondas</a>
       <a href="architecture.html">Arquitectura</a>
       <a href="roadmap.html">Roadmap</a>
     </nav>
@@ -63,7 +64,7 @@
   <main>
     <section>
       <h2>0. Resumen</h2>
-      <p>Dos arenas 3D separadas unidas por un split-screen diagonal que solo aparece en <strong>Acción</strong>; barcos modulares divididos en <strong>3 secciones destructibles</strong>; micro-gestión de torretas en <strong>2 clics</strong> (arma → sección enemiga o rol AA) con <strong>balística de 2 tramos</strong>, precisión por distancia (<code>R1</code>–<code>R4</code>), ráfagas AA de <strong>5 disparos</strong> y rondas terminadas por <strong>puntaje de daño (<code>150 PTS</code>)</strong> en lugar de temporizador.</p>
+      <p>Dos arenas 3D separadas unidas por un split-screen diagonal que solo aparece en <strong>Acción</strong>; barcos modulares con <strong>secciones destructibles definidas por cada barco</strong>; micro-gestión de torretas en <strong>2 clics</strong> (arma → sección enemiga o rol AA) con <strong>balística de 2 tramos</strong>, precisión por distancia (<code>R1</code>–<code>R4</code>) y ráfagas AA de <strong>5 disparos</strong>. El flujo de fases y rondas está detallado en <a href="battle-rounds.html" style="color:var(--accent);">Fases y Rondas de Batalla</a>.</p>
     </section>
 
     <section>
@@ -71,29 +72,21 @@
       <ul>
         <li><strong>PlayerArea:</strong> ubicada en <code>(0, 0, 0)</code> con océano animado (<code>flowSign = +1</code>) y niebla lineal (<code>85–300</code>).</li>
         <li><strong>EnemyArea:</strong> desplazada en <code>(1200, 0, 0)</code> con océano propio (<code>flowSign = -1</code>).</li>
-        <li><strong>Cámaras Ortográficas Isométricas:</strong> <code>orthoSize = 8.5</code>, <code>elevation = 24°</code>, <code>azimuth = 110°</code> (aliada) y <code>-70°</code> (enemiga).</li>
-        <li><strong>Split Diagonal:</strong> <code>0</code> en <code>Preparation</code> / <code>Resolution</code> (100% Aliada) → <code>1/3</code> (<code>0.333</code>) en <code>Action</code> (1/3 Enemigo izquierda / 2/3 Aliado derecha).</li>
+        <li><strong>Cámaras Ortográficas Isométricas:</strong> <code>orthoSize = 8.5</code>, <code>elevation = 24°</code>, <code>azimuth = -35°</code> (aliada y enemiga; ángulo bloqueado en <code>Inicio</code> y <code>Preparación</code>). Los barcos aliados avanzan hacia el noreste y los enemigos hacia el suroeste.</li>
+        <li><strong>Split Diagonal:</strong> <code>0</code> en <code>Start</code>, <code>Preparation</code> y <code>Resolution</code> (100% Aliada) → <code>2/5</code> (<code>0.4</code>) en <code>Action</code> (2/5 Enemigo izquierda / 3/5 Aliado derecha).</li>
       </ul>
     </section>
 
     <section>
-      <h2>2. Máquina de Estados y Bucle de Rondas</h2>
-      <pre>Preparation ──► Action ──► Resolution ──┐
-     ▲                                  │
-     └── (siguiente ronda si vivos) ────┘
-                    │
-                    ▼ (sin enemigos o sin aliados)
-               MissionEnd</pre>
-      <ul>
-        <li><strong>Fin de ronda (<code>ScoreTarget</code>):</strong> al alcanzar <code>150 PTS</code> (<code>1</code> daño real = <code>+1 PT</code>, <code>1</code> avión derribado = <code>+25 PTS</code>) o hundir al enemigo.</li>
-        <li><strong>Ritmo de incursiones aéreas:</strong> Ronda 1 solo superficie; <strong>Ronda 2</strong> superficie + aviones enemigos; Ronda 3+ solo superficie.</li>
-      </ul>
+      <h2>2. Fases y Rondas</h2>
+      <p>La batalla se organiza en <strong>4 fases</strong> (<code>Inicio</code> → bucle <code>Acción ⇄ Preparación</code> → <code>Resolución</code>) con fin de ronda configurable por misión (<code>score</code>, <code>time</code> u <code>objective</code>).</p>
+      <p style="margin-top:0.5rem;">👉 Ver documentación completa en <a href="battle-rounds.html" style="color:var(--accent);"><strong>battle-rounds.html</strong></a>.</p>
     </section>
 
     <section>
       <h2>3. Secciones, Fórmula de Daño y VFX Progresivo</h2>
       <ul>
-        <li><strong>3 Secciones por barco:</strong> <code>Proa</code>, <code>Centro</code>, <code>Popa</code>. Al llegar a <code>0 HP</code>, deshabilita sus armas asociadas y dispara explosión.</li>
+        <li><strong>Secciones por barco:</strong> la cantidad y distribución de secciones destructibles las define cada barco (no es un valor fijo global). Al llegar a <code>0 HP</code>, deshabilita sus armas asociadas y dispara explosión.</li>
         <li><strong>Fórmula de daño:</strong>
           <pre>effectiveArmor = max(0, armor - effectivePen)
 finalDamage    = max(1, round(effectiveDamage - effectiveArmor * 0.5))</pre>
@@ -113,7 +106,7 @@ finalDamage    = max(1, round(effectiveDamage - effectiveArmor * 0.5))</pre>
     <section>
       <h2>4. Armas, Ráfagas AA y Balística de 2 Tramos</h2>
       <ul>
-        <li><strong>Rumbo 3D fijo:</strong> torretas aliadas apuntan a <code>(0.342, 0, 0.940)</code> y disparan al alinearse (<code>&lt; 12°</code>); sin blanco vuelven a neutro.</li>
+        <li><strong>Rumbo 3D fijo:</strong> torretas aliadas apuntan a <code>(-0.342, 0, -0.940)</code> (arriba-izquierda hacia la arena enemiga) y disparan al alinearse (<code>&lt; 12°</code>); sin blanco vuelven a neutro.</li>
         <li><strong>Balística de 2 tramos:</strong> Tramo 1 sale rasante hacia el horizonte; Tramo 2 cae sobre la sección exacta en <code>EnemyArea</code> (acierto) o al mar con splash/geiser (fallo).</li>
         <li><strong>Ráfagas AA de 5 disparos:</strong> intervalo <code>0.22s</code>, barra vaciándose paso a paso (5/5 → 0/5) y recarga posterior.</li>
         <li><strong>Partículas estilo Commandos:</strong> <code>PixelParticleSystem</code> en 1 solo <code>InstancedMesh</code> (640 partículas 3D con gravedad, fricción y paleta escalonada sin difuminado).</li>
@@ -123,7 +116,7 @@ finalDamage    = max(1, round(effectiveDamage - effectiveArmor * 0.5))</pre>
     <section>
       <h2>5. Flujo de Interacción en 2 Clics</h2>
       <ul>
-        <li><strong>Preparación:</strong> clic en torreta/badge abre stats completos (<code>EN ALCANCE / FUERA DE ALCANCE</code>, metros <code>500/1200/2500/4000</code>, eficacia <code>R1–R4</code>, daño, penetración, HP).</li>
+        <li><strong>Inicio / Preparación:</strong> clic en torreta/badge abre stats completos (<code>EN ALCANCE / FUERA DE ALCANCE</code>, metros <code>500/1200/2500/4000</code>, eficacia <code>R1–R4</code>, daño, penetración, HP) y permite ajustar distancia <code>R1–R4</code>.</li>
         <li><strong>Acción:</strong> torretas sin blanco muestran <code>!</code> pulsante. Clic en torreta/badge → clic en sección enemiga (con toggle <code>⚓ TODA ARTILLERÍA</code> y roles AA <code>✈ ANTIAÉREO (AA)</code> / <code>🎯 ATACAR BARCO</code>) + retícula roja <code>⌖ PROA / CENTRO / POPA</code> y Barra Jefe Enemiga con 3 mini-barras.</li>
       </ul>
     </section>

@@ -1,4 +1,15 @@
-export type CombatPhase = 'Preparation' | 'Action' | 'Resolution' | 'MissionEnd';
+import type { TacticalCardData } from '@data/types';
+
+export type CombatPhase = 'Start' | 'Action' | 'Preparation' | 'Resolution';
+
+export type RoundEndMode = 'score' | 'time' | 'objective';
+
+export interface RoundEndConfig {
+  mode: RoundEndMode;
+  scoreTarget?: number;
+  durationSec?: number;
+  objectiveShipId?: string;
+}
 
 export type TacticalRange = 1 | 2 | 3 | 4;
 
@@ -35,12 +46,33 @@ export interface WeaponSelectionPayload {
 
 export interface CombatEventMap {
   [key: string]: unknown;
-  phaseChanged: { phase: CombatPhase; round: number };
+  phaseChanged: { phase: CombatPhase; round: number; allowRangeChange?: boolean };
   rangeChanged: { range: TacticalRange; distanceMeters: number };
-  roundProgress: { score: number; target: number };
-  damageDealt: { targetFaction: 'Player' | 'Enemy'; damage: number; penetrated: boolean; fireRisk: boolean };
+  rangeOrderChanged: { currentRange: TacticalRange; delta: -1 | 0 | 1; targetRange: TacticalRange; distanceMeters: number };
+  roundProgress: {
+    mode: RoundEndMode;
+    score: number;
+    target: number;
+    timeRemainingSec: number;
+    durationSec: number;
+  };
+  damageDealt: {
+    targetFaction: 'Player' | 'Enemy';
+    damage: number;
+    penetrated: boolean;
+    fireRisk: boolean;
+    worldPos?: { x: number; y: number; z: number };
+  };
+  weaponFired: { isAntiAir: boolean; isHeavy: boolean; faction: 'Player' | 'Enemy' };
+  waterSplash: { isBomb?: boolean };
   sectionDestroyed: { shipName: string; sectionName: string; faction: 'Player' | 'Enemy' };
   shipSunk: { shipName: string; faction: 'Player' | 'Enemy' };
   missionEnded: { outcome: Exclude<CombatOutcome, null>; round: number };
   weaponSelected: WeaponSelectionPayload | null;
+  cardsChanged: {
+    active: readonly TacticalCardData[];
+    offered: readonly TacticalCardData[];
+    equipped?: TacticalCardData;
+    replaced?: TacticalCardData;
+  };
 }

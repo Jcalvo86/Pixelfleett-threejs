@@ -2,11 +2,13 @@ import * as THREE from 'three';
 import { ObjectPool } from '@core/ObjectPool';
 import type { TacticalRange } from './CombatEvents';
 import type { ShipSection } from './ShipSection';
-import { PLAYER_ARTILLERY_WORLD_DIR } from './WeaponUnit';
+import { ENEMY_ARTILLERY_WORLD_DIR, PLAYER_ARTILLERY_WORLD_DIR } from './WeaponUnit';
 
 interface ProjectileItem {
   mesh: THREE.Mesh;
+  faction: 'Player' | 'Enemy';
   twoStage: boolean;
+  isTracer: boolean;
   stage: 1 | 2;
   willHit: boolean;
   start: THREE.Vector3;
@@ -25,6 +27,7 @@ interface ProjectileItem {
 const PROJ_GEO = new THREE.BoxGeometry(0.16, 0.16, 0.7);
 const ALLY_MAT = new THREE.MeshBasicMaterial({ color: 0xfef08a });
 const ENEMY_MAT = new THREE.MeshBasicMaterial({ color: 0xfb923c });
+const AA_TRACER_MAT = new THREE.MeshBasicMaterial({ color: 0x67e8f9 });
 const scratchPrev = new THREE.Vector3();
 
 export class ProjectilePool {
@@ -41,7 +44,9 @@ export class ProjectilePool {
         this.scene.add(mesh);
         return {
           mesh,
+          faction: 'Player',
           twoStage: false,
+          isTracer: false,
           stage: 1,
           willHit: true,
           start: new THREE.Vector3(),
@@ -68,8 +73,8 @@ export class ProjectilePool {
   }
 
   /**
-   * 2-stage ballistics for player artillery (Spec 4.3):
-   * Stage 1: exits in fixed 3D bearing over PlayerArea; Stage 2: drops onto EnemyArea target or water miss.
+   * 2-stage ballistics across dual arenas:
+   * Stage 1 exits the shooter's arena; Stage 2 drops onto the target's arena or water miss.
    */
   spawnTwoStage(
     origin: THREE.Vector3,
@@ -79,20 +84,24 @@ export class ProjectilePool {
     penetration: number,
     range: TacticalRange,
     rangeEfficacy: [number, number, number, number],
+    faction: 'Player' | 'Enemy' = 'Player',
   ): void {
     const item = this.pool.acquire();
-    item.mesh.material = ALLY_MAT;
+    const exitDir = faction === 'Player' ? PLAYER_ARTILLERY_WORLD_DIR : ENEMY_ARTILLERY_WORLD_DIR;
+    item.mesh.material = faction === 'Player' ? ALLY_MAT : ENEMY_MAT;
+    item.faction = faction;
     item.twoStage = true;
+    item.isTracer = false;
     item.stage = 1;
     item.willHit = willHit;
     item.start.copy(origin);
-    item.end.copy(origin).addScaledVector(PLAYER_ARTILLERY_WORLD_DIR, 26);
+    item.end.copy(origin).addScaledVector(exitDir, 26);
     item.end.y += 1.5;
     item.target = target;
     item.elapsed = 0;
-    item.stage1Duration = 0.75;
-    item.stage2Duration = 0.48 + range * 0.08;
-    item.arcHeight = 2.2;
+    item.stage1Duration = 0.42;
+    item.stage2Duration = 0.28 + range * 0.05;
+    item.arcHeight = 0.9;
     item.damage = damage;
     item.penetration = penetration;
     item.range = range;
@@ -113,18 +122,36 @@ export class ProjectilePool {
     const item = this.pool.acquire();
     item.mesh.material = faction === 'Player' ? ALLY_MAT : ENEMY_MAT;
     item.twoStage = false;
+    item.isTracer = false;
     item.stage = 2;
     item.willHit = true;
     item.start.copy(origin);
     target.getWorldPosition(item.end);
     item.target = target;
     item.elapsed = 0;
-    item.stage2Duration = 0.65 + range * 0.15;
-    item.arcHeight = 2.4 + range * 0.8;
+    item.stage2Duration = 0.36 + range * 0.08;
+    item.arcHeight = 0.9 + range * 0.35;
     item.damage = damage;
     item.penetration = penetration;
     item.range = range;
     item.rangeEfficacy = rangeEfficacy;
+    item.mesh.position.copy(origin);
+    item.mesh.visible = true;
+  }
+
+  spawnTracer(origin: THREE.Vector3, targetPos: THREE.Vector3): void {
+    const item = this.pool.acquire();
+    item.mesh.material = AA_TRACER_MAT;
+    item.twoStage = false;
+    item.isTracer = true;
+    item.stage = 2;
+    item.willHit = false;
+    item.start.copy(origin);
+    item.end.copy(targetPos);
+    item.target = null;
+    item.elapsed = 0;
+    item.stage2Duration = 0.14;
+    item.arcHeight = 0.08;
     item.mesh.position.copy(origin);
     item.mesh.visible = true;
   }
@@ -162,15 +189,19 @@ export class ProjectilePool {
             p.end.z += (Math.random() - 0.5) * 4.5;
             p.end.y = 0.25;
           }
-          p.start.set(p.end.x - 10, p.end.y + 12, p.end.z - 16);
-          p.arcHeight = 1.4;
+          if (p.faction === 'Player') {
+            p.start.set(p.end.x + 16, p.end.y + 5.5, p.end.z + 11);
+          } else {
+            p.start.set(p.end.x - 16, p.end.y + 5.5, p.end.z - 11);
+          }
+          p.arcHeight = 0.65;
           continue;
         }
 
         if (p.willHit && p.target) {
           const hit = p.target.applyHit(p.damage, p.penetration, p.range, p.rangeEfficacy);
           onImpact(p.target, hit);
-        } else {
+        } else if (!p.isTracer) {
           onMissSplash(p.end);
         }
         this.pool.release(p);

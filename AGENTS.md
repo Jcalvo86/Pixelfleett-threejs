@@ -12,8 +12,5 @@
 
 ## 2. Documentación y Flujo General
 - **Principio YAGNI:** Escribir solo lo necesario para la tarea actual.
-- **Documentación HTML:** Todas las páginas activas bajo `docs/` deben incluir breadcrumbs navegables.
-  - **Estado general:** actualizar [docs/project-status.html](file:///c:/andreia/Pixelfleet/docs/project-status.html) cuando cambien hitos globales o decisiones técnicas.
-  - **Avance semanal:** registrar los avances de cada sesión en `docs/progress/YYYY-WXX.html` y enlazarla en `docs/project-status.html`.
-  - **GDD:** mantener las fichas en `docs/gdd/` (enlazadas desde `docs/gdd/index.html`).
+- **Documentación de avance (skill global obligatoria pre-commit):** Usar **siempre antes de hacer un `git commit`** la skill global `game-progress-docs` para mantener [docs/project-status.html](file:///c:/andreia/Pixelfleet/docs/project-status.html), los registros semanales `docs/progress/YYYY-WXX.html` y las fichas HTML/GDD bajo `docs/` (con breadcrumbs navegables y una página por funcionalidad).
 - **Assets 3D / Blender:** Usar las skills locales en `.agents/skills/` (`ww2-ship-module-builder`, `pixelfleet-modular-spec`, `pixelfleet-atlas-uv`).

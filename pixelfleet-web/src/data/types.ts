@@ -16,6 +16,13 @@ export interface SlotDefinition {
   slotType: SlotType;
 }
 
+export interface HullSectionDef {
+  name: string;
+  zOffset: number;
+  hpShare?: number;
+  armor?: number;
+}
+
 export interface HullData {
   id: string;
   name: string;
@@ -24,6 +31,7 @@ export interface HullData {
   baseArmor: number;
   hexLength: number;
   installedSlots: SlotDefinition[];
+  sections?: HullSectionDef[];
 }
 
 export interface SuperstructureData {
@@ -33,6 +41,13 @@ export interface SuperstructureData {
   health: number;
   armor: number;
   subSlots: SlotDefinition[];
+}
+
+export interface WeaponRigConfig {
+  yawNodeName?: string;
+  pitchNodeName?: string;
+  muzzleNodeNames?: string[];
+  muzzleOffsets?: Vec3Tuple[];
 }
 
 export interface WeaponData {
@@ -47,6 +62,7 @@ export interface WeaponData {
   fireRateCooldown: number;
   rangeEfficacy: [number, number, number, number];
   rangeAccuracy: [number, number, number, number];
+  rig?: WeaponRigConfig;
 }
 
 export interface ShipObjectData {
@@ -93,6 +109,40 @@ export interface FleetData {
   ships: FleetShipEntry[];
 }
 
+export interface MissionDialogueConfig {
+  speaker: string;
+  portrait: 'sailor' | 'officer' | 'pilot';
+  lines: string[];
+}
+
+export type RoundObjectiveType =
+  | 'collect_crate'
+  | 'destroy_target'
+  | 'shoot_down_air'
+  | 'sink_enemy';
+
+export interface RoundActionConfig {
+  endCondition: 'score' | 'time' | 'objective';
+  scoreTarget?: number;
+  durationSec?: number;
+  objectiveType?: RoundObjectiveType;
+  targetId?: string;
+  spawnAirRaid?: boolean;
+  breaksToResolution?: boolean;
+}
+
+export interface RoundPreparationConfig {
+  dialogue?: MissionDialogueConfig;
+  allowRangeChange?: boolean;
+  grantCards?: string[];
+}
+
+export interface RoundDefinition {
+  round: number;
+  action: RoundActionConfig;
+  preparation?: RoundPreparationConfig;
+}
+
 export interface MissionData {
   id: string;
   title: string;
@@ -103,6 +153,32 @@ export interface MissionData {
   introSpeaker: string;
   introPortrait: 'sailor' | 'officer' | 'pilot';
   introDialogues: string[];
+  roundEnd?: {
+    mode: 'score' | 'time' | 'objective';
+    scoreTarget?: number;
+    durationSec?: number;
+    objectiveShipId?: string;
+  };
+  rounds?: RoundDefinition[];
+}
+
+export interface TacticalCardMods {
+  armorBonus?: number;
+  accuracyBonus?: number;
+  damageMult?: number;
+  cooldownMult?: number;
+  penetrationBonus?: number;
+  aaDamageMult?: number;
+}
+
+export interface TacticalCardData {
+  id: string;
+  name: string;
+  category: 'defense' | 'offense' | 'aa' | 'utility';
+  icon: string;
+  summary: string;
+  advisorText: string;
+  mods: TacticalCardMods;
 }
 
 export interface PlayerProfileData {

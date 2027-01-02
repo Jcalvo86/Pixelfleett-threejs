@@ -115,13 +115,12 @@ export class AirRaidSystem {
   update(
     dt: number,
     phase: CombatPhase,
-    roundNumber: number,
+    airRaidsEnabled: boolean,
     range: TacticalRange,
     playerShips: readonly ShipActor[],
     onBombImpact: (target: ShipSection, pos: THREE.Vector3, damage: number, hit: boolean) => void,
   ): void {
-    // Spec: Round 1 = surface only, Round 2 = surface + air raids, Round 3+ = surface only
-    if (phase !== 'Action' || roundNumber !== 2) return;
+    if (phase !== 'Action' || !airRaidsEnabled) return;
 
     this.spawnTimer -= dt;
     if (this.spawnTimer <= 0) {

@@ -9,6 +9,7 @@
   justify-content: space-between;
   gap: 8px;
   pointer-events: none;
+  z-index: 25;
 }
 
 .hud-chip {
@@ -22,6 +23,29 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.hud-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 170px;
+}
+
+.hud-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hud-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width 0.15s linear;
 }
 
 .enemy-boss-bar {
@@ -102,7 +126,7 @@
 .combat-bottom-bar {
   position: fixed;
   bottom: 12px;
-  left: 50%;
+  left: 70%;
   transform: translateX(-50%);
   display: flex;
   flex-wrap: wrap;
@@ -114,7 +138,8 @@
   border: 1px solid #26384b;
   border-radius: 10px;
   padding: 8px 10px;
-  max-width: calc(100vw - 16px);
+  max-width: calc(60vw - 24px);
+  z-index: 25;
 }
 
 .range-btn,
@@ -179,6 +204,26 @@
   line-height: 1.4;
 }
 
+.weapon-range-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.weapon-range-badge.in-range {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid #22c55e;
+  color: #86efac;
+}
+
+.weapon-range-badge.out-of-range {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
+
 .weapon-mode-btn {
   min-height: 40px;
   border-radius: 6px;
@@ -197,6 +242,14 @@
   border-color: #38bdf8;
 }
 
+.weapon-mode-hint {
+  font-size: 0.69rem;
+  color: #fde68a;
+  font-style: italic;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
 .world-overlay-layer {
   position: fixed;
   inset: 0;
@@ -204,17 +257,36 @@
   overflow: hidden;
 }
 
-.world-ship-hp {
+.world-ship-hud {
   position: absolute;
   top: 0;
   left: 0;
-  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  will-change: transform;
+}
+
+.world-ship-hp-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  text-shadow: 0 1px 2px #000;
+  white-space: nowrap;
+}
+
+.world-ship-hp-label.enemy {
+  color: #fecaca;
+}
+
+.world-ship-hp {
+  width: 76px;
   height: 7px;
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid #0f172a;
   border-radius: 3px;
   overflow: hidden;
-  will-change: transform;
 }
 
 .world-ship-hp-fill {
@@ -224,6 +296,24 @@
 
 .world-ship-hp-fill.enemy {
   background: #ef4444;
+}
+
+.world-segment-hp {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 4px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.95);
+  border-radius: 2px;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.world-segment-hp-fill {
+  height: 100%;
+  background: #22c55e;
 }
 
 .world-weapon-badge {
@@ -267,24 +357,64 @@
   animation: pulseAlert 0.9s infinite alternate;
 }
 
-@keyframes pulseAlert {
-  from { transform: scale(0.9); opacity: 0.75; }
-  to { transform: scale(1.15); opacity: 1; }
+.world-weapon-alert.out-of-range {
+  color: #f87171;
+  font-size: 0.85rem;
 }
 
-.target-reticle {
+@keyframes pulseAlert {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+.target-crosshair {
   position: absolute;
   top: 0;
   left: 0;
-  padding: 2px 6px;
-  border: 1px solid #ef4444;
-  border-radius: 4px;
-  background: rgba(127, 29, 29, 0.78);
-  color: #fecaca;
-  font-size: 0.68rem;
-  font-weight: 800;
-  will-change: transform;
-  animation: pulseAlert 0.8s infinite alternate;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 12;
+  will-change: opacity;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+}
+
+.target-crosshair.selected {
+  color: #ef4444;
+  animation: pulseAlert 0.75s ease-in-out infinite alternate;
+}
+
+.target-crosshair.idle {
+  color: #94a3b8;
+  opacity: 0.72;
+}
+
+.floating-damage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-shadow: 0 1px 3px #000, 0 0 4px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  z-index: 16;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.floating-damage.to-enemy {
+  color: #fef08a;
+}
+
+.floating-damage.to-player {
+  color: #f87171;
+}
+
+.floating-damage.crit {
+  font-size: 0.96rem;
 }
 
 .mission-modal {
@@ -320,4 +450,294 @@
   margin: 0 0 16px;
   color: #93a7bd;
   font-size: 0.9rem;
+}
+
+.prep-left-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40vw;
+  min-width: 260px;
+  pointer-events: auto;
+  background: rgba(13, 19, 26, 0.92);
+  border: none;
+  border-right: 2px solid #38bdf8;
+  border-radius: 0;
+  padding: 64px 16px 20px;
+  color: #e6eef7;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  z-index: 15;
+}
+
+.prep-left-panel.hidden {
+  display: none;
+}
+
+.prep-panel-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid #26384b;
+  padding-bottom: 5px;
+}
+
+.prep-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prep-section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #93a7bd;
+}
+
+.prep-objective-text {
+  font-size: 0.78rem;
+  color: #f8fafc;
+  line-height: 1.35;
+}
+
+.prep-range-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.prep-range-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #141e29;
+  border: 1px solid #26384b;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.prep-range-row.active {
+  background: #0c4a6e;
+  border-color: #38bdf8;
+  color: #e0f2fe;
+  font-weight: 700;
+}
+
+.prep-distance-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(20, 30, 41, 0.9);
+  border: 1px solid #26384b;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.prep-distance-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.prep-end.enemy {
+  color: #f87171;
+}
+
+.prep-end.ally {
+  color: #38bdf8;
+}
+
+.prep-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prep-step-btn {
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid #334e68;
+  background: #141e29;
+  color: #e6eef7;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.prep-step-btn:hover:not(:disabled),
+.prep-step-btn.active {
+  border-color: #38bdf8;
+  background: #0c4a6e;
+  color: #e0f2fe;
+}
+
+.prep-step-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.prep-range-slider {
+  flex: 1;
+  min-width: 60px;
+  height: 8px;
+  appearance: none;
+  background: linear-gradient(90deg, #ef4444 0%, #f59e0b 35%, #38bdf8 100%);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.prep-range-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 22px;
+  border-radius: 4px;
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+  cursor: pointer;
+}
+
+.prep-range-slider::-moz-range-thumb {
+  width: 18px;
+  height: 22px;
+  border-radius: 4px;
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+  cursor: pointer;
+}
+
+.prep-range-slider:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.prep-slider-ticks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.prep-slider-tick {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.66rem;
+  color: #93a7bd;
+  padding: 3px 2px;
+  border-radius: 4px;
+}
+
+.prep-slider-tick.active {
+  background: rgba(56, 189, 248, 0.22);
+  color: #e0f2fe;
+  font-weight: 700;
+}
+
+.prep-slider-tick.target {
+  border: 1px dashed #facc15;
+  background: rgba(250, 204, 21, 0.14);
+  color: #fef08a;
+  font-weight: 800;
+}
+
+.prep-order-status {
+  font-size: 0.72rem;
+  color: #fef08a;
+  text-align: center;
+  padding-top: 2px;
+}
+
+.prep-order-submsg {
+  font-size: 0.69rem;
+  color: #cbd5e1;
+  text-align: center;
+  line-height: 1.35;
+  font-style: italic;
+}
+
+.prep-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.prep-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  min-height: 60px;
+  padding: 6px 7px;
+  border-radius: 6px;
+  border: 1px solid #334e68;
+  background: rgba(20, 30, 41, 0.92);
+  color: #e6eef7;
+  font-size: 0.68rem;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.prep-card small {
+  color: #93a7bd;
+  font-size: 0.63rem;
+}
+
+.prep-card.empty {
+  border-style: dashed;
+  opacity: 0.65;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.prep-card.active {
+  border-color: #38bdf8;
+  background: rgba(12, 74, 110, 0.35);
+}
+
+.prep-card.offer,
+.prep-card.replacing {
+  cursor: pointer;
+}
+
+.prep-card.offer:hover,
+.prep-card.offer.selected {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.14);
+}
+
+.prep-card.replacing {
+  border: 1px dashed #f87171;
+  background: rgba(127, 29, 29, 0.35);
+}
+
+.prep-card.replacing small {
+  color: #fca5a5;
+}
+
+.prep-range-hint {
+  font-size: 0.68rem;
+  color: #93a7bd;
+}
+
+.dialogue-box.in-combat-right {
+  left: 70%;
+  width: min(640px, calc(60vw - 24px));
+  bottom: 12px;
+  z-index: 35;
+}
+
+.prep-locked-note {
+  font-size: 0.68rem;
+  color: #f59e0b;
+  margin-top: 2px;
 }

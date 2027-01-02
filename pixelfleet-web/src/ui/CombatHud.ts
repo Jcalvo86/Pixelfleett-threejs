@@ -7,6 +7,7 @@ export interface CombatHudActions {
   onReset: () => void;
   onSelectRange: (range: TacticalRange) => void;
   onToggleEnemyAI: () => string;
+  onToggleMute?: () => boolean;
   onBackToMenu?: () => void;
 }
 
@@ -18,6 +19,7 @@ export class CombatHud {
 
   private readonly phaseLabel: HTMLSpanElement;
   private readonly scoreLabel: HTMLSpanElement;
+  private readonly progressFill: HTMLDivElement;
   private readonly fpsLabel: HTMLSpanElement;
   private readonly enemyHpTrail: HTMLDivElement;
   private readonly enemyHpFill: HTMLDivElement;
@@ -25,12 +27,11 @@ export class CombatHud {
   private readonly enemyDistText: HTMLDivElement;
   private readonly miniFills: HTMLDivElement[] = [];
   private readonly actionBtn: HTMLButtonElement;
-  private readonly rangeBtns: HTMLButtonElement[] = [];
   private readonly modalTitle: HTMLHeadingElement;
   private readonly modalSub: HTMLParagraphElement;
 
   private readonly unsubs: Array<() => void> = [];
-  private currentPhase: CombatPhase = 'Preparation';
+  private currentPhase: CombatPhase = 'Start';
 
   constructor(root: HTMLElement, bus: EventBus<CombatEventMap>, actions: CombatHudActions) {
     this.topBar = document.createElement('div');
@@ -54,10 +55,14 @@ export class CombatHud {
       </div>
       <div class="hud-chip">
         <button type="button" class="range-btn" id="btn-menu" style="min-height:30px;padding:0 8px;font-size:0.72rem;">← Menú</button>
-        <span id="hud-phase">RONDA 1 | FASE: Preparation</span>
-        <span id="hud-score" style="color:#38bdf8;font-weight:700;">PUNTAJE RONDA: 0 / 150 PTS</span>
+        <span id="hud-phase">RONDA 1 | FASE: INICIO</span>
+        <div class="hud-progress-wrap">
+          <span id="hud-score" style="color:#38bdf8;font-weight:700;">PUNTAJE RONDA: 0 / 500 PTS</span>
+          <div class="hud-progress-bar"><div class="hud-progress-fill" id="hud-progress-fill"></div></div>
+        </div>
       </div>
       <div class="hud-chip">
+        <button type="button" class="range-btn" id="btn-mute" style="min-height:30px;padding:0 8px;font-size:0.78rem;" title="Silenciar/Activar audio">🔊</button>
         <button type="button" class="range-btn" id="btn-ai-toggle" style="min-height:30px;padding:0 8px;font-size:0.72rem;">IA: Balanced</button>
         <span id="hud-fps" style="color:#22c55e;font-weight:700;">-- FPS</span>
       </div>
@@ -66,24 +71,15 @@ export class CombatHud {
 
     this.bottomBar = document.createElement('div');
     this.bottomBar.className = 'combat-bottom-bar';
-    for (const r of [1, 2, 3, 4] as TacticalRange[]) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = r === 2 ? 'range-btn active' : 'range-btn';
-      btn.textContent = `R${r}`;
-      btn.addEventListener('click', () => actions.onSelectRange(r));
-      this.rangeBtns.push(btn);
-      this.bottomBar.appendChild(btn);
-    }
 
     this.actionBtn = document.createElement('button');
     this.actionBtn.type = 'button';
     this.actionBtn.className = 'action-btn';
     this.actionBtn.textContent = 'INICIAR ACCIÓN';
     this.actionBtn.addEventListener('click', () => {
-      if (this.currentPhase === 'Preparation') actions.onStartAction();
-      else if (this.currentPhase === 'Resolution') actions.onNextRound();
-      else if (this.currentPhase === 'MissionEnd') actions.onReset();
+      if (this.currentPhase === 'Start') actions.onStartAction();
+      else if (this.currentPhase === 'Preparation') actions.onNextRound();
+      else if (this.currentPhase === 'Resolution') actions.onReset();
     });
     this.bottomBar.appendChild(this.actionBtn);
     root.appendChild(this.bottomBar);
@@ -106,6 +102,7 @@ export class CombatHud {
     this.bossBar = this.topBar.querySelector('#boss-bar') as HTMLDivElement;
     this.phaseLabel = this.topBar.querySelector('#hud-phase') as HTMLSpanElement;
     this.scoreLabel = this.topBar.querySelector('#hud-score') as HTMLSpanElement;
+    this.progressFill = this.topBar.querySelector('#hud-progress-fill') as HTMLDivElement;
     this.fpsLabel = this.topBar.querySelector('#hud-fps') as HTMLSpanElement;
     this.enemyHpTrail = this.topBar.querySelector('#boss-hp-trail') as HTMLDivElement;
     this.enemyHpFill = this.topBar.querySelector('#boss-hp-fill') as HTMLDivElement;
@@ -117,6 +114,12 @@ export class CombatHud {
     this.modalTitle = this.modal.querySelector('#modal-title') as HTMLHeadingElement;
     this.modalSub = this.modal.querySelector('#modal-sub') as HTMLParagraphElement;
 
+    const muteBtn = this.topBar.querySelector('#btn-mute') as HTMLButtonElement;
+    muteBtn.addEventListener('click', () => {
+      const muted = actions.onToggleMute?.() ?? false;
+      muteBtn.textContent = muted ? '🔇' : '🔊';
+    });
+
     const aiBtn = this.topBar.querySelector('#btn-ai-toggle') as HTMLButtonElement;
     aiBtn.addEventListener('click', () => {
       const tactic = actions.onToggleEnemyAI();
@@ -126,11 +129,22 @@ export class CombatHud {
     this.unsubs.push(
       bus.on('phaseChanged', ({ phase, round }) => this.applyPhase(phase, round)),
       bus.on('rangeChanged', ({ range, distanceMeters }) => {
-        this.rangeBtns.forEach((btn, idx) => btn.classList.toggle('active', idx + 1 === range));
         this.enemyDistText.textContent = `⌖ DISTANCIA: ${distanceMeters} mts (R${range})`;
       }),
-      bus.on('roundProgress', ({ score, target }) => {
-        this.scoreLabel.textContent = `PUNTAJE RONDA: ${Math.round(score)} / ${target} PTS`;
+      bus.on('roundProgress', ({ mode, score, target, timeRemainingSec, durationSec }) => {
+        if (mode === 'time') {
+          const elapsed = Math.max(0, durationSec - timeRemainingSec);
+          const pct = durationSec > 0 ? Math.min(100, (elapsed / durationSec) * 100) : 0;
+          this.scoreLabel.textContent = `TIEMPO RONDA: ${Math.ceil(timeRemainingSec)}s`;
+          this.progressFill.style.width = `${pct.toFixed(1)}%`;
+        } else if (mode === 'objective') {
+          this.scoreLabel.textContent = 'OBJETIVO DE MISIÓN';
+          this.progressFill.style.width = '0%';
+        } else {
+          const pct = target > 0 ? Math.min(100, (score / target) * 100) : 0;
+          this.scoreLabel.textContent = `PUNTAJE RONDA: ${Math.round(score)} / ${target} PTS`;
+          this.progressFill.style.width = `${pct.toFixed(1)}%`;
+        }
       }),
       bus.on('missionEnded', ({ outcome, round }) => {
         this.modalTitle.textContent = outcome === 'Victory' ? 'Victoria Naval' : 'Flota Hundida';
@@ -162,21 +176,27 @@ export class CombatHud {
 
   private applyPhase(phase: CombatPhase, round: number): void {
     this.currentPhase = phase;
+    const isStart = phase === 'Start';
     const isPrep = phase === 'Preparation';
     const isAction = phase === 'Action';
 
-    this.phaseLabel.textContent = `RONDA ${round} | FASE: ${phase}`;
+    const labelMap: Record<CombatPhase, string> = {
+      Start: 'INICIO',
+      Action: 'ACCIÓN',
+      Preparation: 'PREPARACIÓN',
+      Resolution: 'RESOLUCIÓN',
+    };
+    this.phaseLabel.textContent = `RONDA ${round} | FASE: ${labelMap[phase]}`;
     this.bossBar.classList.toggle('hidden', !isAction);
-    if (phase !== 'MissionEnd') this.modal.classList.add('hidden');
+    if (phase !== 'Resolution') this.modal.classList.add('hidden');
 
-    for (const btn of this.rangeBtns) btn.disabled = !isPrep;
-    if (isPrep) {
+    if (isStart) {
       this.actionBtn.disabled = false;
       this.actionBtn.textContent = 'INICIAR ACCIÓN';
     } else if (isAction) {
       this.actionBtn.disabled = true;
       this.actionBtn.textContent = 'EN COMBATE...';
-    } else if (phase === 'Resolution') {
+    } else if (isPrep) {
       this.actionBtn.disabled = false;
       this.actionBtn.textContent = 'SIGUIENTE RONDA';
     } else {

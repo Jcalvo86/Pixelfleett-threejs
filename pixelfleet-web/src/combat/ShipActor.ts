@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { AssembledShip } from '@assembly/ShipAssembler';
+import type { HullSectionDef } from '@data/types';
 import type { PixelFxPool } from '@vfx/PixelFxPool';
 import type { CombatPhase, TacticalRange } from './CombatEvents';
 import { ShipSection } from './ShipSection';
@@ -25,6 +26,7 @@ export class ShipActor {
     totalHealth: number,
     baseArmor: number,
     baseY = 0.02,
+    sectionDefs?: HullSectionDef[],
   ) {
     this.id = id;
     this.faction = faction;
@@ -32,11 +34,27 @@ export class ShipActor {
     this.baseY = baseY;
     this.maxTotalHealth = totalHealth;
 
-    const sectionHp = Math.round(totalHealth / 3);
-    const names = ['Proa', 'Centro', 'Popa'];
-    const zOffsets = [3.1, 0, -3.1];
-    this.sections = names.map((name, idx) => {
-      const sec = new ShipSection(idx, name, faction, assembled.config.shipName, sectionHp, baseArmor, zOffsets[idx]);
+    const defs: HullSectionDef[] =
+      sectionDefs && sectionDefs.length > 0
+        ? sectionDefs
+        : [
+            { name: 'Proa', zOffset: 3.1, hpShare: 1 / 3 },
+            { name: 'Centro', zOffset: 0, hpShare: 1 / 3 },
+            { name: 'Popa', zOffset: -3.1, hpShare: 1 / 3 },
+          ];
+    const totalShare = defs.reduce((acc, d) => acc + (d.hpShare ?? 1), 0) || 1;
+    this.sections = defs.map((def, idx) => {
+      const share = (def.hpShare ?? 1) / totalShare;
+      const secHp = Math.max(1, Math.round(totalHealth * share));
+      const sec = new ShipSection(
+        idx,
+        def.name,
+        faction,
+        assembled.config.shipName,
+        secHp,
+        def.armor ?? baseArmor,
+        def.zOffset,
+      );
       assembled.root.add(sec.hitbox);
       return sec;
     });
@@ -45,11 +63,11 @@ export class ShipActor {
       const unit = new WeaponUnit(`${id}_w${idx}`, faction, w);
       unit.cooldownTimer = 0.8 + idx * 0.45;
       // Associate weapon with nearest hull section by local Z
-      let bestSec = this.sections[1];
+      let bestSec = this.sections[0];
       let bestDist = Infinity;
       const wz = w.root.parent ? w.root.parent.position.z : w.root.position.z;
       for (let sIdx = 0; sIdx < this.sections.length; sIdx++) {
-        const d = Math.abs(wz - zOffsets[sIdx]);
+        const d = Math.abs(wz - defs[sIdx].zOffset);
         if (d < bestDist) {
           bestDist = d;
           bestSec = this.sections[sIdx];
@@ -101,14 +119,19 @@ export class ShipActor {
     phase: CombatPhase,
     range: TacticalRange,
     aiTargetSection: ShipSection | null,
-    hasAirTarget: boolean,
+    airTargetPos: THREE.Vector3 | null,
     fx: PixelFxPool | null,
     onFire: (unit: WeaponUnit, target: ShipSection | null) => void,
   ): void {
     if (this.isSunk) {
+      if (phase === 'Start' || phase === 'Preparation') return;
       this.sinkOffset = Math.min(2.2, this.sinkOffset + dt * 0.7);
       this.assembled.root.position.y = this.baseY - this.sinkOffset;
       this.assembled.root.rotation.z = Math.min(0.28, this.sinkOffset * 0.14);
+      return;
+    }
+
+    if (phase === 'Start' || phase === 'Preparation') {
       return;
     }
 
@@ -122,7 +145,7 @@ export class ShipActor {
     const aiPos = aiTargetSection ? aiTargetSection.getWorldPosition(scratchTargetPos) : null;
     for (const w of this.weapons) {
       const target = this.faction === 'Player' ? w.assignedTarget : aiTargetSection;
-      w.update(dt, phase, range, aiPos, hasAirTarget, (unit) => onFire(unit, target));
+      w.update(dt, phase, range, aiPos, airTargetPos, (unit) => onFire(unit, target));
     }
   }
 }

@@ -1,3 +1,4 @@
+import type { AdvisorCatalog } from '@advisor/types';
 import type {
   ConfiguredShipData,
   FleetData,
@@ -5,6 +6,7 @@ import type {
   MissionData,
   ShipObjectData,
   SuperstructureData,
+  TacticalCardData,
   WeaponData,
 } from './types';
 
@@ -32,9 +34,16 @@ export class CatalogRepository {
   private readonly ships = new Map<string, ConfiguredShipData>();
   private readonly fleets = new Map<string, FleetData>();
   private readonly missions = new Map<string, MissionData>();
+  private readonly cards = new Map<string, TacticalCardData>();
+  private advisorCatalog: AdvisorCatalog = {
+    maxLines: 2,
+    rules: [],
+    fallback: { speaker: 'Oficial', portrait: 'officer', text: 'Sin novedades, Almirante.' },
+    actionFeedback: {},
+  };
 
   async loadAll(): Promise<void> {
-    const [hulls, superstructures, weapons, objects, ships, fleets, missions] = await Promise.all([
+    const [hulls, superstructures, weapons, objects, ships, fleets, missions, advisorCatalog, cards] = await Promise.all([
       fetchJson<HullData[]>('/data/hulls.json'),
       fetchJson<SuperstructureData[]>('/data/superstructures.json'),
       fetchJson<WeaponData[]>('/data/weapons.json'),
@@ -42,6 +51,8 @@ export class CatalogRepository {
       fetchJson<ConfiguredShipData[]>('/data/ships.json'),
       fetchJson<FleetData[]>('/data/fleets.json'),
       fetchJson<MissionData[]>('/data/missions.json'),
+      fetchJson<AdvisorCatalog>('/data/advisor-rules.json'),
+      fetchJson<TacticalCardData[]>('/data/cards.json'),
     ]);
 
     this.replace(this.hulls, toMap(hulls));
@@ -51,6 +62,16 @@ export class CatalogRepository {
     this.replace(this.ships, toMap(ships));
     this.replace(this.fleets, toMap(fleets));
     this.replace(this.missions, toMap(missions));
+    this.replace(this.cards, toMap(cards));
+    this.advisorCatalog = advisorCatalog;
+  }
+
+  getAllCards(): TacticalCardData[] {
+    return Array.from(this.cards.values());
+  }
+
+  getAdvisorCatalog(): AdvisorCatalog {
+    return this.advisorCatalog;
   }
 
   private replace<T>(target: Map<string, T>, source: Map<string, T>): void {

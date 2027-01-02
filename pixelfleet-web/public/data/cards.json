@@ -1,0 +1,74 @@
+[
+  {
+    "id": "card_reinforced_armor",
+    "name": "Blindaje Reforzado",
+    "category": "defense",
+    "icon": "🛡",
+    "summary": "+6 Blindaje",
+    "advisorText": "Placas adicionales listas: absorbemos mejor los impactos enemigos.",
+    "mods": { "armorBonus": 6 }
+  },
+  {
+    "id": "card_calibrated_optics",
+    "name": "Ópticas Calibradas",
+    "category": "offense",
+    "icon": "⌖",
+    "summary": "+12% Puntería",
+    "advisorText": "Telémetros calibrados: nuestros tiros deberían acertar con más frecuencia.",
+    "mods": { "accuracyBonus": 0.12 }
+  },
+  {
+    "id": "card_ap_shells",
+    "name": "Munición Perforante",
+    "category": "offense",
+    "icon": "➤",
+    "summary": "+8 Penetración",
+    "advisorText": "Cargamos proyectiles perforantes para atravesar el blindaje enemigo.",
+    "mods": { "penetrationBonus": 8 }
+  },
+  {
+    "id": "card_focused_salvo",
+    "name": "Salva Concentrada",
+    "category": "offense",
+    "icon": "💥",
+    "summary": "+18% Daño",
+    "advisorText": "Coordinamos las baterías para golpear más fuerte cada sección.",
+    "mods": { "damageMult": 1.18 }
+  },
+  {
+    "id": "card_fast_loaders",
+    "name": "Cargadores Rápidos",
+    "category": "utility",
+    "icon": "⚡",
+    "summary": "-15% Recarga",
+    "advisorText": "La dotación acelerará la recarga para mantener presión constante.",
+    "mods": { "cooldownMult": 0.85 }
+  },
+  {
+    "id": "card_aa_network",
+    "name": "Red Antiaérea",
+    "category": "aa",
+    "icon": "✈",
+    "summary": "+35% Daño AA",
+    "advisorText": "Baterías antiaéreas en alerta: los aviones enemigos caerán más rápido.",
+    "mods": { "aaDamageMult": 1.35 }
+  },
+  {
+    "id": "card_double_hull",
+    "name": "Casco Doble",
+    "category": "defense",
+    "icon": "⚓",
+    "summary": "+10 Blindaje / -8% Daño",
+    "advisorText": "Priorizamos supervivencia con casco doble, aunque perdemos algo de pegada.",
+    "mods": { "armorBonus": 10, "damageMult": 0.92 }
+  },
+  {
+    "id": "card_direct_fire",
+    "name": "Tiro Directo",
+    "category": "offense",
+    "icon": "🔥",
+    "summary": "+22% Daño / -6% Puntería",
+    "advisorText": "Disparamos a máxima potencia, pero sacrificamos algo de precisión.",
+    "mods": { "damageMult": 1.22, "accuracyBonus": -0.06 }
+  }
+]

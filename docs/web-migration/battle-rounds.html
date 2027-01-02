@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Fases y Rondas de Batalla</title>
+  <style>
+    :root {
+      --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+      --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header .meta { color: var(--muted); font-size: 0.9rem; }
+    nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.95rem; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;
+    }
+    h2 { margin: 0 0 0.8rem; font-size: 1.12rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
+    code, pre { background: var(--surface-2); border-radius: 6px; color: #cfe8ff; }
+    code { padding: 0.1rem 0.35rem; font-size: 0.88em; }
+    pre { padding: 0.85rem 1rem; border: 1px solid var(--border); overflow-x: auto; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav style="width:100%;font-size:0.85rem;color:var(--muted);margin-bottom:0.35rem;">
+      <a href="../../index.html" style="margin-left:0;">Inicio</a> /
+      <a href="index.html" style="margin-left:0;">Web (Three.js + TS)</a> /
+      <a href="battle-spec.html" style="margin-left:0;">Especificación de Batalla</a> /
+      <span style="color:var(--text);">Fases y Rondas</span>
+    </nav>
+    <div>
+      <h1>🔄 Fases y Rondas de Batalla — PixelFleet</h1>
+      <div class="meta">Ciclo de 4 fases · Implementado en <code>CombatStateMachine.ts</code> y <code>CombatRoundRules.ts</code></div>
+    </div>
+    <nav>
+      <a href="battle-spec.html">← Batalla Spec</a>
+      <a href="battle-messages.html">Mensajes Tácticos</a>
+      <a href="index.html">Resumen Web</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Diagrama del Ciclo de 4 Fases</h2>
+      <pre>1. Start (Inicio) ──► 2. Action (Acción) ◄─────────┐
+                           │                       │
+                           ├─ (fin de ronda) ──► 3. Preparation (Preparación)
+                           │                       │  (reagrupar, cartas, R1–R4)
+                           │                       └────────── (siguiente ronda)
+                           │
+                           ▼ (objetivo de misión cumplido / derrota)
+                    4. Resolution (Resolución)</pre>
+    </section>
+
+    <section>
+      <h2>2. Descripción de Cada Fase</h2>
+      <table>
+        <thead>
+          <tr><th>Fase</th><th>ID en código</th><th>Split Diagonal</th><th>Propósito</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Inicio</strong></td>
+            <td><code>Start</code></td>
+            <td><code>0</code> (100% Aliada)</td>
+            <td>Muestra las fuerzas aliadas desplegadas, desarrolla la narrativa previa de la etapa y permite elegir la preparación inicial para esa batalla antes de abrir fuego.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Acción</strong></td>
+            <td><code>Action</code></td>
+            <td><code>1/3</code> (Enemigo izq. / Aliado der.)</td>
+            <td>Se desarrolla el grueso de la batalla: disparos, reducción de HP, AA, uso de armas y efectos visuales. Finaliza según la condición de ronda configurada en la misión.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Preparación</strong></td>
+            <td><code>Preparation</code></td>
+            <td><code>0</code> (100% Aliada)</td>
+            <td>Pausa entre rondas donde el jugador reagrupa sus barcos (por ejemplo, si obtuvo una carta o decide cambiar su configuración táctica como acercar o alejar con <code>R1–R4</code>). Al terminar, vuelve a <strong>Acción</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Resolución</strong></td>
+            <td><code>Resolution</code></td>
+            <td><code>0</code> (100% Aliada)</td>
+            <td>Rompe el bucle <code>Acción ⇄ Preparación</code> cuando se cumple el objetivo de la misión (Victoria) o cae la flota aliada (Derrota). Muestra el resultado y entrega recompensas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Condiciones de Fin de Ronda (Fase Acción)</h2>
+      <p>Cada misión puede definir cómo termina una ronda de <strong>Acción</strong> mediante el campo opcional <code>roundEnd</code> en <code>public/data/missions.json</code>:</p>
+      <table>
+        <thead>
+          <tr><th>Modo</th><th>Configuración</th><th>Cuándo termina la ronda</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>score</code></td>
+            <td><code>scoreTarget</code> (default <code>150</code>)</td>
+            <td>Al alcanzar el puntaje de ronda (daño efectivo o derribos).</td>
+          </tr>
+          <tr>
+            <td><code>time</code></td>
+            <td><code>durationSec</code> (default <code>45</code>)</td>
+            <td>Al agotarse el temporizador configurado para la ronda.</td>
+          </tr>
+          <tr>
+            <td><code>objective</code></td>
+            <td><code>objectiveShipId</code></td>
+            <td>Cuando se cumple el objetivo específico de la misión (por ejemplo, hundir un enemigo particular). En ese caso rompe el loop y pasa directo a <strong>Resolución</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Salida del Bucle hacia Resolución</h2>
+      <ul>
+        <li>El ciclo <code>Acción ⇄ Preparación</code> continúa mientras la misión lo indique o el objetivo principal siga pendiente.</li>
+        <li>Al hundir toda la flota enemiga o cumplir <code>objectiveShipId</code> → <strong>4. Resolución</strong> (Victoria).</li>
+        <li>Al hundirse toda la flota aliada → <strong>4. Resolución</strong> (Derrota).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Estructura Configurable por Ronda (Narrativa y Misiones Especiales)</h2>
+      <p>Además del modo genérico (mismas reglas para todas las rondas), una misión puede definir un arreglo <code>rounds[]</code> en <code>public/data/missions.json</code> para controlar exactamente qué ocurre en cada fase de <strong>Acción</strong> y de <strong>Preparación</strong> — incluyendo diálogos, eventos de escenario y objetivos distintos por ronda (por ejemplo, una misión tutorial).</p>
+
+      <h3 style="margin:1rem 0 0.4rem;font-size:1rem;color:var(--text);">Campos sugeridos por ronda</h3>
+      <table>
+        <thead>
+          <tr><th>Bloque</th><th>Campo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ronda</strong></td>
+            <td><code>round</code></td>
+            <td>Número de ronda (<code>1</code>, <code>2</code>, <code>3</code>...).</td>
+          </tr>
+          <tr>
+            <td><strong><code>action</code></strong></td>
+            <td><code>endCondition</code></td>
+            <td>Regla de cierre de esa ronda: <code>score</code>, <code>time</code> u <code>objective</code> (ej. recoger caja, destruir blanco fijo, derribar avión).</td>
+          </tr>
+          <tr>
+            <td><strong><code>action</code></strong></td>
+            <td><code>objectiveType</code> / <code>targetId</code></td>
+            <td>Tipo de objetivo específico (<code>collect_crate</code>, <code>destroy_target</code>, <code>shoot_down_air</code>, <code>sink_enemy</code>) e ID del objeto/entidad.</td>
+          </tr>
+          <tr>
+            <td><strong><code>action</code></strong></td>
+            <td><code>events[]</code></td>
+            <td>Spawns o triggers opcionales al iniciar/durante la ronda (caja en el mar, blanco quieto, escuadrón aéreo).</td>
+          </tr>
+          <tr>
+            <td><strong><code>preparation</code></strong></td>
+            <td><code>dialogue</code></td>
+            <td>Narrativa opcional mostrada al entrar a esa fase de Preparación (<code>speaker</code>, <code>portrait</code>, <code>lines[]</code>).</td>
+          </tr>
+          <tr>
+            <td><strong><code>preparation</code></strong></td>
+            <td><code>allowRangeChange</code> / <code>grantCards[]</code></td>
+            <td>Define si el jugador puede ajustar <code>R1–R4</code>, reagrupar barcos o recibir cartas/mejoras en esa pausa.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:1.1rem 0 0.4rem;font-size:1rem;color:var(--text);">Ejemplo: Misión Tutorial (estilo Godot/Unity)</h3>
+      <pre>{
+  "id": "mission_01_tutorial",
+  "startDialogue": {
+    "speaker": "Oficial",
+    "portrait": "officer",
+    "lines": ["Almirante, revisa tus fuerzas antes de iniciar la maniobra."]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "action": {
+        "endCondition": "objective",
+        "objectiveType": "collect_crate",
+        "targetId": "crate_supply_01"
+      },
+      "preparation": {
+        "dialogue": {
+          "speaker": "Marino",
+          "portrait": "sailor",
+          "lines": ["¡Caja recuperada! Hay un blanco de práctica al frente."]
+        },
+        "allowRangeChange": true
+      }
+    },
+    {
+      "round": 2,
+      "action": {
+        "endCondition": "objective",
+        "objectiveType": "destroy_target",
+        "targetId": "dummy_target_01"
+      },
+      "preparation": {
+        "dialogue": {
+          "speaker": "Piloto",
+          "portrait": "pilot",
+          "lines": ["¡Contacto aéreo! Ajusta tus armas antiaéreas."]
+        },
+        "allowRangeChange": true
+      }
+    },
+    {
+      "round": 3,
+      "action": {
+        "endCondition": "objective",
+        "objectiveType": "shoot_down_air",
+        "targetId": "enemy_plane_01",
+        "breaksToResolution": true
+      }
+    }
+  ]
+}</pre>
+      <p style="color:var(--muted);font-size:0.9rem;">Si una misión <strong>no</strong> define <code>rounds[]</code>, usa la regla general de misión (<code>roundEnd</code>). Si define <code>rounds[]</code>, la última ronda (o una marcada con <code>breaksToResolution: true</code>) cierra el loop y pasa a <strong>4. Resolución</strong>.</p>
+    </section>
+  </main>
+</body>
+</html>

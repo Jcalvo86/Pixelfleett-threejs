@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Avance 2026-W53 (Ciclo de Batalla de 4 Fases)</title>
+  <style>
+    :root {
+      --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+      --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1.25rem 2rem; }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;
+    }
+    h2 { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
+    code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; color: #cfe8ff; }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav style="font-size:0.85rem;color:var(--muted);margin-bottom:0.4rem;">
+      <a href="../../index.html">Inicio</a> /
+      <a href="../project-status.html">Project Status</a> /
+      <a href="../web-migration/battle-spec.html">Especificación de Batalla</a> /
+      <span style="color:var(--text);">2026-W53</span>
+    </nav>
+    <h1>📅 Avance Semanal — 2026-W53 (corte 2027-01-02)</h1>
+    <div class="meta">Batalla 4 fases, UX táctica, Audio procedural, AdvisorEngine y Cartas en <code>pixelfleet-web/</code></div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Cambios Realizados</h2>
+      <ul>
+        <li><strong>Ciclo de 4 Fases y Rondas Scriptadas:</strong> <code>Start → Acción ⇄ Preparación → Resolución</code>, con soporte opcional <code>rounds[]</code> en <code>missions.json</code>, secciones definidas por barco (<code>HullData.sections</code>) e incursiones aéreas configurables por ronda. Meta de ronda por defecto subida a <code>500 PTS</code> + barra de progreso en HUD (<code>CombatHud.ts</code>).</li>
+        <li><strong>Documentación HTML Modular:</strong> Creadas <a href="../web-migration/battle-rounds.html">battle-rounds.html</a> y <a href="../web-migration/battle-messages.html">battle-messages.html</a>; actualizado <a href="../web-migration/battle-spec.html">battle-spec.html</a>.</li>
+        <li><strong>Encuadre, Split 2/5–3/5 y Congelado Táctico:</strong> Cámaras ortográficas con <code>azimuth = -35°</code> (aliados noreste, enemigos suroeste), <code>screenCenterOffsetX</code> (<code>0.2</code> / <code>-0.3</code>), split diagonal <code>2/5</code> (<code>0.4</code>), rotación/pan bloqueados en <code>Inicio</code>/<code>Preparación</code>, retardo inicial de <code>2s</code> en Acción y congelado total (barcos, torretas, humo, partículas, mar y proyectiles) durante <code>Inicio</code>/<code>Preparación</code>.</li>
+        <li><strong>Agua, Estelas, Armas y Balística Dual-Arena:</strong> Scroll del mar y estela alineados de proa a popa; rig articulado de armas (<code>yawNode</code>, <code>pitchNode</code>, <code>muzzleNodes</code>/<code>muzzleOffsets</code>); flash de disparo ajustado; balística de 2 tramos para ambos bandos; trazadoras AA visibles; icono <code>⊘</code> y retorno a neutro fuera de alcance; selección de todas las armas al clicar el barco.</li>
+        <li><strong>Overlays y Legibilidad de Combate:</strong> Fix linear→sRGB en <code>DiagonalSplitRenderer.ts</code>; crosshair SVG (rojo seleccionado / gris no seleccionado); números de daño flotantes (<code>DamageNumberOverlay.ts</code>); vida de barco <code>actual / total</code>; mini-barras por segmento bajo la línea de flotación; barras de recarga ocultas en <code>Preparación</code>.</li>
+        <li><strong>Audio Procedural:</strong> Nuevo <code>src/audio/SoundEngine.ts</code> (cañón, AA, impacto, explosión, splash y océano en loop) conectado al <code>EventBus</code> con botón de mute <code>🔊/🔇</code>.</li>
+        <li><strong>Sistema Replicable de Oficiales / Asesor:</strong> Nuevo módulo puro <code>src/advisor/</code> (<code>AdvisorEngine.ts</code> + <code>types.ts</code>) alimentado por <code>public/data/advisor-rules.json</code>, panel lateral izquierdo con slider de distancia (orden diferida <code>±1</code> por turno con flecha), ventana de hasta <strong>3 oficiales apilados</strong> y feedback de consecuencias por decisión/modo de arma.</li>
+        <li><strong>Sistema de Cartas Tácticas (por batalla):</strong> Nuevo <code>CardSystem.ts</code> + <code>public/data/cards.json</code> (8 cartas). En cada <code>Preparación</code> se ofrecen 3 cartas (máx. 3 activas con reemplazo por slot), aplicando modificadores reales de blindaje, puntería, daño, recarga, penetración y AA, e integrándose al <code>AdvisorEngine</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Verificación Técnica</h2>
+      <ul>
+        <li><code>npm run typecheck</code>: 0 errores.</li>
+        <li><code>npm test</code>: 9 archivos, 29/29 pruebas pasando en Vitest (incluye <code>CombatStateMachine</code>, <code>AdvisorEngine</code> y <code>CardSystem</code>).</li>
+        <li><code>npm run build</code>: Build de producción OK (PWA precache 76 entradas).</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,8 +1,11 @@
 import type * as THREE from 'three';
+import { AdvisorEngine } from '@advisor/AdvisorEngine';
 import { ShipAssembler } from '@assembly/ShipAssembler';
+import { SoundEngine } from '@audio/SoundEngine';
 import { AirRaidSystem } from '@combat/AirRaidSystem';
 import { CombatController } from '@combat/CombatController';
 import type { CombatEventMap } from '@combat/CombatEvents';
+import { buildPreparationReportDialogue, getModeActionId, getRangeActionId } from '@combat/CombatReportBuilder';
 import { ShipActor } from '@combat/ShipActor';
 import { EventBus } from '@core/EventBus';
 import { degToRad } from '@core/MathUtils';
@@ -17,6 +20,7 @@ import { DiagonalSplitRenderer } from '@render/DiagonalSplitRenderer';
 import { createBaseScene } from '@render/SceneFactory';
 import { AssistantDialogue } from '@ui/AssistantDialogue';
 import { CombatHud } from '@ui/CombatHud';
+import { PreparationPanel } from '@ui/PreparationPanel';
 import { WeaponActionBar } from '@ui/WeaponActionBar';
 import { WorldOverlayProjector } from '@ui/WorldOverlayProjector';
 import { BowWakeFx } from '@vfx/BowWakeFx';
@@ -37,6 +41,8 @@ export class CombatScreen implements GameScreen {
   private readonly playerGrid = new HexGridMesh(7, 5, 0.05);
   private readonly enemyGrid = new HexGridMesh(7, 5, 0.05);
   private readonly bowWakes: Array<{ wake: BowWakeFx; ship: ShipActor }> = [];
+  private readonly sound = new SoundEngine();
+  private advisor: AdvisorEngine;
 
   private splitRenderer: DiagonalSplitRenderer | null = null;
   private gestures: PointerGestureController | null = null;
@@ -44,6 +50,7 @@ export class CombatScreen implements GameScreen {
   private enemySeaMat: THREE.ShaderMaterial | null = null;
   private combat: CombatController | null = null;
   private hud: CombatHud | null = null;
+  private prepPanel: PreparationPanel | null = null;
   private actionBar: WeaponActionBar | null = null;
   private overlays: WorldOverlayProjector | null = null;
   private fxPool: PixelFxPool | null = null;
@@ -52,8 +59,10 @@ export class CombatScreen implements GameScreen {
   private viewportW = window.innerWidth;
   private viewportH = window.innerHeight;
   private rewardGranted = false;
+  private frozenTime = 0;
 
   private readonly onPointerDown = (e: PointerEvent): void => {
+    this.sound.unlock();
     const rect = this.ctx.canvas.getBoundingClientRect();
     if (rect.width > 0) this.lastPointerNormX = (e.clientX - rect.left) / rect.width;
   };
@@ -61,6 +70,7 @@ export class CombatScreen implements GameScreen {
   constructor(ctx: ScreenContext, session: GameSessionStore) {
     this.ctx = ctx;
     this.session = session;
+    this.advisor = new AdvisorEngine(ctx.catalog.getAdvisorCatalog());
     this.enemyGrid.group.position.x = ENEMY_AREA_OFFSET_X;
     this.playerGrid.group.visible = false;
     this.enemyGrid.group.visible = false;
@@ -96,24 +106,38 @@ export class CombatScreen implements GameScreen {
       this.spawnActors(enemyFleet?.ships ?? [], 'Enemy', this.enemyGrid, assembler),
     ]);
 
-    this.combat = new CombatController(this.bundle.scene, this.bus, playerActors, enemyActors, this.fxPool, airRaids);
+    this.combat = new CombatController(
+      this.bundle.scene, this.bus, playerActors, enemyActors,
+      this.fxPool, airRaids, mission?.roundEnd, mission?.rounds,
+      this.ctx.catalog.getAllCards(),
+    );
 
     const pCenter = this.playerGrid.getCenterWorld();
     const eCenter = this.enemyGrid.getCenterWorld();
     this.playerCam.elevationDeg = 24;
-    this.playerCam.azimuthDeg = 110;
+    this.playerCam.azimuthDeg = -35;
+    this.playerCam.screenCenterOffsetX = 0.2;
     this.playerCam.focusOn(pCenter.x, pCenter.z, 8.5);
     this.playerCam.snapToTarget();
 
     this.enemyCam.elevationDeg = 24;
-    this.enemyCam.azimuthDeg = -70;
+    this.enemyCam.azimuthDeg = -35;
+    this.enemyCam.screenCenterOffsetX = -0.3;
     this.enemyCam.focusOn(eCenter.x, eCenter.z, 8.5);
     this.enemyCam.snapToTarget();
 
     this.ctx.canvas.addEventListener('pointerdown', this.onPointerDown);
     this.gestures = new PointerGestureController(this.ctx.canvas, {
-      onPan: (dx, dy) => this.activeCam().panByScreenDelta(dx, dy),
-      onOrbit: (dx, dy) => this.activeCam().orbitBy(dx, dy),
+      onPan: (dx, dy) => {
+        const phase = this.combat?.stateMachine.phase;
+        if (phase === 'Start' || phase === 'Preparation') return;
+        this.activeCam().panByScreenDelta(dx, dy);
+      },
+      onOrbit: (dx, dy) => {
+        const phase = this.combat?.stateMachine.phase;
+        if (phase === 'Start' || phase === 'Preparation') return;
+        this.activeCam().orbitBy(dx, dy);
+      },
       onZoom: (delta) => this.activeCam().zoomBy(delta),
       onTap: (x, y) => {
         if (!this.combat || !this.splitRenderer) return;
@@ -128,30 +152,74 @@ export class CombatScreen implements GameScreen {
       },
     });
 
+    this.sound.attachCombatBus(this.bus);
     this.hud = new CombatHud(uiRoot, this.bus, {
-      onStartAction: () => this.combat?.startAction(),
-      onNextRound: () => this.combat?.nextRound(),
-      onReset: () => {
-        this.rewardGranted = false;
-        this.combat?.resetMission();
-      },
+      onStartAction: () => { this.sound.unlock(); this.combat?.startAction(); },
+      onNextRound: () => { this.sound.unlock(); this.combat?.nextRound(); },
+      onReset: () => { this.rewardGranted = false; this.combat?.resetMission(); },
       onSelectRange: (r) => this.combat?.setRange(r),
       onToggleEnemyAI: () => this.combat?.toggleEnemyTactic() ?? 'Balanced',
+      onToggleMute: () => this.sound.toggleMute(),
       onBackToMenu: () => this.ctx.navigate('main-menu'),
     });
+
+    this.prepPanel = new PreparationPanel(uiRoot, this.bus, () => {
+      const r = this.combat?.stateMachine.rules;
+      return {
+        round: r?.roundNumber ?? 1, range: r?.tacticalRange ?? 2, pendingDelta: r?.pendingRangeDelta ?? 0,
+        mode: r?.mode ?? 'score', scoreTarget: r?.roundScoreTarget ?? 150, durationSec: r?.roundDurationSec ?? 45,
+        objectiveType: r?.currentRoundDef?.action.objectiveType, targetId: r?.objectiveShipId ?? null,
+        allowRangeChange: r?.allowRangeChange ?? true,
+        activeCards: this.combat?.cards.activeCards ?? [], offeredCards: this.combat?.cards.offeredCards ?? [],
+      };
+    }, (delta) => this.combat?.setRangeOrder(delta), (offerIdx, slotIdx) => this.combat?.equipCard(offerIdx, slotIdx));
 
     this.actionBar = new WeaponActionBar(uiRoot, this.bus, {
       onSelectMode: (mode) => this.combat?.setSelectedWeaponMode(mode),
       onToggleGroupArtillery: () => this.combat?.toggleGroupArtillery() ?? false,
       isGroupArtilleryEnabled: () => this.combat?.isGroupArtilleryEnabled ?? false,
+      getModeFeedback: (mode) => {
+        const id = getModeActionId(mode);
+        return id ? this.advisor.getActionFeedback(id) : '';
+      },
     });
 
     this.overlays = new WorldOverlayProjector(uiRoot, playerActors, enemyActors, (unit) => {
       this.combat?.selectWeaponUnit(unit, this.ctx.canvas.getBoundingClientRect(), this.playerOrtho);
     });
 
+    this.bus.on('damageDealt', ({ damage, targetFaction, penetrated, worldPos }) => {
+      if (worldPos) this.overlays?.spawnDamage(worldPos, damage, targetFaction, penetrated);
+    });
+
+    this.bus.on('rangeOrderChanged', ({ delta }) => {
+      this.dialogue?.setFeedback(this.advisor.getActionFeedback(getRangeActionId(delta)));
+    });
+
+    this.bus.on('cardsChanged', ({ equipped, replaced }) => {
+      if (!equipped) return;
+      const msg = replaced
+        ? `${equipped.advisorText} (Reemplaza a ${replaced.name}).`
+        : equipped.advisorText || this.advisor.getActionFeedback('card_equipped');
+      this.dialogue?.setFeedback(msg);
+    });
+
     this.bus.on('phaseChanged', ({ phase }) => {
-      this.splitRenderer?.setTargetSplit(phase === 'Action' ? 1 / 3 : 0);
+      this.splitRenderer?.setTargetSplit(phase === 'Action' ? 2 / 5 : 0);
+      if (phase === 'Preparation' && this.combat) {
+        this.combat.prepareCardOffers();
+        const prepDlg = this.combat.stateMachine.rules.currentRoundDef?.preparation?.dialogue ?? buildPreparationReportDialogue({
+          playerShips: this.combat.playerShips,
+          range: this.combat.stateMachine.rules.tacticalRange,
+          shotsFired: this.combat.roundShotsFired,
+          shotsHit: this.combat.roundShotsHit,
+          activeCardsCount: this.combat.cards.activeCards.length,
+          cardMods: this.combat.cards.getAggregatedMods(),
+        }, this.advisor);
+        this.dialogue?.dispose();
+        this.dialogue = new AssistantDialogue(uiRoot, { ...prepDlg, className: 'in-combat-right' });
+        this.dialogue.setFeedback(this.advisor.getActionFeedback(getRangeActionId(this.combat.stateMachine.rules.pendingRangeDelta)));
+      }
     });
 
     this.bus.on('missionEnded', ({ outcome }) => {
@@ -161,12 +229,13 @@ export class CombatScreen implements GameScreen {
       }
     });
 
-    this.combat.stateMachine.enterPreparation();
+    this.combat.stateMachine.enterStart();
     if (mission && mission.introDialogues.length > 0) {
       this.dialogue = new AssistantDialogue(uiRoot, {
         speaker: mission.introSpeaker,
         portrait: mission.introPortrait,
         lines: mission.introDialogues,
+        className: 'in-combat-right',
       });
     }
   }
@@ -176,28 +245,34 @@ export class CombatScreen implements GameScreen {
   }
 
   update(dt: number, elapsed: number): void {
-    if (this.playerSeaMat) this.playerSeaMat.uniforms.uTime.value = elapsed;
-    if (this.enemySeaMat) this.enemySeaMat.uniforms.uTime.value = elapsed;
+    const phase = this.combat?.stateMachine.phase ?? 'Start';
+    const frozen = phase === 'Start' || phase === 'Preparation';
+    if (!frozen) this.frozenTime += dt;
+    if (this.playerSeaMat) this.playerSeaMat.uniforms.uTime.value = this.frozenTime;
+    if (this.enemySeaMat) this.enemySeaMat.uniforms.uTime.value = this.frozenTime;
     if (this.combat) {
-      this.combat.update(dt, elapsed);
-      const st = this.combat.stateMachine.phase === 'Action' ? this.combat.getEnemyFleetStatus() : null;
+      this.combat.update(dt, this.frozenTime);
+      const st = phase === 'Action' ? this.combat.getEnemyFleetStatus() : null;
       if (st) this.hud?.setEnemyFleetStatus(st.current, st.max, st.sections, st.maxSections);
     }
     for (let i = 0; i < this.bowWakes.length; i++) {
-      this.bowWakes[i].wake.update(elapsed, this.bowWakes[i].ship.isSunk);
+      this.bowWakes[i].wake.update(this.frozenTime, this.bowWakes[i].ship.isSunk);
     }
-    this.fxPool?.update(dt, this.playerOrtho);
+    this.fxPool?.update(dt, this.playerOrtho, frozen);
+    void elapsed;
     this.playerCam.update(dt);
     this.enemyCam.update(dt);
     this.splitRenderer?.update(dt);
     this.overlays?.update(
+      dt,
       this.playerOrtho,
       this.enemyOrtho,
       this.viewportW,
       this.viewportH,
       this.splitRenderer?.splitValue ?? 0,
-      this.combat?.stateMachine.phase ?? 'Preparation',
-      this.combat?.activeSelectedWeapon ?? null,
+      this.combat?.stateMachine.phase ?? 'Start',
+      this.combat?.stateMachine.rules.tacticalRange ?? 2,
+      this.combat?.activeSelectedWeapons ?? [],
     );
   }
 
@@ -219,9 +294,11 @@ export class CombatScreen implements GameScreen {
     this.gestures?.dispose();
     this.dialogue?.dispose();
     this.actionBar?.dispose();
+    this.prepPanel?.dispose();
     this.hud?.dispose();
     this.overlays?.dispose();
     this.bus.clear();
+    this.sound.dispose();
     this.fxPool?.dispose();
     this.playerGrid.dispose();
     this.enemyGrid.dispose();
@@ -253,7 +330,15 @@ export class CombatScreen implements GameScreen {
       assembled.root.rotation.y = degToRad(entry.facingYawDeg ?? (faction === 'Player' ? 90 : -90));
       this.bundle.scene.add(assembled.root);
 
-      const actor = new ShipActor(`${faction}_${i}`, faction, assembled, hull?.baseHealth ?? 800, hull?.baseArmor ?? 12, 0.02);
+      const actor = new ShipActor(
+        `${faction}_${i}`,
+        faction,
+        assembled,
+        hull?.baseHealth ?? 800,
+        hull?.baseArmor ?? 12,
+        0.02,
+        hull?.sections,
+      );
       const wake = new BowWakeFx();
       assembled.root.add(wake.mesh);
       this.bowWakes.push({ wake, ship: actor });

@@ -18,9 +18,9 @@ const SEA_VERTEX = /* glsl */ `
     float f3 = uWaveFrequency * 1.15;
 
     float t = uTime * uFlowSign;
-    float p1 = wp.z * f1 - t * uWaveSpeed;
-    float p2 = (wp.z * 0.92 + wp.x * 0.39) * f2 - t * (uWaveSpeed * 1.25);
-    float p3 = (wp.z * 0.92 - wp.x * 0.39) * f3 - t * (uWaveSpeed * 0.85);
+    float p1 = wp.x * f1 + t * uWaveSpeed;
+    float p2 = (wp.x * 0.92 + wp.z * 0.39) * f2 + t * (uWaveSpeed * 1.25);
+    float p3 = (wp.x * 0.92 - wp.z * 0.39) * f3 + t * (uWaveSpeed * 0.85);
 
     float waveSum = sin(p1) * 0.5 + sin(p2) * 0.3 + sin(p3) * 0.2;
     float waveNorm = clamp(waveSum * 0.5 + 0.5, 0.0, 1.0);
@@ -28,8 +28,8 @@ const SEA_VERTEX = /* glsl */ `
     // Negative-biased displacement: crests peak at Y = 0 so grids/wakes never clip.
     wp.y += (waveNorm - 1.0) * (uWaveAmplitude * 2.0);
 
-    float dhdx = (cos(p2) * (0.39 * f2) * 0.3 - cos(p3) * (0.39 * f3) * 0.2) * uWaveAmplitude;
-    float dhdz = (cos(p1) * f1 * 0.5 + cos(p2) * (0.92 * f2) * 0.3 + cos(p3) * (0.92 * f3) * 0.2) * uWaveAmplitude;
+    float dhdx = (cos(p1) * f1 * 0.5 + cos(p2) * (0.92 * f2) * 0.3 + cos(p3) * (0.92 * f3) * 0.2) * uWaveAmplitude;
+    float dhdz = (cos(p2) * (0.39 * f2) * 0.3 - cos(p3) * (0.39 * f3) * 0.2) * uWaveAmplitude;
 
     vWorldPos = wp.xyz;
     vNormalWS = normalize(vec3(-dhdx, 1.0, -dhdz));
@@ -117,8 +117,8 @@ export function createPixelSeaMaterial(
       uFlowSign: { value: flowSign },
       uWorldTileSize: { value: 14.0 },
       uPixelsPerTile: { value: 128.0 },
-      uScrollSpeed1: { value: new THREE.Vector2(0.0, -2.2) },
-      uScrollSpeed2: { value: new THREE.Vector2(0.0, -1.35) },
+      uScrollSpeed1: { value: new THREE.Vector2(2.2, 0.0) },
+      uScrollSpeed2: { value: new THREE.Vector2(1.35, 0.0) },
       uWaveAmplitude: { value: 0.11 },
       uWaveFrequency: { value: 0.35 },
       uWaveSpeed: { value: 1.2 },

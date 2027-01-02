@@ -85,7 +85,7 @@ export class PixelFxPool {
   }
 
   spawn(kind: FxKind, position: THREE.Vector3, size = 1.6, fps = 12, loopDuration = 0): void {
-    this.particles.emit(kind, position, size * 0.65);
+    this.particles.emit(kind, position, kind === 'muzzle' ? size * 0.28 : size * 0.65);
 
     if (kind === 'smoke' || kind === 'smoke_dark') return;
 
@@ -93,7 +93,8 @@ export class PixelFxPool {
     item.material.uniforms.uAtlas.value = this.atlases[kind];
     item.material.uniforms.uFrameIndex.value = 0;
     item.mesh.position.copy(position);
-    item.mesh.scale.set(size * 0.85, size * 0.85, 1);
+    const scaleFactor = kind === 'muzzle' ? 0.65 : 0.85;
+    item.mesh.scale.set(size * scaleFactor, size * scaleFactor, 1);
     item.mesh.visible = true;
     item.frame = 0;
     item.frameTimer = 0;
@@ -102,13 +103,14 @@ export class PixelFxPool {
     item.remainingLoopTime = loopDuration;
   }
 
-  update(dt: number, camera: THREE.Camera): void {
-    this.particles.update(dt);
+  update(dt: number, camera: THREE.Camera, frozen = false): void {
+    if (!frozen) this.particles.update(dt);
 
     const active = this.pool.getActive();
     for (let i = active.length - 1; i >= 0; i--) {
       const item = active[i];
       item.mesh.quaternion.copy(camera.quaternion);
+      if (frozen) continue;
       item.frameTimer += dt;
       const frameDuration = 1 / Math.max(1, item.fps);
 

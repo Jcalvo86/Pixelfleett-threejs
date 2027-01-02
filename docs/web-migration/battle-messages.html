@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFleet — Mensajes y Submensajes Tácticos de Batalla</title>
+  <style>
+    :root {
+      --bg: #0d131a; --surface: #141e29; --surface-2: #1a2735;
+      --border: #26384b; --text: #e6eef7; --muted: #93a7bd;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header .meta { color: var(--muted); font-size: 0.9rem; }
+    nav a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.95rem; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;
+    }
+    h2 { margin: 0 0 0.8rem; font-size: 1.12rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    code { background: var(--surface-2); border-radius: 4px; color: #cfe8ff; padding: 0.1rem 0.35rem; font-size: 0.88em; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav style="width:100%;font-size:0.85rem;color:var(--muted);margin-bottom:0.35rem;">
+      <a href="../../index.html" style="margin-left:0;">Inicio</a> /
+      <a href="index.html" style="margin-left:0;">Web (Three.js + TS)</a> /
+      <a href="battle-rounds.html" style="margin-left:0;">Fases y Rondas</a> /
+      <span style="color:var(--text);">Mensajes Tácticos</span>
+    </nav>
+    <div>
+      <h1>💬 Mensajes y Submensajes Tácticos — PixelFleet</h1>
+      <div class="meta">Fuente central editable en <code>public/data/advisor-rules.json</code> · Evaluador puro en <code>src/advisor/AdvisorEngine.ts</code></div>
+    </div>
+    <nav>
+      <a href="battle-rounds.html">← Fases y Rondas</a>
+      <a href="battle-spec.html">Batalla Spec</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Submensajes al Cambiar Decisiones (Preparación / Inicio)</h2>
+      <p>Cada vez que el jugador ajusta una orden en la fase de <strong>Inicio</strong> o <strong>Preparación</strong>, la UI muestra un submensaje inmediato explicando el efecto táctico para la siguiente fase de Acción.</p>
+      <table>
+        <thead>
+          <tr><th>Acción</th><th>Condición</th><th>Submensaje</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Acercar flota</strong> (<code>delta = -1</code>)</td>
+            <td>El jugador mueve el slider o pulsa <code>◀ Acercar</code></td>
+            <td><em>"Esto nos pondrá más cerca y podremos usar nuestros cañones cortos."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Alejar flota</strong> (<code>delta = +1</code>)</td>
+            <td>El jugador mueve el slider o pulsa <code>Alejar ▶</code></td>
+            <td><em>"Esto nos dará espacio para que nos acierten menos y reagruparnos."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Mantener posición</strong> (<code>delta = 0</code>)</td>
+            <td>Sin cambio de rango pendiente</td>
+            <td><em>"Mantenemos la formación y el alcance actual."</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Reporte Automático de Tripulación (Sin Diálogo Preaprobado)</h2>
+      <p>Cuando se entra en <strong>Preparación</strong> y la ronda <strong>no</strong> define <code>preparation.dialogue</code>, se evalúa el estado real de la flota y se muestran las <strong>2 alertas más críticas</strong>:</p>
+      <table>
+        <thead>
+          <tr><th>Prioridad / Caso</th><th>Condición</th><th>Personaje</th><th>Mensaje</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Casco crítico</strong></td>
+            <td>HP barco <code>&lt; 45%</code></td>
+            <td>Marino (<code>sailor</code>)</td>
+            <td><em>"¡{Barco} está al {X}% de vida! Necesitamos reparar o alejarnos para reagruparnos."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Casco dañado</strong></td>
+            <td>HP barco <code>45% – 77%</code></td>
+            <td>Oficial (<code>officer</code>)</td>
+            <td><em>"{Barco} sufrió daños ({X}% HP). Conviene evaluar reparaciones o distancia."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Torretas perdidas</strong></td>
+            <td><code>destroyedWeapons &gt; 0</code></td>
+            <td>Oficial / Marino</td>
+            <td><em>"Perdimos {N} torreta(s) en la ronda. Las baterías necesitan apoyo y tripulación."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Precisión baja</strong></td>
+            <td><code>shotsFired ≥ 3</code> y <code>accuracy &lt; 45%</code></td>
+            <td>Oficial / Marino</td>
+            <td><em>"Nuestra precisión fue baja ({X}%). Cambia la distancia para mejorar el alcance efectivo."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Armas fuera de alcance</strong></td>
+            <td>Armas de superficie con eficacia <code>0%</code> en <code>R{r}</code></td>
+            <td>Oficial / Marino</td>
+            <td><em>"{N} arma(s) quedaron fuera de alcance en R{r}. Acércate si quieres fuego completo."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Flota íntegra (fallback)</strong></td>
+            <td>Sin alertas críticas</td>
+            <td>Oficial (<code>officer</code>)</td>
+            <td><em>"Buena ronda, Almirante. La flota mantiene integridad. Puedes ajustar la distancia para la siguiente acción."</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Submensajes de Modo de Arma (Implementado)</h2>
+      <p>Se muestran en <code>WeaponActionBar.ts</code> desde <code>actionFeedback</code> en <code>public/data/advisor-rules.json</code>:</p>
+      <table>
+        <thead>
+          <tr><th>Acción (<code>actionId</code>)</th><th>Submensaje</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Modo Antiaéreo</strong> (<code>mode_antiair</code>)</td>
+            <td><em>"Esta batería priorizará aviones enemigos y dejará de atacar barcos."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Modo Reparar</strong> (<code>mode_repair</code>)</td>
+            <td><em>"La dotación dejará de disparar para recuperar integridad de la torreta."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Modo Espera</strong> (<code>mode_holdfire</code>)</td>
+            <td><em>"El arma mantendrá el fuego y reservará posición."</em></td>
+          </tr>
+          <tr>
+            <td><strong>Equipar / reemplazar carta</strong> (<code>card_equipped</code> / <code>advisorText</code>)</td>
+            <td>Cada carta en <code>public/data/cards.json</code> aporta su propio <code>advisorText</code> (y si reemplaza una existente, se añade qué carta salió). El <em>snapshot</em> expone <code>activeCardsCount</code>, <code>armorBonus</code>, <code>accuracyBonusPct</code> y <code>damageBonusPct</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Arquitectura Replicable: Sistema de Oficiales / Asesor</h2>
+      <p>Para reutilizar esta guía en otros juegos (el jugador actúa como <strong>capitán</strong> y sus <strong>oficiales</strong> le advierten estado y consecuencias de cada orden), el sistema se separa en 3 piezas independientes del género:</p>
+      <table>
+        <thead>
+          <tr><th>Capa</th><th>Responsabilidad</th><th>Reutilizable</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Catálogo de Reglas (JSON)</strong></td>
+            <td>Lista declarativa de alertas (<code>id</code>, <code>priority</code>, <code>role</code>, <code>condition</code>, <code>message</code>) y submensajes por acción (<code>actionId → consequenceText</code>).</td>
+            <td>100% portable cambiando solo textos y roles.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Evaluador de Estado</strong></td>
+            <td>Lee un <em>snapshot</em> numérico genérico (ej. <code>hpRatio</code>, <code>accuracy</code>, <code>outOfRangeCount</code>, <code>destroyedCount</code>), filtra reglas activas y devuelve las <code>N</code> más críticas.</td>
+            <td>Solo requiere un adaptador que mapee métricas del juego.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Canal de Feedback</strong></td>
+            <td>Escucha eventos del <code>EventBus</code> y muestra: (a) <strong>diálogo de oficiales</strong> al entrar en pausa/preparación y (b) <strong>submensaje inmediato</strong> al previsualizar una decisión.</td>
+            <td>Se conecta a cualquier UI (toast, panel lateral o diálogo con retrato).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

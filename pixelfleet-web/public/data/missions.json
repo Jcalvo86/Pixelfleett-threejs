@@ -6,6 +6,7 @@
     "creditsReward": 1000,
     "xpReward": 120,
     "enemyFleetId": "fleet_enemy_kaigun",
+    "roundEnd": { "mode": "score", "scoreTarget": 500 },
     "introSpeaker": "Marino",
     "introPortrait": "sailor",
     "introDialogues": [

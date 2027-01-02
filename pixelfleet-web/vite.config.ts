@@ -148,6 +148,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@core': fileURLToPath(new URL('./src/core', import.meta.url)),
+      '@advisor': fileURLToPath(new URL('./src/advisor', import.meta.url)),
+      '@audio': fileURLToPath(new URL('./src/audio', import.meta.url)),
       '@assets': fileURLToPath(new URL('./src/assets', import.meta.url)),
       '@render': fileURLToPath(new URL('./src/render', import.meta.url)),
       '@hex': fileURLToPath(new URL('./src/hex', import.meta.url)),

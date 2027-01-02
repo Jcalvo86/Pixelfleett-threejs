@@ -14,6 +14,8 @@ export class TacticalCamera {
   elevationDeg = 24;
   distance = 28;
   orthoSize = 8.5;
+  /** Shifts target horizontally in screen-width fraction (e.g. 1/6 centers it in the right 2/3). */
+  screenCenterOffsetX = 0;
 
   private curX = 0;
   private curZ = 0;
@@ -113,8 +115,9 @@ export class TacticalCamera {
     if (!(this.camera instanceof THREE.OrthographicCamera)) return;
     const halfH = this.curOrthoSize;
     const halfW = halfH * this.aspect;
-    this.camera.left = -halfW;
-    this.camera.right = halfW;
+    const shiftX = -halfW * 2 * this.screenCenterOffsetX;
+    this.camera.left = -halfW + shiftX;
+    this.camera.right = halfW + shiftX;
     this.camera.top = halfH;
     this.camera.bottom = -halfH;
     this.camera.updateProjectionMatrix();
