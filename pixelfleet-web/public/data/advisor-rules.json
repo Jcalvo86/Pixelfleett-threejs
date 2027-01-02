@@ -55,6 +55,11 @@
     "mode_repair": "La dotación dejará de disparar para recuperar integridad de la torreta.",
     "mode_holdfire": "El arma mantendrá el fuego y reservará posición.",
     "card_equipped": "Carta táctica activada para la próxima ronda.",
-    "card_replaced": "Carta anterior reemplazada por la nueva configuración."
+    "card_replaced": "Carta anterior reemplazada por la nueva configuración.",
+    "ship_selected_action": "¡Estoy atento!",
+    "ship_attacking_action": "Atacando a {target}.",
+    "target_assigned": "Entendido, disparando a {target}.",
+    "section_destroyed_enemy": "¡Buen tiro! Destruimos {target}.",
+    "section_destroyed_player": "¡Alarma! Perdimos {target}."
   }
 }

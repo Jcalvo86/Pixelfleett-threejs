@@ -17,7 +17,7 @@ interface SegmentOverlayEntry {
   ship: ShipActor;
   section: ShipSection;
   container: HTMLDivElement;
-  fill: HTMLDivElement;
+  ring: SVGCircleElement;
 }
 
 interface WeaponOverlayEntry {
@@ -27,14 +27,24 @@ interface WeaponOverlayEntry {
   alert: HTMLSpanElement;
 }
 
+const DONUT_RADIUS = 9;
+const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS;
+const DONUT_SVG =
+  `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">` +
+  `<circle cx="12" cy="12" r="${DONUT_RADIUS}" fill="rgba(15,23,42,0.72)" stroke="rgba(15,23,42,0.9)" stroke-width="4"/>` +
+  `<circle class="donut-fill" cx="12" cy="12" r="${DONUT_RADIUS}" fill="none" stroke="#22c55e" stroke-width="3" ` +
+  `stroke-dasharray="${DONUT_CIRCUMFERENCE.toFixed(2)}" stroke-dashoffset="0" transform="rotate(-90 12 12)"/>` +
+  `</svg>`;
+
+const SEGMENT_ANCHOR_Y = 0.55;
+
 const CROSSHAIR_SVG =
-  '<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">' +
-  '<circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="2"/>' +
-  '<line x1="14" y1="1" x2="14" y2="7" stroke="currentColor" stroke-width="2"/>' +
-  '<line x1="14" y1="21" x2="14" y2="27" stroke="currentColor" stroke-width="2"/>' +
-  '<line x1="1" y1="14" x2="7" y2="14" stroke="currentColor" stroke-width="2"/>' +
-  '<line x1="21" y1="14" x2="27" y2="14" stroke="currentColor" stroke-width="2"/>' +
-  '<circle cx="14" cy="14" r="2" fill="currentColor"/>' +
+  '<svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">' +
+  '<circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="2"/>' +
+  '<line x1="18" y1="0" x2="18" y2="7" stroke="currentColor" stroke-width="2"/>' +
+  '<line x1="18" y1="29" x2="18" y2="36" stroke="currentColor" stroke-width="2"/>' +
+  '<line x1="0" y1="18" x2="7" y2="18" stroke="currentColor" stroke-width="2"/>' +
+  '<line x1="29" y1="18" x2="36" y2="18" stroke="currentColor" stroke-width="2"/>' +
   '</svg>';
 
 const scratchWorld = new THREE.Vector3();
@@ -70,18 +80,29 @@ export class WorldOverlayProjector {
       const fill = document.createElement('div');
       fill.className = ship.faction === 'Enemy' ? 'world-ship-hp-fill enemy' : 'world-ship-hp-fill';
       bar.appendChild(fill);
-      container.append(label, bar);
+      if (ship.faction === 'Enemy') {
+        const nameEl = document.createElement('span');
+        nameEl.className = 'world-ship-name enemy';
+        nameEl.textContent = ship.assembled.config.shipName;
+        container.append(nameEl, label, bar);
+      } else {
+        container.append(label, bar);
+      }
       this.layer.appendChild(container);
       this.shipEntries.push({ ship, container, fill, label, lastHpText: '' });
 
       for (const section of ship.sections) {
         const segEl = document.createElement('div');
-        segEl.className = 'world-segment-hp';
-        const segFill = document.createElement('div');
-        segFill.className = 'world-segment-hp-fill';
-        segEl.appendChild(segFill);
+        segEl.className = 'world-segment-donut';
+        segEl.style.position = 'absolute';
+        segEl.style.top = '0';
+        segEl.style.left = '0';
+        segEl.style.width = '24px';
+        segEl.style.height = '24px';
+        segEl.innerHTML = DONUT_SVG;
+        const ring = segEl.querySelector('.donut-fill') as SVGCircleElement;
         this.layer.appendChild(segEl);
-        this.segmentEntries.push({ ship, section, container: segEl, fill: segFill });
+        this.segmentEntries.push({ ship, section, container: segEl, ring });
       }
     }
 
@@ -175,7 +196,7 @@ export class WorldOverlayProjector {
     }
 
     for (const seg of this.segmentEntries) {
-      const { ship, section, container, fill } = seg;
+      const { ship, section, container, ring } = seg;
       if (ship.isSunk || (ship.faction === 'Enemy' && !showEnemySplit)) {
         container.style.display = 'none';
         continue;
@@ -183,21 +204,21 @@ export class WorldOverlayProjector {
       const isEnemy = ship.faction === 'Enemy';
       const cam = isEnemy ? enemyCamera : playerCamera;
       section.getWorldPosition(scratchWorld);
-      scratchWorld.y = -0.4;
+      scratchWorld.y = SEGMENT_ANCHOR_Y;
       scratchWorld.project(cam);
       const x = Math.round((scratchWorld.x * 0.5 + 0.5) * width);
-      const y = Math.round((-scratchWorld.y * 0.5 + 0.5) * height) + 12;
+      const y = Math.round((-scratchWorld.y * 0.5 + 0.5) * height);
       const normX = x / Math.max(1, width);
       const insideSplit = !showEnemySplit || (isEnemy ? normX < splitValue : normX >= splitValue);
       if (scratchWorld.z < -1 || scratchWorld.z > 1 || !insideSplit) {
         container.style.display = 'none';
         continue;
       }
-      const ratio = section.healthRatio;
-      fill.style.width = `${Math.max(0, Math.min(100, ratio * 100)).toFixed(1)}%`;
-      fill.style.backgroundColor = ratio <= 0.35 ? '#ef4444' : ratio <= 0.7 ? '#facc15' : '#22c55e';
+      const ratio = Math.max(0, Math.min(1, section.healthRatio));
+      ring.setAttribute('stroke-dashoffset', `${(DONUT_CIRCUMFERENCE * (1 - ratio)).toFixed(2)}`);
+      ring.setAttribute('stroke', ratio <= 0.35 ? '#ef4444' : ratio <= 0.7 ? '#facc15' : '#22c55e');
       container.style.display = 'block';
-      container.style.transform = `translate3d(${x - 16}px, ${y - 2}px, 0)`;
+      container.style.transform = `translate3d(${x - 12}px, ${y - 12}px, 0)`;
     }
 
     const showWeaponBars = phase === 'Action';
@@ -266,7 +287,9 @@ export class WorldOverlayProjector {
         continue;
       }
       const tgt = scratchAllTargets[i];
-      tgt.getWorldPosition(scratchWorld).project(enemyCamera);
+      tgt.getWorldPosition(scratchWorld);
+      scratchWorld.y = SEGMENT_ANCHOR_Y;
+      scratchWorld.project(enemyCamera);
       const x = Math.round((scratchWorld.x * 0.5 + 0.5) * width);
       const y = Math.round((-scratchWorld.y * 0.5 + 0.5) * height);
       if (scratchWorld.z >= -1 && scratchWorld.z <= 1 && x / Math.max(1, width) < splitValue) {
@@ -274,7 +297,7 @@ export class WorldOverlayProjector {
         ret.classList.toggle('selected', isSelected);
         ret.classList.toggle('idle', !isSelected);
         ret.style.display = 'block';
-        ret.style.transform = `translate3d(${x - 14}px, ${y - 14}px, 0)`;
+        ret.style.transform = `translate3d(${x - 18}px, ${y - 18}px, 0)`;
       } else {
         ret.style.display = 'none';
       }

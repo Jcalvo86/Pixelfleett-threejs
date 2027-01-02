@@ -26,7 +26,7 @@ export function createBaseScene(): SceneBundle {
   const sunDirection = new THREE.Vector3(0.55, 0.75, 0.35).normalize();
 
   const createSeaMesh = (seaTexture: THREE.Texture, flowSign = 1.0, size = 400) => {
-    const geometry = new THREE.PlaneGeometry(size, size, 96, 96);
+    const geometry = new THREE.PlaneGeometry(size, size, 128, 128);
     geometry.rotateX(-Math.PI / 2);
     const material = createPixelSeaMaterial(seaTexture, sunDirection, flowSign);
     const mesh = new THREE.Mesh(geometry, material);

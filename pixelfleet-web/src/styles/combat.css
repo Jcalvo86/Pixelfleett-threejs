@@ -142,6 +142,10 @@
   z-index: 25;
 }
 
+.combat-bottom-bar.hidden {
+  display: none;
+}
+
 .range-btn,
 .action-btn {
   min-height: 44px;
@@ -196,6 +200,47 @@
   font-size: 0.8rem;
   font-weight: 700;
   color: #38bdf8;
+}
+
+.weapon-officer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.weapon-officer-row.hidden {
+  display: none;
+}
+
+.weapon-officer-portrait {
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  border: 1px solid #334e68;
+  object-fit: cover;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.weapon-officer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.weapon-officer-speaker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.weapon-officer-text {
+  font-size: 0.74rem;
+  color: #fde68a;
+  line-height: 1.25;
 }
 
 .weapon-prep-stats {
@@ -268,6 +313,18 @@
   will-change: transform;
 }
 
+.world-ship-name {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #f8fafc;
+  text-shadow: 0 1px 2px #000;
+  white-space: nowrap;
+}
+
+.world-ship-name.enemy {
+  color: #fca5a5;
+}
+
 .world-ship-hp-label {
   font-size: 0.62rem;
   font-weight: 800;
@@ -298,22 +355,15 @@
   background: #ef4444;
 }
 
-.world-segment-hp {
+.world-segment-donut {
   position: absolute;
   top: 0;
   left: 0;
-  width: 32px;
-  height: 4px;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(15, 23, 42, 0.95);
-  border-radius: 2px;
-  overflow: hidden;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 14;
   will-change: transform;
-}
-
-.world-segment-hp-fill {
-  height: 100%;
-  background: #22c55e;
 }
 
 .world-weapon-badge {
@@ -371,13 +421,13 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  z-index: 12;
+  z-index: 11;
   will-change: opacity;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
 }
@@ -734,6 +784,21 @@
   width: min(640px, calc(60vw - 24px));
   bottom: 12px;
   z-index: 35;
+}
+
+.dialogue-box.in-combat-right.radio-callout {
+  width: min(380px, calc(56vw - 24px));
+  padding: 7px 10px;
+}
+
+.dialogue-box.in-combat-right.radio-callout .dialogue-stack-footer {
+  display: none;
+}
+
+.dialogue-box.in-combat-right.radio-callout.ship-bubble {
+  width: min(290px, 34vw);
+  z-index: 36;
+  pointer-events: none;
 }
 
 .prep-locked-note {

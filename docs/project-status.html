@@ -137,7 +137,7 @@
       </div>
       <div class="stat">
         <div class="label">Batalla</div>
-        <div class="value">Dual-Arena 2/5–3/5 · 500 PTS</div>
+        <div class="value">Dual-Arena 50/50 · 500 PTS</div>
       </div>
       <div class="stat">
         <div class="label">Unity / Godot</div>
@@ -152,7 +152,7 @@
     <section id="semanal" style="margin-top: 1.5rem;">
       <h2>Avances por Semana (Última Sesión)</h2>
       <ul>
-        <li><span class="badge badge-info">ÚLTIMA</span> <a href="progress/2026-W53.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W53 (corte 2027-01-02)</strong></a> — Ciclo de 4 fases (<code>Inicio</code> → <code>Acción ⇄ Preparación</code> → <code>Resolución</code>), split 2/5–3/5, Audio procedural, <code>AdvisorEngine</code>, Cartas Tácticas, crosshairs y daño flotante.</li>
+        <li><span class="badge badge-info">ÚLTIMA</span> <a href="progress/2026-W53.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W53 (corte 2027-01-02)</strong></a> — Ciclo de 4 fases, split 50/50 con flotas enfrentadas, donuts de vida + crosshair, radio en barco, arcos laterales (<code>EK Neko</code>), olas + espuma azul→blanco, Audio procedural, <code>AdvisorEngine</code> y Cartas Tácticas.</li>
         <li><span class="badge badge-info">HIST</span> <a href="progress/2026-W52.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W52 (corte 2026-12-29)</strong></a> — Migración completa a <code>pixelfleet-web/</code> (Three.js + TS, Dual-Arena <code>BATTLE_SYSTEM_SPEC</code>, partículas estilo Commandos, PWA/Capacitor y Editor de Assets 3D en modo <code>dev</code>).</li>
         <li><span class="badge badge-info">WEB</span> <a href="web-migration/index.html" style="color:var(--accent);text-decoration:none;"><strong>PixelFleet Web (Three.js + TypeScript)</strong></a> — Arquitectura, especificación de batalla, equivalencias y roadmap completado (Hitos 0–5).</li>
         <li><span class="badge badge-info">HIST</span> <a href="progress/2026-W48.html" style="color:var(--accent);text-decoration:none;"><strong>2026-W48 (corte 2026-11-29)</strong></a> — UI Pixel Art 9-slice, Shader de Mar 3D, VFX PixelFX y migración de docs a HTML.</li>
@@ -177,7 +177,7 @@
       <ul>
         <li><span class="badge badge-ok">CORE</span> <strong>Motor Web Ligero:</strong> <code>GameApp</code>, <code>EventBus</code> tipado, <code>ScreenRouter</code> con <code>dispose()</code>, <code>ObjectPool</code> zero-GC y <code>AssetManager</code> con <code>NearestFilter</code>.</li>
         <li><span class="badge badge-ok">GRILLA &amp; MODULAR</span> <strong>HexGrid + Astillero:</strong> <code>HexMath</code> + <code>HexGridMesh</code> (<code>InstancedMesh</code>), <code>ShipAssembler</code> jerárquico y <code>ShipAppearanceApplier</code> multi-atlas.</li>
-        <li><span class="badge badge-ok">BATALLA</span> <strong>Dual-Arena 4 Fases:</strong> arenas <code>(0,0,0)</code> y <code>(1200,0,0)</code>, cámaras ortográficas (<code>azimuth = -35°</code>), split diagonal <code>2/5–3/5</code> en Acción, fin de ronda configurable (<code>500 PTS</code> en Combate Rápido), balística de 2 tramos en ambos bandos, rig articulado de armas, trazadoras AA, crosshairs SVG, daño flotante, barras por segmento y congelado táctico en <code>Inicio</code>/<code>Preparación</code>.</li>
+        <li><span class="badge badge-ok">BATALLA</span> <strong>Dual-Arena 4 Fases:</strong> arenas <code>(0,0,0)</code> y <code>(1200,0,0)</code>, flotas enfrentadas (<code>-145°</code> / <code>145°</code>), split diagonal <code>50/50</code> y zoom <code>12.75</code> en Acción, fin de ronda configurable (<code>500 PTS</code> en Combate Rápido), balística de 2 tramos en ambos bandos, arcos laterales (<code>babor</code>/<code>estribor</code>), rig articulado, trazadoras AA, donuts de vida + crosshairs, daño flotante, radio en barco y congelado táctico.</li>
         <li><span class="badge badge-ok">AUDIO</span> <strong>SFX Procedural (Web Audio API):</strong> <code>SoundEngine.ts</code> (cañón, AA, impacto, explosión, splash y océano en loop) con mute en HUD.</li>
         <li><span class="badge badge-ok">ADVISOR &amp; CARTAS</span> <strong>Oficiales + Cartas Tácticas:</strong> <code>src/advisor/AdvisorEngine.ts</code> (<code>advisor-rules.json</code>, hasta 3 oficiales apilados y feedback por acción) y <code>CardSystem.ts</code> (<code>cards.json</code>, 1 de 3 por ronda, máx. 3 activas).</li>
         <li><span class="badge badge-ok">UI 2-CLICS</span> <strong>HUD Táctico y Pantallas:</strong> Menú Principal (con enlace directo al portal de docs), Misiones, Flota, Astillero 3D, Diálogos con retratos pixel-art, Barra Jefe Enemiga con 3 mini-barras y marcadores <code>!</code> / retícula <code>⌖</code>.</li>

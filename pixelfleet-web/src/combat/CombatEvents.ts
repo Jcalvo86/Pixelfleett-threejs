@@ -42,6 +42,7 @@ export interface WeaponSelectionPayload {
   targetSectionName: string | null;
   screenX: number;
   screenY: number;
+  isShipSelection?: boolean;
 }
 
 export interface CombatEventMap {
@@ -65,10 +66,11 @@ export interface CombatEventMap {
   };
   weaponFired: { isAntiAir: boolean; isHeavy: boolean; faction: 'Player' | 'Enemy' };
   waterSplash: { isBomb?: boolean };
-  sectionDestroyed: { shipName: string; sectionName: string; faction: 'Player' | 'Enemy' };
+  sectionDestroyed: { shipName: string; sectionName: string; faction: 'Player' | 'Enemy'; attackerShipName?: string };
   shipSunk: { shipName: string; faction: 'Player' | 'Enemy' };
   missionEnded: { outcome: Exclude<CombatOutcome, null>; round: number };
   weaponSelected: WeaponSelectionPayload | null;
+  targetAssigned: { targetName: string; attackerShipName?: string };
   cardsChanged: {
     active: readonly TacticalCardData[];
     offered: readonly TacticalCardData[];

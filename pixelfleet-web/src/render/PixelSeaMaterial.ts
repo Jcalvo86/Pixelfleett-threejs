@@ -16,20 +16,22 @@ const SEA_VERTEX = /* glsl */ `
     float f1 = uWaveFrequency;
     float f2 = uWaveFrequency * 0.82;
     float f3 = uWaveFrequency * 1.15;
+    float f4 = uWaveFrequency * 2.1;
 
     float t = uTime * uFlowSign;
     float p1 = wp.x * f1 + t * uWaveSpeed;
     float p2 = (wp.x * 0.92 + wp.z * 0.39) * f2 + t * (uWaveSpeed * 1.25);
     float p3 = (wp.x * 0.92 - wp.z * 0.39) * f3 + t * (uWaveSpeed * 0.85);
+    float p4 = (wp.x * 0.45 + wp.z * 0.89) * f4 - t * (uWaveSpeed * 1.45);
 
-    float waveSum = sin(p1) * 0.5 + sin(p2) * 0.3 + sin(p3) * 0.2;
+    float waveSum = sin(p1) * 0.42 + sin(p2) * 0.25 + sin(p3) * 0.18 + sin(p4) * 0.15;
     float waveNorm = clamp(waveSum * 0.5 + 0.5, 0.0, 1.0);
 
-    // Negative-biased displacement: crests peak at Y = 0 so grids/wakes never clip.
-    wp.y += (waveNorm - 1.0) * (uWaveAmplitude * 2.0);
+    // Center waves around Y = 0 so the average sea surface matches ships and wakes.
+    wp.y += (waveNorm - 0.5) * (uWaveAmplitude * 1.4);
 
-    float dhdx = (cos(p1) * f1 * 0.5 + cos(p2) * (0.92 * f2) * 0.3 + cos(p3) * (0.92 * f3) * 0.2) * uWaveAmplitude;
-    float dhdz = (cos(p2) * (0.39 * f2) * 0.3 - cos(p3) * (0.39 * f3) * 0.2) * uWaveAmplitude;
+    float dhdx = (cos(p1) * f1 * 0.42 + cos(p2) * (0.92 * f2) * 0.25 + cos(p3) * (0.92 * f3) * 0.18 + cos(p4) * (0.45 * f4) * 0.15) * uWaveAmplitude;
+    float dhdz = (cos(p2) * (0.39 * f2) * 0.25 - cos(p3) * (0.39 * f3) * 0.18 + cos(p4) * (0.89 * f4) * 0.15) * uWaveAmplitude;
 
     vWorldPos = wp.xyz;
     vNormalWS = normalize(vec3(-dhdx, 1.0, -dhdz));
@@ -88,9 +90,9 @@ const SEA_FRAGMENT = /* glsl */ `
     float texLuma = dot(blendedTex, vec3(0.299, 0.587, 0.114));
     float crestMetric = clamp(vWaveNorm * 0.65 + texLuma * 0.45, 0.0, 1.0);
     float foamMask = step(uFoamThreshold, crestMetric);
-    albedo = mix(albedo, uFoamColor, foamMask * 0.35);
+    albedo = mix(albedo, uFoamColor, foamMask * 0.48);
 
-    float slopeShade = mix(0.84, 1.12, clamp(dot(normalize(vNormalWS), normalize(uLightDir)) * 0.5 + 0.5, 0.0, 1.0));
+    float slopeShade = mix(0.75, 1.2, clamp(dot(normalize(vNormalWS), normalize(uLightDir)) * 0.5 + 0.5, 0.0, 1.0));
     vec3 finalColor = albedo * uLightColor * slopeShade;
 
     float dist = length(cameraPosition - vWorldPos);
@@ -119,15 +121,15 @@ export function createPixelSeaMaterial(
       uPixelsPerTile: { value: 128.0 },
       uScrollSpeed1: { value: new THREE.Vector2(2.2, 0.0) },
       uScrollSpeed2: { value: new THREE.Vector2(1.35, 0.0) },
-      uWaveAmplitude: { value: 0.11 },
-      uWaveFrequency: { value: 0.35 },
-      uWaveSpeed: { value: 1.2 },
+      uWaveAmplitude: { value: 0.34 },
+      uWaveFrequency: { value: 0.38 },
+      uWaveSpeed: { value: 1.35 },
       uDeepColor: { value: new THREE.Color(0x9eb8d6) },
       uShallowColor: { value: new THREE.Color(0xebfafc) },
-      uFoamColor: { value: new THREE.Color(0x6ba8c7) },
+      uFoamColor: { value: new THREE.Color(0x7cc4e6) },
       uLightColor: { value: new THREE.Color(0xfff8ee) },
       uLightDir: { value: lightDir.clone().normalize() },
-      uFoamThreshold: { value: 0.9 },
+      uFoamThreshold: { value: 0.8 },
       uFogColor: { value: new THREE.Color(0x7aa2c4) },
       uFogNear: { value: 85.0 },
       uFogFar: { value: 300.0 },

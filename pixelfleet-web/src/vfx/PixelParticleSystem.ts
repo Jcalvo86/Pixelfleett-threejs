@@ -21,7 +21,7 @@ interface ParticleSlot {
   stopAtSea: boolean;
 }
 
-const MAX_PARTICLES = 640;
+const MAX_PARTICLES = 1920;
 const scratchMatrix = new THREE.Matrix4();
 const scratchPos = new THREE.Vector3();
 const scratchScale = new THREE.Vector3();
@@ -68,29 +68,66 @@ export class PixelParticleSystem {
   emit(kind: FxKind, pos: THREE.Vector3, scale = 1.0): void {
     switch (kind) {
       case 'explosion':
-        this.burst(pos, Math.round(18 * Math.min(1.5, scale)), 5.5, 9.5, 14, 0.22, 0.06, 0.45, 0xffffff, 0xf97316, 0xef4444, true);
-        this.burst(pos, 10, 3.2, 6.8, 16, 0.18, 0.12, 0.75, 0x475569, 0x1e293b, 0x0f172a, true);
-        this.burst(pos, 10, 1.4, 3.2, -1.8, 0.28, 0.48, 1.05, 0x94a3b8, 0x475569, 0x1e293b, false);
+        this.burst(pos, Math.round(54 * Math.min(1.5, scale)), 5.5, 9.5, 14, 0.11, 0.03, 0.45, 0xffffff, 0xf97316, 0xef4444, true);
+        this.burst(pos, 30, 3.2, 6.8, 16, 0.09, 0.06, 0.75, 0x475569, 0x1e293b, 0x0f172a, true);
+        this.burst(pos, 30, 1.4, 3.2, -1.8, 0.14, 0.24, 1.05, 0x94a3b8, 0x475569, 0x1e293b, false);
         break;
       case 'hit':
-        this.burst(pos, 12, 3.8, 6.2, 13, 0.14, 0.04, 0.38, 0xfef08a, 0xf97316, 0x64748b, true);
+        this.burst(pos, 36, 3.8, 6.2, 13, 0.07, 0.02, 0.38, 0xfef08a, 0xf97316, 0x64748b, true);
         break;
       case 'muzzle':
-        this.burst(pos, 7, 2.5, 4.5, 4, 0.12, 0.04, 0.22, 0xffffff, 0xfef08a, 0xf97316, false);
-        this.burst(pos, 3, 0.9, 1.8, -1.0, 0.18, 0.3, 0.45, 0xcbd5e1, 0x64748b, 0x475569, false);
+        this.burst(pos, 21, 2.5, 4.5, 4, 0.06, 0.02, 0.22, 0xffffff, 0xfef08a, 0xf97316, false);
+        this.burst(pos, 9, 0.9, 1.8, -1.0, 0.09, 0.15, 0.45, 0xcbd5e1, 0x64748b, 0x475569, false);
         break;
       case 'splash':
-        this.burst(pos, 18, 2.6, 8.2, 15, 0.15, 0.06, 0.62, 0xffffff, 0xbae6fd, 0x38bdf8, true);
+        this.burst(pos, 54, 2.6, 8.2, 15, 0.075, 0.03, 0.62, 0xffffff, 0xbae6fd, 0x38bdf8, true);
         break;
       case 'fire':
-        this.burst(pos, 3, 0.6, 2.2, -1.6, 0.16, 0.06, 0.45, 0xfde047, 0xf97316, 0xdc2626, false);
+        this.burst(pos, 9, 0.6, 2.2, -1.6, 0.08, 0.03, 0.45, 0xfde047, 0xf97316, 0xdc2626, false);
         break;
       case 'smoke':
-        this.burst(pos, 3, 0.7, 2.0, -1.2, 0.22, 0.38, 0.95, 0xcbd5e1, 0x94a3b8, 0x64748b, false);
+        this.burst(pos, 9, 0.7, 2.0, -1.2, 0.11, 0.19, 0.95, 0xcbd5e1, 0x94a3b8, 0x64748b, false);
         break;
       case 'smoke_dark':
-        this.burst(pos, 4, 0.8, 2.3, -1.4, 0.24, 0.42, 1.05, 0x475569, 0x334155, 0x1e293b, false);
+        this.burst(pos, 12, 0.8, 2.3, -1.4, 0.12, 0.21, 1.05, 0x475569, 0x334155, 0x1e293b, false);
         break;
+    }
+  }
+
+  emitWakeFoam(
+    pos: THREE.Vector3,
+    backX: number,
+    backZ: number,
+    sideX: number,
+    sideZ: number,
+    isBow: boolean,
+  ): void {
+    const count = isBow ? 6 : 3;
+    for (let s = -1; s <= 1; s += 2) {
+      for (let i = 0; i < count; i++) {
+        const slot = this.slots[this.cursor];
+        this.cursor = (this.cursor + 1) % MAX_PARTICLES;
+        const backSpd = (isBow ? 2.4 : 1.5) + Math.random() * 1.4;
+        const sideSpd = (isBow ? 1.5 : 0.75) + Math.random() * 0.9;
+        slot.active = true;
+        slot.x = pos.x + sideX * s * (isBow ? 0.35 : 0.55);
+        slot.y = Math.max(0.04, pos.y + 0.06);
+        slot.z = pos.z + sideZ * s * (isBow ? 0.35 : 0.55);
+        slot.vx = backX * backSpd + sideX * s * sideSpd;
+        slot.vy = (isBow ? 2.9 : 1.7) + Math.random() * 1.1;
+        slot.vz = backZ * backSpd + sideZ * s * sideSpd;
+        slot.gravity = 11.5;
+        slot.drag = 0.6;
+        slot.sizeStart = isBow ? 0.07 : 0.06;
+        slot.sizeEnd = 0.025;
+        slot.age = 0;
+        slot.lifetime = (isBow ? 0.55 : 0.45) + Math.random() * 0.18;
+        // Blue -> light cyan -> white across particle lifetime
+        slot.c0 = 0x38bdf8;
+        slot.c1 = 0xbae6fd;
+        slot.c2 = 0xffffff;
+        slot.stopAtSea = true;
+      }
     }
   }
 

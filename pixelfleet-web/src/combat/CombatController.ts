@@ -128,7 +128,7 @@ export class CombatController {
   selectWeaponUnit(w: WeaponUnit, rect: DOMRect, playerCamera: THREE.Camera): void {
     this.selectedWeapon = w;
     this.selectedWeapons = [w];
-    this.emitWeaponSelection(w, w.assembled.data.name, rect, playerCamera);
+    this.emitWeaponSelection(w, w.assembled.data.name, rect, playerCamera, false);
   }
 
   selectShipWeapons(ship: ShipActor, rect: DOMRect, playerCamera: THREE.Camera): void {
@@ -136,10 +136,10 @@ export class CombatController {
     if (alive.length === 0) { this.clearWeaponSelection(); return; }
     this.selectedWeapons = alive;
     this.selectedWeapon = alive[0];
-    this.emitWeaponSelection(alive[0], `${ship.assembled.config.shipName} (${alive.length} armas)`, rect, playerCamera);
+    this.emitWeaponSelection(alive[0], `${ship.assembled.config.shipName} (${alive.length} armas)`, rect, playerCamera, true);
   }
 
-  private emitWeaponSelection(w: WeaponUnit, name: string, rect: DOMRect, playerCamera: THREE.Camera): void {
+  private emitWeaponSelection(w: WeaponUnit, name: string, rect: DOMRect, playerCamera: THREE.Camera, isShipSelection: boolean): void {
     w.getWorldPosition(scratchProj).project(playerCamera);
     const range = this.stateMachine.rules.tacticalRange;
     this.bus.emit('weaponSelected', {
@@ -147,8 +147,10 @@ export class CombatController {
       phase: this.stateMachine.phase, health: Math.round(w.currentHealth), maxHealth: Math.round(w.maxHealth),
       baseDamage: w.assembled.data.baseDamage, penetration: w.assembled.data.penetration, cooldown: w.cooldownTotal,
       rangeEfficacy: w.assembled.data.rangeEfficacy, currentRange: range, currentDistanceMeters: getRangeMeters(range),
-      hasTarget: w.assignedTarget !== null && !w.assignedTarget.isDestroyed, targetSectionName: w.assignedTarget?.name ?? null,
+      hasTarget: w.assignedTarget !== null && !w.assignedTarget.isDestroyed,
+      targetSectionName: w.assignedTarget ? `${w.assignedTarget.shipName} (${w.assignedTarget.name})` : null,
       screenX: rect.left + (scratchProj.x * 0.5 + 0.5) * rect.width, screenY: rect.top + (-scratchProj.y * 0.5 + 0.5) * rect.height,
+      isShipSelection,
     });
   }
 
@@ -226,10 +228,11 @@ export class CombatController {
       if (w.isAntiAirWeapon) w.mode = 'Artillery';
       w.assignedTarget = section;
     }
-    if (this.applyToShipArtillery && this.selectedWeapon) {
-      const owner = this.playerShips.find((s) => s.weapons.includes(this.selectedWeapon as WeaponUnit));
-      if (owner) for (const w of owner.weapons) if (!w.isDestroyed && !w.isAntiAirWeapon) { w.mode = 'AutoFire'; w.assignedTarget = section; }
+    const owner = this.selectedWeapon ? this.playerShips.find((s) => s.weapons.includes(this.selectedWeapon as WeaponUnit)) : undefined;
+    if (this.applyToShipArtillery && owner) {
+      for (const w of owner.weapons) if (!w.isDestroyed && !w.isAntiAirWeapon) { w.mode = 'AutoFire'; w.assignedTarget = section; }
     }
+    this.bus.emit('targetAssigned', { targetName: `${section.shipName} (${section.name})`, attackerShipName: owner?.assembled.config.shipName });
     this.clearWeaponSelection();
   }
 
@@ -270,14 +273,14 @@ export class CombatController {
     if (phase === 'Action') {
       this.projectiles.update(
         dt,
-        (target, result) => {
+        (target, result, attackerShipName) => {
           if (result.finalDamage <= 0) return;
           target.getWorldPosition(scratchHitPos);
           this.fx.spawn(result.wasDestroyedNow ? 'explosion' : 'hit', scratchHitPos, result.wasDestroyedNow ? 2.8 : 1.5, 14);
           this.bus.emit('damageDealt', { targetFaction: target.faction, damage: result.finalDamage, penetrated: result.penetrated, fireRisk: result.fireRisk, worldPos: { x: scratchHitPos.x, y: scratchHitPos.y, z: scratchHitPos.z } });
           if (target.faction === 'Enemy') { this.roundShotsHit += 1; this.stateMachine.recordRoundScore(result.finalDamage); }
           if (result.wasDestroyedNow) {
-            this.bus.emit('sectionDestroyed', { shipName: target.shipName, sectionName: target.name, faction: target.faction });
+            this.bus.emit('sectionDestroyed', { shipName: target.shipName, sectionName: target.name, faction: target.faction, attackerShipName });
           }
         },
         (missPos) => { this.fx.spawn('splash', missPos, 1.8, 12); this.bus.emit('waterSplash', {}); },
@@ -327,11 +330,13 @@ export class CombatController {
     const dmg = (unit.faction === 'Enemy' ? data.baseDamage * 0.65 : data.baseDamage) * (cardMods?.damageMult ?? 1);
     const pen = data.penetration + (cardMods?.penetrationBonus ?? 0);
 
+    const owner = (unit.faction === 'Player' ? this.playerShips : this.enemyShips).find((s) => s.weapons.includes(unit));
+    const shooterName = owner?.assembled.config.shipName ?? '';
     if (unit.faction === 'Player') {
       this.roundShotsFired += 1;
-      this.projectiles.spawnTwoStage(scratchOrigin, target, willHit, dmg, pen, range, data.rangeEfficacy, 'Player');
+      this.projectiles.spawnTwoStage(scratchOrigin, target, willHit, dmg, pen, range, data.rangeEfficacy, 'Player', shooterName);
     } else {
-      this.projectiles.spawnTwoStage(scratchOrigin, target, willHit, dmg, pen, range, data.rangeEfficacy, 'Enemy');
+      this.projectiles.spawnTwoStage(scratchOrigin, target, willHit, dmg, pen, range, data.rangeEfficacy, 'Enemy', shooterName);
     }
   }
 }

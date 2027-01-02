@@ -1,4 +1,4 @@
-import type * as THREE from 'three';
+import * as THREE from 'three';
 import { AdvisorEngine } from '@advisor/AdvisorEngine';
 import { ShipAssembler } from '@assembly/ShipAssembler';
 import { SoundEngine } from '@audio/SoundEngine';
@@ -55,6 +55,8 @@ export class CombatScreen implements GameScreen {
   private overlays: WorldOverlayProjector | null = null;
   private fxPool: PixelFxPool | null = null;
   private dialogue: AssistantDialogue | null = null;
+  private radioCallout: AssistantDialogue | null = null;
+  private radioTimer: number | null = null;
   private lastPointerNormX = 0.5;
   private viewportW = window.innerWidth;
   private viewportH = window.innerHeight;
@@ -115,15 +117,15 @@ export class CombatScreen implements GameScreen {
     const pCenter = this.playerGrid.getCenterWorld();
     const eCenter = this.enemyGrid.getCenterWorld();
     this.playerCam.elevationDeg = 24;
-    this.playerCam.azimuthDeg = -35;
+    this.playerCam.azimuthDeg = -145;
     this.playerCam.screenCenterOffsetX = 0.2;
     this.playerCam.focusOn(pCenter.x, pCenter.z, 8.5);
     this.playerCam.snapToTarget();
 
     this.enemyCam.elevationDeg = 24;
-    this.enemyCam.azimuthDeg = -35;
-    this.enemyCam.screenCenterOffsetX = -0.3;
-    this.enemyCam.focusOn(eCenter.x, eCenter.z, 8.5);
+    this.enemyCam.azimuthDeg = 145;
+    this.enemyCam.screenCenterOffsetX = -0.25;
+    this.enemyCam.focusOn(eCenter.x, eCenter.z, 12.75);
     this.enemyCam.snapToTarget();
 
     this.ctx.canvas.addEventListener('pointerdown', this.onPointerDown);
@@ -182,6 +184,16 @@ export class CombatScreen implements GameScreen {
         const id = getModeActionId(mode);
         return id ? this.advisor.getActionFeedback(id) : '';
       },
+      getOfficerCallout: (payload) => {
+        const text =
+          payload.hasTarget && payload.targetSectionName
+            ? (this.advisor.getActionFeedback('ship_attacking_action') || 'Atacando a {target}.').replace(
+                '{target}',
+                payload.targetSectionName,
+              )
+            : this.advisor.getActionFeedback('ship_selected_action') || '¡Estoy atento!';
+        return { speaker: 'Oficial', portrait: 'officer', text };
+      },
     });
 
     this.overlays = new WorldOverlayProjector(uiRoot, playerActors, enemyActors, (unit) => {
@@ -190,6 +202,30 @@ export class CombatScreen implements GameScreen {
 
     this.bus.on('damageDealt', ({ damage, targetFaction, penetrated, worldPos }) => {
       if (worldPos) this.overlays?.spawnDamage(worldPos, damage, targetFaction, penetrated);
+    });
+
+    this.bus.on('weaponSelected', (payload) => {
+      if (!payload && this.radioTimer === null) {
+        this.clearRadioCallout();
+      }
+    });
+
+    this.bus.on('targetAssigned', ({ targetName, attackerShipName }) => {
+      const tpl = this.advisor.getActionFeedback('target_assigned') || 'Entendido, disparando a {target}.';
+      const ship = this.combat?.playerShips.find((s) => s.assembled.config.shipName === attackerShipName) ?? this.combat?.playerShips[0];
+      const anchor = ship ? this.projectShipScreenPos(ship) : null;
+      this.showRadioCallout(tpl.replace('{target}', targetName), uiRoot, 2400, 'Oficial', 'officer', anchor);
+    });
+
+    this.bus.on('sectionDestroyed', ({ shipName, sectionName, faction, attackerShipName }) => {
+      const key = faction === 'Enemy' ? 'section_destroyed_enemy' : 'section_destroyed_player';
+      const fallback = faction === 'Enemy' ? '¡Buen tiro! Destruimos {target}.' : '¡Alarma! Perdimos {target}.';
+      const tpl = this.advisor.getActionFeedback(key) || fallback;
+      const text = tpl.replace('{target}', `${shipName} (${sectionName})`);
+      const speakerName = faction === 'Enemy' ? attackerShipName : shipName;
+      const ship = this.combat?.playerShips.find((s) => s.assembled.config.shipName === speakerName) ?? this.combat?.playerShips[0];
+      const anchor = ship ? this.projectShipScreenPos(ship) : null;
+      this.showRadioCallout(text, uiRoot, 3000, faction === 'Enemy' ? 'Oficial' : 'Marino', faction === 'Enemy' ? 'officer' : 'sailor', anchor);
     });
 
     this.bus.on('rangeOrderChanged', ({ delta }) => {
@@ -205,7 +241,11 @@ export class CombatScreen implements GameScreen {
     });
 
     this.bus.on('phaseChanged', ({ phase }) => {
-      this.splitRenderer?.setTargetSplit(phase === 'Action' ? 2 / 5 : 0);
+      const isAction = phase === 'Action';
+      this.splitRenderer?.setTargetSplit(isAction ? 0.5 : 0);
+      this.playerCam.screenCenterOffsetX = isAction ? 0.25 : 0.2;
+      this.playerCam.orthoSize = isAction ? 12.75 : 8.5;
+      this.enemyCam.orthoSize = 12.75;
       if (phase === 'Preparation' && this.combat) {
         this.combat.prepareCardOffers();
         const prepDlg = this.combat.stateMachine.rules.currentRoundDef?.preparation?.dialogue ?? buildPreparationReportDialogue({
@@ -293,6 +333,7 @@ export class CombatScreen implements GameScreen {
     this.ctx.canvas.removeEventListener('pointerdown', this.onPointerDown);
     this.gestures?.dispose();
     this.dialogue?.dispose();
+    this.clearRadioCallout();
     this.actionBar?.dispose();
     this.prepPanel?.dispose();
     this.hud?.dispose();
@@ -307,6 +348,46 @@ export class CombatScreen implements GameScreen {
     this.enemySeaMat?.dispose();
     for (const w of this.bowWakes) w.wake.dispose();
     this.bowWakes.length = 0;
+  }
+
+  private projectShipScreenPos(ship: ShipActor): { x: number; y: number } {
+    const v = new THREE.Vector3();
+    ship.getWorldCenter(v).project(this.playerOrtho);
+    const x = Math.round(Math.max(150, Math.min(this.viewportW - 150, (v.x * 0.5 + 0.5) * this.viewportW)));
+    const y = Math.round(Math.max(90, Math.min(this.viewportH - 90, (-v.y * 0.5 + 0.5) * this.viewportH - 36)));
+    return { x, y };
+  }
+
+  private showRadioCallout(
+    text: string,
+    uiRoot: HTMLElement,
+    autoHideMs: number,
+    speaker = 'Oficial',
+    portrait: 'sailor' | 'officer' | 'pilot' = 'officer',
+    anchor: { x: number; y: number } | null = null,
+  ): void {
+    this.clearRadioCallout();
+    this.radioCallout = new AssistantDialogue(uiRoot, {
+      speaker,
+      portrait,
+      lines: [text],
+      entries: [{ speaker, portrait, text }],
+      className: anchor ? 'in-combat-right radio-callout ship-bubble' : 'in-combat-right radio-callout',
+      onComplete: () => this.clearRadioCallout(),
+    });
+    if (anchor) this.radioCallout.setScreenPosition(anchor.x, anchor.y);
+    if (autoHideMs > 0) {
+      this.radioTimer = window.setTimeout(() => this.clearRadioCallout(), autoHideMs);
+    }
+  }
+
+  private clearRadioCallout(): void {
+    if (this.radioTimer !== null) {
+      window.clearTimeout(this.radioTimer);
+      this.radioTimer = null;
+    }
+    this.radioCallout?.dispose();
+    this.radioCallout = null;
   }
 
   private activeCam(): TacticalCamera {

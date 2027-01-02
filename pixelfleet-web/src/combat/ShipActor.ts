@@ -18,6 +18,7 @@ export class ShipActor {
   readonly baseY: number;
 
   private sinkOffset = 0;
+  private foamTimer = 0;
 
   constructor(
     id: string,
@@ -140,6 +141,25 @@ export class ShipActor {
 
     for (const sec of this.sections) {
       sec.updateDamageVfx(dt, fx);
+    }
+
+    if (fx) {
+      this.foamTimer -= dt;
+      if (this.foamTimer <= 0) {
+        this.foamTimer = 0.11;
+        const yaw = this.assembled.root.rotation.y;
+        const fwdX = Math.sin(yaw);
+        const fwdZ = Math.cos(yaw);
+        const sideX = Math.cos(yaw);
+        const sideZ = -Math.sin(yaw);
+        const rx = this.assembled.root.position.x;
+        const ry = this.baseY;
+        const rz = this.assembled.root.position.z;
+        scratchTargetPos.set(rx + fwdX * 4.5, ry, rz + fwdZ * 4.5);
+        fx.spawnWakeFoam(scratchTargetPos, -fwdX, -fwdZ, sideX, sideZ, true);
+        scratchTargetPos.set(rx - fwdX * 4.4, ry, rz - fwdZ * 4.4);
+        fx.spawnWakeFoam(scratchTargetPos, -fwdX, -fwdZ, sideX, sideZ, false);
+      }
     }
 
     const aiPos = aiTargetSection ? aiTargetSection.getWorldPosition(scratchTargetPos) : null;

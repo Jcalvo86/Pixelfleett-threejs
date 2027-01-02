@@ -88,6 +88,13 @@ export class AssistantDialogue {
     this.feedbackEl.classList.toggle('hidden', clean.length === 0);
   }
 
+  setScreenPosition(x: number, y: number): void {
+    this.el.style.left = `${x}px`;
+    this.el.style.top = `${y}px`;
+    this.el.style.bottom = 'auto';
+    this.el.style.transform = 'translate(-50%, -100%)';
+  }
+
   private renderLine(): void {
     if (!this.textEl) return;
     this.textEl.textContent = this.lines[this.index] ?? '';

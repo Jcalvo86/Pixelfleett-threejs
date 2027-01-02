@@ -7,6 +7,7 @@ import { ENEMY_ARTILLERY_WORLD_DIR, PLAYER_ARTILLERY_WORLD_DIR } from './WeaponU
 interface ProjectileItem {
   mesh: THREE.Mesh;
   faction: 'Player' | 'Enemy';
+  attackerShipName: string;
   twoStage: boolean;
   isTracer: boolean;
   stage: 1 | 2;
@@ -45,6 +46,7 @@ export class ProjectilePool {
         return {
           mesh,
           faction: 'Player',
+          attackerShipName: '',
           twoStage: false,
           isTracer: false,
           stage: 1,
@@ -85,11 +87,13 @@ export class ProjectilePool {
     range: TacticalRange,
     rangeEfficacy: [number, number, number, number],
     faction: 'Player' | 'Enemy' = 'Player',
+    attackerShipName = '',
   ): void {
     const item = this.pool.acquire();
     const exitDir = faction === 'Player' ? PLAYER_ARTILLERY_WORLD_DIR : ENEMY_ARTILLERY_WORLD_DIR;
     item.mesh.material = faction === 'Player' ? ALLY_MAT : ENEMY_MAT;
     item.faction = faction;
+    item.attackerShipName = attackerShipName;
     item.twoStage = true;
     item.isTracer = false;
     item.stage = 1;
@@ -158,7 +162,7 @@ export class ProjectilePool {
 
   update(
     dt: number,
-    onImpact: (target: ShipSection, result: ReturnType<ShipSection['applyHit']>) => void,
+    onImpact: (target: ShipSection, result: ReturnType<ShipSection['applyHit']>, attackerShipName: string) => void,
     onMissSplash: (pos: THREE.Vector3) => void,
   ): void {
     const active = this.pool.getActive();
@@ -190,9 +194,9 @@ export class ProjectilePool {
             p.end.y = 0.25;
           }
           if (p.faction === 'Player') {
-            p.start.set(p.end.x + 16, p.end.y + 5.5, p.end.z + 11);
-          } else {
             p.start.set(p.end.x - 16, p.end.y + 5.5, p.end.z - 11);
+          } else {
+            p.start.set(p.end.x + 16, p.end.y + 5.5, p.end.z - 11);
           }
           p.arcHeight = 0.65;
           continue;
@@ -200,7 +204,7 @@ export class ProjectilePool {
 
         if (p.willHit && p.target) {
           const hit = p.target.applyHit(p.damage, p.penetration, p.range, p.rangeEfficacy);
-          onImpact(p.target, hit);
+          onImpact(p.target, hit, p.attackerShipName);
         } else if (!p.isTracer) {
           onMissSplash(p.end);
         }

@@ -4,8 +4,8 @@ import { damp, degToRad } from '@core/MathUtils';
 import type { CombatPhase, TacticalRange, WeaponMode } from './CombatEvents';
 import type { ShipSection } from './ShipSection';
 
-export const PLAYER_ARTILLERY_WORLD_DIR = new THREE.Vector3(-0.342, 0, -0.94).normalize();
-export const ENEMY_ARTILLERY_WORLD_DIR = new THREE.Vector3(0.342, 0, 0.94).normalize();
+export const PLAYER_ARTILLERY_WORLD_DIR = new THREE.Vector3(0.82, 0, -0.3).normalize();
+export const ENEMY_ARTILLERY_WORLD_DIR = new THREE.Vector3(-0.82, 0, -0.3).normalize();
 const ALIGNMENT_TOLERANCE_RAD = degToRad(12);
 const AA_BURST_SHOTS = 5;
 const AA_BURST_INTERVAL = 0.22;
@@ -52,7 +52,7 @@ export class WeaponUnit {
     this.assembled = assembled;
     this.maxHealth = assembled.data.health;
     this.currentHealth = this.maxHealth;
-    this.mode = this.isAntiAirWeapon ? 'AntiAir' : 'AutoFire';
+    this.mode = this.faction === 'Player' && this.isAntiAirWeapon ? 'AntiAir' : 'AutoFire';
 
     this.pickMesh = new THREE.Mesh(SHARED_PICK_GEO, SHARED_PICK_MAT);
     this.pickMesh.position.set(0, 0.35, 0);
@@ -187,6 +187,14 @@ export class WeaponUnit {
         parentYaw = scratchParentEuler.y;
       }
       const desiredLocalYaw = desiredWorldYaw - parentYaw;
+      // Side-mounted turrets (port/starboard) only engage targets on their exposed side (not through the hull).
+      const path = this.assembled.slotPath.toLowerCase();
+      const isSideMount = path.includes('babor') || path.includes('estribor') || path.includes('port') || path.includes('starboard');
+      if (isSideMount && Math.abs(shortestAngleDiff(0, desiredLocalYaw)) > degToRad(95)) {
+        this.returnToNeutral(dt);
+        if (this.cooldownTimer > 0) this.cooldownTimer = Math.max(0, this.cooldownTimer - dt);
+        return;
+      }
       const diff = shortestAngleDiff(yawNode.rotation.y, desiredLocalYaw);
       yawNode.rotation.y += diff * Math.min(1, dt * 4.5);
       aligned = Math.abs(diff) <= ALIGNMENT_TOLERANCE_RAD;

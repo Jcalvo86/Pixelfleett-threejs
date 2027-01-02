@@ -3,15 +3,23 @@ import { clamp } from '@core/MathUtils';
 import type { CombatEventMap, WeaponMode, WeaponSelectionPayload } from '@combat/CombatEvents';
 import { TACTICAL_RANGE_METERS } from '@combat/CombatRoundRules';
 
+export interface OfficerCallout {
+  speaker: string;
+  portrait: 'sailor' | 'officer' | 'pilot';
+  text: string;
+}
+
 export interface WeaponActionCallbacks {
   onSelectMode: (mode: WeaponMode) => void;
   onToggleGroupArtillery: () => boolean;
   isGroupArtilleryEnabled: () => boolean;
   getModeFeedback?: (mode: WeaponMode) => string;
+  getOfficerCallout?: (payload: WeaponSelectionPayload) => OfficerCallout | null;
 }
 
 export class WeaponActionBar {
   private readonly el: HTMLDivElement;
+  private readonly officerEl: HTMLDivElement;
   private readonly titleEl: HTMLDivElement;
   private readonly prepStatsEl: HTMLDivElement;
   private readonly actionsContainer: HTMLDivElement;
@@ -23,6 +31,8 @@ export class WeaponActionBar {
     this.el = document.createElement('div');
     this.el.className = 'weapon-action-bar hidden';
 
+    this.officerEl = document.createElement('div');
+    this.officerEl.className = 'weapon-officer-row hidden';
     this.titleEl = document.createElement('div');
     this.titleEl.className = 'weapon-action-title';
     this.prepStatsEl = document.createElement('div');
@@ -32,7 +42,7 @@ export class WeaponActionBar {
     this.actionsContainer.style.flexDirection = 'column';
     this.actionsContainer.style.gap = '6px';
 
-    this.el.append(this.titleEl, this.prepStatsEl, this.actionsContainer);
+    this.el.append(this.officerEl, this.titleEl, this.prepStatsEl, this.actionsContainer);
     root.appendChild(this.el);
 
     this.unsubscribe = bus.on('weaponSelected', (payload) => this.render(payload));
@@ -42,6 +52,20 @@ export class WeaponActionBar {
     if (!payload) {
       this.el.classList.add('hidden');
       return;
+    }
+
+    const callout = payload.phase === 'Action' ? this.callbacks.getOfficerCallout?.(payload) ?? null : null;
+    if (callout) {
+      this.officerEl.innerHTML = `
+        <img class="weapon-officer-portrait" src="/assets/textures/portraits/portrait_${callout.portrait}.png" alt="${callout.speaker}" />
+        <div class="weapon-officer-body">
+          <div class="weapon-officer-speaker">${callout.speaker}</div>
+          <div class="weapon-officer-text">${callout.text}</div>
+        </div>
+      `;
+      this.officerEl.classList.remove('hidden');
+    } else {
+      this.officerEl.classList.add('hidden');
     }
 
     this.titleEl.textContent = `${payload.name} (${payload.health}/${payload.maxHealth} HP)`;

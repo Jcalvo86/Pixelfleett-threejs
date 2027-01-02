@@ -103,6 +103,17 @@ export class PixelFxPool {
     item.remainingLoopTime = loopDuration;
   }
 
+  spawnWakeFoam(
+    position: THREE.Vector3,
+    backX: number,
+    backZ: number,
+    sideX: number,
+    sideZ: number,
+    isBow: boolean,
+  ): void {
+    this.particles.emitWakeFoam(position, backX, backZ, sideX, sideZ, isBow);
+  }
+
   update(dt: number, camera: THREE.Camera, frozen = false): void {
     if (!frozen) this.particles.update(dt);
 

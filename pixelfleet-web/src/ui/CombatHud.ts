@@ -188,6 +188,7 @@ export class CombatHud {
     };
     this.phaseLabel.textContent = `RONDA ${round} | FASE: ${labelMap[phase]}`;
     this.bossBar.classList.toggle('hidden', !isAction);
+    this.bottomBar.classList.toggle('hidden', isAction);
     if (phase !== 'Resolution') this.modal.classList.add('hidden');
 
     if (isStart) {
